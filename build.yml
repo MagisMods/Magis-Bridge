@@ -1,0 +1,175 @@
+name: Magis Bridge
+run-name: Magis Bridge ${{ github.ref_name }}
+on:
+  push:
+    branches: [main, master]
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      source_ref:
+        description: Private source branch, tag or commit
+        required: false
+        type: string
+      source_zip:
+        description: Repository-relative ZIP path (optional when only one ZIP exists)
+        required: false
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: bridge-build-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  windows:
+    outputs:
+      source: ${{ steps.resolve.outputs.archive }}
+    runs-on: windows-2022
+    timeout-minutes: 45
+    env:
+      CGO_ENABLED: '0'
+      UPDATE_REPO: ${{ vars.MAGIS_RELEASE_REPO }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Checkout private source
+        if: vars.MAGIS_SOURCE_REPO != ''
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.MAGIS_SOURCE_REPO }}
+          ref: ${{ inputs.source_ref || vars.MAGIS_SOURCE_REF || 'main' }}
+          token: ${{ secrets.MAGIS_SOURCE_TOKEN }}
+          path: private-source
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Unpack uploaded source ZIP
+        id: resolve
+        env:
+          SOURCE_ZIP: ${{ inputs.source_zip }}
+        run: python .github/scripts/resolve-source.py
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: ${{ env.BRIDGE_SOURCE }}/go.mod
+          cache-dependency-path: ${{ env.BRIDGE_SOURCE }}/go.sum
+          cache: true
+      - name: Download and verify dependencies
+        run: |
+          go mod download
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          go mod verify
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        shell: pwsh
+        working-directory: ${{ env.BRIDGE_SOURCE }}
+      - name: Run tests
+        working-directory: ${{ env.BRIDGE_SOURCE }}
+        run: go test ./...
+      - name: Build Windows x64
+        id: build
+        working-directory: ${{ env.BRIDGE_SOURCE }}
+        shell: pwsh
+        run: |
+          $version = 'v1.1.0-preview'
+          $flags = '-s -w -H windowsgui'
+          if ($env:UPDATE_REPO) {
+            if ($env:UPDATE_REPO -cnotmatch '^[a-zA-Z0-9][a-zA-Z0-9-]*/[a-zA-Z0-9][a-zA-Z0-9_.-]*$') { throw 'Invalid release repository' }
+            $flags += " -X main.releaseRepo=$env:UPDATE_REPO"
+          }
+          if ($env:GITHUB_REF_TYPE -eq 'tag') {
+            if ($env:GITHUB_REF_NAME -cnotmatch '^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$') { throw 'Expected vX.Y.Z tag' }
+            $version = $env:GITHUB_REF_NAME
+            $flags += " -X main.buildVersion=$version"
+          }
+          New-Item -ItemType Directory -Force dist | Out-Null
+          $env:GOOS = 'windows'
+          $env:GOARCH = 'amd64'
+          go build -trimpath -buildvcs=false -ldflags $flags -o dist/MagisBridge.exe .
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          "version=$version" >> $env:GITHUB_OUTPUT
+      - name: Microsoft Defender scan and checksum
+        shell: pwsh
+        run: |
+          Set-Location $env:BRIDGE_SOURCE
+          $exe = (Resolve-Path dist/MagisBridge.exe).Path
+          $mp = Join-Path $env:ProgramFiles 'Windows Defender\MpCmdRun.exe'
+          if (Test-Path $mp) {
+            & $mp -Scan -ScanType 3 -File $exe
+            if ($LASTEXITCODE -ne 0) { throw 'Defender scan failed or detected a threat' }
+          } else { throw 'Defender scanner unavailable' }
+          (Get-FileHash $exe -Algorithm SHA256).Hash.ToLower() | Set-Content dist/MagisBridge.exe.sha256
+      - name: Package
+        working-directory: ${{ env.BRIDGE_SOURCE }}
+        shell: pwsh
+        run: |
+          Copy-Item README.txt,Notices.txt dist
+          Compress-Archive -Path dist/* -DestinationPath MagisBridge-Windows-x64.zip
+          Get-FileHash MagisBridge-Windows-x64.zip -Algorithm SHA256 | ForEach-Object { $_.Hash.ToLower() + '  MagisBridge-Windows-x64.zip' } | Set-Content MagisBridge-Windows-x64.zip.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MagisBridge-${{ steps.build.outputs.version }}-Windows-x64
+          path: |
+            ${{ env.BRIDGE_SOURCE }}/MagisBridge-Windows-x64.zip
+            ${{ env.BRIDGE_SOURCE }}/MagisBridge-Windows-x64.zip.sha256
+          if-no-files-found: error
+          retention-days: 14
+      - name: Save release files
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-files
+          path: |
+            ${{ env.BRIDGE_SOURCE }}/MagisBridge-Windows-x64.zip
+            ${{ env.BRIDGE_SOURCE }}/MagisBridge-Windows-x64.zip.sha256
+          if-no-files-found: error
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: windows
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-files
+      - name: Publish tagged release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$TAG" MagisBridge-Windows-x64.zip MagisBridge-Windows-x64.zip.sha256 --verify-tag --generate-notes
+
+  clean-source-zips:
+    needs: windows
+    if: needs.windows.outputs.source != '' && vars.MAGIS_SOURCE_REPO == '' && github.ref_type == 'branch' && github.event_name == 'push' && (github.ref_name == 'main' || github.ref_name == 'master')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: source-cleanup-${{ github.ref }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - name: Remove older matching source ZIPs
+        env:
+          KEEP_ZIP: ${{ needs.windows.outputs.source }}
+          BUILT_SHA: ${{ github.sha }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          git fetch origin "$BRANCH"
+          if [ "$(git rev-parse HEAD)" != "$BUILT_SHA" ] || [ "$(git rev-parse FETCH_HEAD)" != "$BUILT_SHA" ]; then
+            echo "Branch changed since build; skipping cleanup."
+            exit 0
+          fi
+          python3 .github/scripts/clean-source-zips.py
+          git add -u
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Remove older Magis Bridge source ZIPs [skip ci]"
+          git push origin "HEAD:$BRANCH"
