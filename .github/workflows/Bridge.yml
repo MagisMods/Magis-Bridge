@@ -1,5 +1,5 @@
-name: Bridge 0.7.7
-run-name: build ${{ github.ref_name }}
+name: Bridge
+run-name: Build ${{ github.ref_name }}
 on:
   workflow_dispatch:
     inputs:
@@ -163,18 +163,14 @@ jobs:
             if ($LASTEXITCODE -ne 0) { throw 'Defender scan failed or detected a threat' }
           } else { throw 'Defender scanner unavailable' }
           (Get-FileHash $exe -Algorithm SHA256).Hash.ToLower() | Set-Content dist/MagisBridge.exe.sha256
-      - name: Package
+      - name: Stage documentation
         working-directory: ${{ env.BRIDGE_SOURCE }}
         shell: pwsh
         run: |
           Copy-Item README.txt,Notices.txt dist
-          Compress-Archive -Path dist/* -DestinationPath MagisBridge-Windows-x64.zip
-          Get-FileHash MagisBridge-Windows-x64.zip -Algorithm SHA256 | ForEach-Object { $_.Hash.ToLower() + '  MagisBridge-Windows-x64.zip' } | Set-Content MagisBridge-Windows-x64.zip.sha256
       - uses: actions/upload-artifact@v4
         with:
           name: MagisBridge-${{ steps.build.outputs.version }}-Windows-x64
-          path: |
-            ${{ env.BRIDGE_SOURCE }}/MagisBridge-Windows-x64.zip
-            ${{ env.BRIDGE_SOURCE }}/MagisBridge-Windows-x64.zip.sha256
+          path: ${{ env.BRIDGE_SOURCE }}/dist/*
           if-no-files-found: error
           retention-days: 14
