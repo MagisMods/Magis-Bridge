@@ -1,0 +1,180 @@
+name: Magis Bridge
+run-name: Magis Bridge ${{ github.ref_name }}
+on:
+  workflow_dispatch:
+    inputs:
+      source_zip:
+        description: Repository-relative ZIP path (optional when only one ZIP exists)
+        required: false
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: bridge-build-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  windows:
+    outputs:
+      source: ${{ steps.resolve.outputs.archive }}
+    runs-on: windows-2022
+    timeout-minutes: 45
+    env:
+      CGO_ENABLED: '0'
+      UPDATE_REPO: ${{ vars.MAGIS_RELEASE_REPO }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Unpack uploaded source ZIP
+        id: resolve
+        env:
+          SOURCE_ZIP: ${{ inputs.source_zip }}
+        shell: pwsh
+        run: |
+          @'
+          import os, pathlib, stat, subprocess, sys, tempfile, zipfile, shutil
+          P=pathlib.Path
+          root=P(os.environ['GITHUB_WORKSPACE']).resolve()
+          temp=P(os.environ['RUNNER_TEMP']).resolve()
+          requested=os.environ.get('SOURCE_ZIP','').strip()
+          def projects(base):
+              found=[]
+              for p in base.rglob('*'):
+                  if any(x in ('.git','.github','vendor','node_modules') for x in p.relative_to(base).parts): continue
+                  if p.is_file() and p.name.lower()=='go.mod':
+                      folder=p.parent
+                      if (folder/'main.go').is_file() and (folder/'ui.html').is_file():
+                          found.append(folder)
+              return found
+          def unpack(archive,dest):
+              dest.mkdir(parents=True,exist_ok=False)
+              with zipfile.ZipFile(archive) as z:
+                  entries=z.infolist()
+                  if len(entries)>100000 or sum(i.file_size for i in entries)>4*1024**3:
+                      raise ValueError('ZIP exceeds extraction limits')
+                  for i in entries:
+                      name=i.filename.replace(chr(92),'/')
+                      parts=pathlib.PurePosixPath(name).parts
+                      if not parts or name.startswith('/') or any(x=='..' or ':' in x for x in parts) or stat.S_ISLNK(i.external_attr>>16):
+                          raise ValueError('Unsafe ZIP entry')
+                      out=dest.joinpath(*parts).resolve()
+                      if not out.is_relative_to(dest.resolve()): raise ValueError('Unsafe ZIP path')
+                      if i.is_dir(): out.mkdir(parents=True,exist_ok=True)
+                      else:
+                          out.parent.mkdir(parents=True,exist_ok=True)
+                          with z.open(i) as src,out.open('xb') as dst: shutil.copyfileobj(src,dst)
+          def locate(archive,depth=0):
+              base=P(tempfile.mkdtemp(prefix='bridge-',dir=temp))/'unpacked'
+              unpack(archive,base)
+              found=projects(base)
+              if len(found)==1:return found[0]
+              if len(found)>1:raise ValueError('Multiple Go projects in ZIP')
+              if depth<2:
+                  nested=[p for p in base.rglob('*') if p.is_file() and p.suffix.lower()=='.zip']
+                  matches=[]
+                  for p in nested:
+                      try:
+                          result=locate(p,depth+1)
+                          if result:matches.append(result)
+                      except (ValueError,zipfile.BadZipFile):pass
+                  if len(matches)==1:return matches[0]
+                  if len(matches)>1:raise ValueError('Multiple nested source projects')
+              return None
+          def publish(project):
+              with open(os.environ['GITHUB_ENV'],'a',encoding='utf-8') as f:
+                  f.write('BRIDGE_SOURCE='+str(project)+chr(10))
+              print('Building project:',project)
+          if requested:
+              p=(root/requested).resolve()
+              if not p.is_relative_to(root) or not p.is_file():sys.exit('Invalid source_zip path')
+              result=locate(p)
+              if not result:sys.exit('Selected ZIP contains no Magis Bridge Go project')
+              publish(result)
+          else:
+              direct=projects(root)
+              if len(direct)==1:
+                  publish(direct[0]);sys.exit(0)
+              if len(direct)>1:sys.exit('Multiple checked-out Go projects found')
+              candidates=[]
+              for p in root.rglob('*'):
+                  if not p.is_file() or p.suffix.lower()!='.zip' or any(x in ('.git','.github') for x in p.relative_to(root).parts):continue
+                  stamp=subprocess.run(['git','log','-1','--format=%ct','--',str(p.relative_to(root))],cwd=root,capture_output=True,text=True).stdout.strip()
+                  candidates.append((int(stamp or 0),str(p.relative_to(root)),p))
+              for _,name,p in sorted(candidates,reverse=True):
+                  print('Checking ZIP:',name)
+                  try:result=locate(p)
+                  except (ValueError,zipfile.BadZipFile) as e:
+                      print('Skipping invalid ZIP:',name,str(e));continue
+                  if result:
+                      publish(result);sys.exit(0)
+              sys.exit('No Go project found. Upload a source ZIP containing go.mod, main.go and ui.html, or the source files themselves.')
+          '@ | python -
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: ${{ env.BRIDGE_SOURCE }}/go.mod
+          cache-dependency-path: ${{ env.BRIDGE_SOURCE }}/go.sum
+          cache: true
+      - name: Download and verify dependencies
+        run: |
+          go mod download
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          go mod verify
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        shell: pwsh
+        working-directory: ${{ env.BRIDGE_SOURCE }}
+      - name: Run tests
+        working-directory: ${{ env.BRIDGE_SOURCE }}
+        run: go test ./...
+      - name: Build Windows x64
+        id: build
+        working-directory: ${{ env.BRIDGE_SOURCE }}
+        shell: pwsh
+        run: |
+          $version = 'v1.1.0-preview'
+          $flags = '-s -w -H windowsgui'
+          if ($env:UPDATE_REPO) {
+            if ($env:UPDATE_REPO -cnotmatch '^[a-zA-Z0-9][a-zA-Z0-9-]*/[a-zA-Z0-9][a-zA-Z0-9_.-]*$') { throw 'Invalid release repository' }
+            $flags += " -X main.releaseRepo=$env:UPDATE_REPO"
+          }
+          if ($env:GITHUB_REF_TYPE -eq 'tag') {
+            if ($env:GITHUB_REF_NAME -cnotmatch '^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$') { throw 'Expected vX.Y.Z tag' }
+            $version = $env:GITHUB_REF_NAME
+            $flags += " -X main.buildVersion=$version"
+          }
+          New-Item -ItemType Directory -Force dist | Out-Null
+          $env:GOOS = 'windows'
+          $env:GOARCH = 'amd64'
+          go build -trimpath -buildvcs=false -ldflags $flags -o dist/MagisBridge.exe .
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          "version=$version" >> $env:GITHUB_OUTPUT
+      - name: Microsoft Defender scan and checksum
+        shell: pwsh
+        run: |
+          Set-Location $env:BRIDGE_SOURCE
+          $exe = (Resolve-Path dist/MagisBridge.exe).Path
+          $mp = Join-Path $env:ProgramFiles 'Windows Defender\MpCmdRun.exe'
+          if (Test-Path $mp) {
+            & $mp -Scan -ScanType 3 -File $exe
+            if ($LASTEXITCODE -ne 0) { throw 'Defender scan failed or detected a threat' }
+          } else { throw 'Defender scanner unavailable' }
+          (Get-FileHash $exe -Algorithm SHA256).Hash.ToLower() | Set-Content dist/MagisBridge.exe.sha256
+      - name: Package
+        working-directory: ${{ env.BRIDGE_SOURCE }}
+        shell: pwsh
+        run: |
+          Copy-Item README.txt,Notices.txt dist
+          Compress-Archive -Path dist/* -DestinationPath MagisBridge-Windows-x64.zip
+          Get-FileHash MagisBridge-Windows-x64.zip -Algorithm SHA256 | ForEach-Object { $_.Hash.ToLower() + '  MagisBridge-Windows-x64.zip' } | Set-Content MagisBridge-Windows-x64.zip.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MagisBridge-${{ steps.build.outputs.version }}-Windows-x64
+          path: |
+            ${{ env.BRIDGE_SOURCE }}/MagisBridge-Windows-x64.zip
+            ${{ env.BRIDGE_SOURCE }}/MagisBridge-Windows-x64.zip.sha256
+          if-no-files-found: error
+          retention-days: 14
