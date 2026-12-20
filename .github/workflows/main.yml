@@ -1,15 +1,8 @@
 name: Magis Bridge
-run-name: build ${{ github.ref_name }}
+run-name: Build ${{ github.ref_name }}
 on:
-  push:
-    branches: [main, master]
-    tags: ['v*']
   workflow_dispatch:
     inputs:
-      source_ref:
-        description: Private source branch, tag or commit
-        required: false
-        type: string
       source_zip:
         description: Repository-relative ZIP path (optional when only one ZIP exists)
         required: false
@@ -33,15 +26,6 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
-      - name: Checkout private source
-        if: vars.MAGIS_SOURCE_REPO != ''
-        uses: actions/checkout@v4
-        with:
-          repository: ${{ vars.MAGIS_SOURCE_REPO }}
-          ref: ${{ inputs.source_ref || vars.MAGIS_SOURCE_REF || 'main' }}
-          token: ${{ secrets.MAGIS_SOURCE_TOKEN }}
-          path: private-source
-          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -49,7 +33,86 @@ jobs:
         id: resolve
         env:
           SOURCE_ZIP: ${{ inputs.source_zip }}
-        run: python .github/scripts/resolve-source.py
+        shell: pwsh
+        run: |
+          @'
+          import os, pathlib, stat, sys, zipfile, subprocess
+          root=pathlib.Path(os.environ['GITHUB_WORKSPACE']).resolve()
+          def report_project(project):
+              project=str(project)
+              if chr(10) in project or chr(13) in project: sys.exit('Invalid project path')
+              with open(os.environ['GITHUB_ENV'],'a',encoding='utf-8') as f: f.write('BRIDGE_SOURCE='+project+chr(10))
+              print('Resolved source project:',project)
+          private=root/'source'
+          for folder in (private,root):
+              if (folder/'go.mod').is_file() and (folder/'main.go').is_file() and not os.environ.get('SOURCE_ZIP','').strip():
+                  report_project(folder)
+                  sys.exit(0)
+          if private.is_dir():
+              root=private
+          requested=os.environ.get('SOURCE_ZIP','').strip()
+          if requested:
+              archive=(root/requested).resolve()
+              if not archive.is_relative_to(root) or not archive.is_file() or archive.suffix.lower()!='.zip':
+                  sys.exit('Select a ZIP inside the repository.')
+          else:
+              candidates=[]
+              for p in root.rglob('*'):
+                  if not p.is_file() or p.suffix.lower()!='.zip' or any(x in ('.git','.github') for x in p.relative_to(root).parts):
+                      continue
+                  try:
+                      with zipfile.ZipFile(p) as z:
+                          names={n.replace(chr(92),'/') for n in z.namelist()}
+                          for n in names:
+                              if n.split('/')[-1]!='go.mod': continue
+                              prefix=n[:-6]
+                              if prefix+'main.go' not in names or prefix+'ui.html' not in names: continue
+                              with z.open(n) as f:
+                                  module=f.read(4096).decode('utf-8',errors='replace').splitlines()
+                              if any(line.strip()=='module magis' for line in module):
+                                  stamp=subprocess.run(['git','log','-1','--format=%ct','--',str(p.relative_to(root))],cwd=root,capture_output=True,text=True,check=True).stdout.strip()
+                                  candidates.append((int(stamp or 0),str(p.relative_to(root)),p))
+                                  break
+                  except (zipfile.BadZipFile,OSError):
+                      print('Skipping unreadable ZIP:',p.name)
+              if not candidates:
+                  sys.exit('No Magis Bridge source ZIP found. Expected module magis with main.go and ui.html.')
+              candidates.sort(key=lambda x:(x[0],x[1]),reverse=True)
+              archive=candidates[0][2]
+              print('Matching ZIPs:',len(candidates),'Selected:',archive.relative_to(root))
+          if os.environ.get('GITHUB_OUTPUT'):
+              rel=str(archive.relative_to(root)).replace(os.sep,'/')
+              if chr(10) in rel or chr(13) in rel: sys.exit('Invalid ZIP name')
+              with open(os.environ['GITHUB_OUTPUT'],'a',encoding='utf-8') as f: f.write('archive='+rel+'\n')
+          dest=pathlib.Path(os.environ['RUNNER_TEMP'])/'bridge-source'
+          dest.mkdir(exist_ok=False)
+          with zipfile.ZipFile(archive) as z:
+              total=0
+              if len(z.infolist())>100000: sys.exit('Too many ZIP entries')
+              for info in z.infolist():
+                  name=info.filename.replace('\\','/')
+                  parts=pathlib.PurePosixPath(name).parts
+                  if not parts or name.startswith('/') or any(p in ('..','.') or ':' in p for p in parts) or stat.S_ISLNK(info.external_attr>>16):
+                      sys.exit('Unsafe ZIP entry')
+                  target=dest.joinpath(*parts).resolve()
+                  if not target.is_relative_to(dest): sys.exit('Unsafe ZIP path')
+                  total+=info.file_size
+                  if total>4*1024**3: sys.exit('Extracted ZIP exceeds 4 GiB')
+                  if info.is_dir(): target.mkdir(parents=True,exist_ok=True)
+                  else:
+                      target.parent.mkdir(parents=True,exist_ok=True)
+                      with z.open(info) as src, target.open('xb') as out:
+                          import shutil
+                          shutil.copyfileobj(src,out)
+          mods=[p for p in dest.rglob('go.mod') if '.git' not in p.parts and 'vendor' not in p.parts]
+          if len(mods)!=1: sys.exit('Expected exactly one Go project in ZIP; found '+str(len(mods)))
+          project=str(mods[0].parent)
+          if '\n' in project or '\r' in project: sys.exit('Invalid project path')
+          with open(os.environ['GITHUB_ENV'],'a',encoding='utf-8') as f:
+              f.write('BRIDGE_SOURCE='+project+'\n')
+          print('Resolved source project:',project)
+          '@ | python -
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - uses: actions/setup-go@v5
         with:
           go-version-file: ${{ env.BRIDGE_SOURCE }}/go.mod
@@ -114,62 +177,3 @@ jobs:
             ${{ env.BRIDGE_SOURCE }}/MagisBridge-Windows-x64.zip.sha256
           if-no-files-found: error
           retention-days: 14
-      - name: Save release files
-        if: startsWith(github.ref, 'refs/tags/v')
-        uses: actions/upload-artifact@v4
-        with:
-          name: release-files
-          path: |
-            ${{ env.BRIDGE_SOURCE }}/MagisBridge-Windows-x64.zip
-            ${{ env.BRIDGE_SOURCE }}/MagisBridge-Windows-x64.zip.sha256
-          if-no-files-found: error
-  release:
-    if: startsWith(github.ref, 'refs/tags/v')
-    needs: windows
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: release-files
-      - name: Publish tagged release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          TAG: ${{ github.ref_name }}
-        run: |
-          gh release create "$TAG" MagisBridge-Windows-x64.zip MagisBridge-Windows-x64.zip.sha256 --verify-tag --generate-notes
-
-  clean-source-zips:
-    needs: windows
-    if: needs.windows.outputs.source != '' && vars.MAGIS_SOURCE_REPO == '' && github.ref_type == 'branch' && github.event_name == 'push' && (github.ref_name == 'main' || github.ref_name == 'master')
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    concurrency:
-      group: source-cleanup-${{ github.ref }}
-      cancel-in-progress: false
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref_name }}
-          fetch-depth: 0
-      - name: Remove older matching source ZIPs
-        env:
-          KEEP_ZIP: ${{ needs.windows.outputs.source }}
-          BUILT_SHA: ${{ github.sha }}
-          BRANCH: ${{ github.ref_name }}
-        run: |
-          git fetch origin "$BRANCH"
-          if [ "$(git rev-parse HEAD)" != "$BUILT_SHA" ] || [ "$(git rev-parse FETCH_HEAD)" != "$BUILT_SHA" ]; then
-            echo "Branch changed since build; skipping cleanup."
-            exit 0
-          fi
-          python3 .github/scripts/clean-source-zips.py
-          git add -u
-          if git diff --cached --quiet; then exit 0; fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Remove older Magis Bridge source ZIPs [skip ci]"
-          git push origin "HEAD:$BRANCH"
