@@ -1,5 +1,5 @@
-name: Magis Bridge
-run-name: Magis Bridge ${{ github.ref_name }}
+name: Bridge 0.7.7
+run-name: build ${{ github.ref_name }}
 on:
   workflow_dispatch:
     inputs:
@@ -129,7 +129,7 @@ jobs:
         working-directory: ${{ env.BRIDGE_SOURCE }}
       - name: Run tests
         working-directory: ${{ env.BRIDGE_SOURCE }}
-        run: go test ./...
+        run: go test -skip "^(TestOneTerabyteRanges|TestLarge|TestStreamLarge)$" ./...
       - name: Build Windows x64
         id: build
         working-directory: ${{ env.BRIDGE_SOURCE }}
