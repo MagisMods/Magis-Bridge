@@ -1,9 +1,0 @@
-dist/
-*.exe
-*.test
-__pycache__/
-*.pyc
-transferlog.txt
-errorlog.txt
-Uploads/
-signed/

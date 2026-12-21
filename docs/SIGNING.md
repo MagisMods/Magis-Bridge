@@ -1,6 +1,6 @@
 # Release signing
 
-Two separate signatures are used. Both run only for vX.Y.Z tags, and builds without them still work.
+Two separate signatures are used. Both run on every build when their secrets are set, and builds without them still work.
 
 ## 1. Update key (needed for automatic updates, free)
 1. Run `go run ./tools/release keygen` on your own PC.

@@ -68,7 +68,7 @@ Tested means automated tests on Linux over loopback or an emulated link. Nothing
 - [x] Low compute use: one adaptive timer in the window, no work while hidden, reused buffers, cheaper packet handling
 - [x] Fixed a stall of about 20 seconds when an extra connection between swarm members was lost
 - [x] Real 20 GB transfer with a stop and resume on one PC, and bookkeeping for 250 GB
-- [x] Separate torrent engine, stage 1 (TORRENT_ROADMAP.md)
+- [x] Separate torrent engine, stage 1
 
 ## Added in v1.4.0-preview
 - [x] Join or rejoin while the sender is offline: helpers act as backup meeting points, and links can carry their addresses with the file's fingerprint
@@ -117,7 +117,7 @@ Tested means automated tests on Linux over loopback or an emulated link. Nothing
 - [ ] CPU, memory and battery use measured on Windows
 
 ## Torrents, separate from the app
-See TORRENT_ROADMAP.md. Stage 1 of 4 is done.
+Stage 1 of 4 is done.
 
 ## Changed in v1.5.2-beta
 - New gold and graphite look on every tab (same layout and tab order).
@@ -125,4 +125,5 @@ See TORRENT_ROADMAP.md. Stage 1 of 4 is done.
 - The bridge picture background was removed: smaller app, less to draw.
 - GitHub build (Bridge.yml): upload a source ZIP and it unpacks into the main folder (README and all), removes the older source files and older ZIPs, builds, tests, and publishes a new release for every build with this change log.
 - The version label is now beta instead of preview (menu, footer and file names). Releases are tagged with the plain number, like v1.5.2, so the app's update check finds them.
+- Docs reorganised: README.md (formatted for GitHub, rewritten) is at the top and the guides are in the docs folder; HANDOFF.md and the legacy notes are no longer part of the source. Only the README and docs are unpacked into the repository; the source stays in the ZIP.
 - No feature changes.
