@@ -140,7 +140,10 @@ jobs:
                   if found_project and (best is None or vkey(found_project) > best[0]): best = (vkey(found_project), found_project, p)
               if best: project, chosen_zip = best[1], best[2]; break
           if not project: sys.exit('No Magis Bridge source found. Upload a ZIP containing go.mod, main.go and ui.html.')
+          mv = re.search(r'buildVersion = "(v[0-9A-Za-z.-]+)"', (project / 'updates.go').read_text(encoding='utf-8', errors='replace'))
           rel = chosen_zip.relative_to(root)
+          # The kept ZIP is listed by version, like: Magis-Bridge v1.5.2-preview (Source).zip
+          if mv: rel = rel.parent / ('Magis-Bridge ' + mv.group(1) + ' (Source).zip')
           saved = temp / 'keep.zip'; shutil.copy2(chosen_zip, saved)
           for item in list(root.iterdir()):
               if item.name in KEEP: continue
@@ -203,6 +206,7 @@ jobs:
     timeout-minutes: 45
     outputs:
       version: ${{ steps.build.outputs.version }}
+      tag: ${{ steps.build.outputs.tag }}
     env:
       CGO_ENABLED: '0'
       BRIDGE_SOURCE: ${{ github.workspace }}
@@ -262,6 +266,10 @@ jobs:
           go build -trimpath -buildvcs=false -ldflags $flags -o dist/MagisBridge.exe .
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           "version=$version" >> $env:GITHUB_OUTPUT
+          # The app's update check only recognises plain vX.Y.Z tags, so the release tag drops -beta.
+          $tag = $version -replace '^(v[0-9]+\.[0-9]+\.[0-9]+).*$', '$1'
+          if ($tag -cnotmatch '^v[0-9]+\.[0-9]+\.[0-9]+$') { throw 'Version must start with vX.Y.Z' }
+          "tag=$tag" >> $env:GITHUB_OUTPUT
       - name: Sign executable
         if: env.CAN_SIGN_EXE == 'true'
         uses: Azure/artifact-signing-action@c7ab2a863ab5f9a846ddb8265964877ef296ee82 # v2.0.0
@@ -295,7 +303,7 @@ jobs:
         working-directory: ${{ env.BRIDGE_SOURCE }}
         shell: pwsh
         env:
-          VERSION: ${{ steps.build.outputs.version }}
+          VERSION: ${{ steps.build.outputs.tag }}
           MAGIS_UPDATE_KEY: ${{ secrets.MAGIS_UPDATE_KEY }}
           MAGIS_UPDATE_PUBKEY: ${{ vars.MAGIS_UPDATE_PUBKEY }}
         run: |
@@ -361,7 +369,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          TAG: ${{ needs.windows.outputs.version }}
+          TAG: ${{ needs.windows.outputs.tag }}
+          VERSION: ${{ needs.windows.outputs.version }}
           SHA: ${{ inputs.sha }}
           RUN: ${{ github.run_number }}
         run: |
@@ -370,4 +379,4 @@ jobs:
           # Building the same version again replaces its release.
           gh release delete "$TAG" --cleanup-tag --yes 2>/dev/null || true
           # Not marked as a pre-release so the app's update check (latest release) can find it.
-          gh release create "$TAG" "${files[@]}" --target "$SHA" --title "Magis Bridge $TAG (build #$RUN)" --notes-file release-notes.md --latest
+          gh release create "$TAG" "${files[@]}" --target "$SHA" --title "Magis Bridge $VERSION (build #$RUN)" --notes-file release-notes.md --latest
