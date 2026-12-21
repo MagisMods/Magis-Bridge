@@ -126,4 +126,4 @@ Stage 1 of 4 is done.
 - GitHub build (Bridge.yml): upload a source ZIP and it unpacks into the main folder (README and all), removes the older source files and older ZIPs, builds, tests, and publishes a new release for every build with this change log.
 - The version label is now beta instead of preview (menu, footer and file names). Releases are tagged with the plain number, like v1.5.2, so the app's update check finds them.
 - Docs reorganised: README.md (formatted for GitHub, rewritten) is at the top and the guides are in the docs folder; HANDOFF.md and the legacy notes are no longer part of the source. Only the README and docs are unpacked into the repository; the source stays in the ZIP.
-- No feature changes.
+- Updates: the app checks GitHub every time it opens. When a newer release exists, an Update available button appears; hovering shows what is new, and clicking downloads it with a progress box and restarts into the new version (waits if a transfer is running). Nothing installs unless the person clicks. Needs the update key set up once.
