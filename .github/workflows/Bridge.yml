@@ -34,7 +34,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   unpack:
-    name: ${{ inputs.stage == 'unpacking' && format('Unpacking {0}', inputs.label) || 'Find the uploaded source' }}
+    name: Unpack the source
     if: inputs.stage == '' || inputs.stage == 'unpacking'
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -200,7 +200,7 @@ jobs:
           BRANCH: ${{ github.ref_name }}
         run: gh workflow run Bridge.yml --ref "$BRANCH" -f stage=unpacked -f sha="$SHA" -f version="$VERSION" -f label="$LABEL"
   unpacked:
-    name: Source ${{ inputs.label }} is in the main folder
+    name: Source is in the main folder
     if: inputs.stage == 'unpacked'
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -491,7 +491,12 @@ jobs:
           # Building the same version again replaces its release.
           gh release delete "$TAG" --cleanup-tag --yes 2>/dev/null || true
           # Not marked as a pre-release so the app's update check (latest release) can find it.
-          gh release create "$TAG" "${files[@]}" --target "$SHA" --title "Magis Bridge $LABEL (build #$RUN)" --notes-file release-notes.md --latest
+          if ! gh release create "$TAG" "${files[@]}" --target "$SHA" --title "Magis Bridge $LABEL (build #$RUN)" --notes-file release-notes.md --latest; then
+            echo '--- Details of the refusal (send these lines to the helper) ---'
+            gh api -i -X POST "repos/$GH_REPO/releases" -f tag_name="$TAG" -f target_commitish="$SHA" -f name=diagnostic -F draft=true 2>&1 | grep -iE 'HTTP/|message|x-accepted|x-github-request|rule|documentation' || true
+            gh api "repos/$GH_REPO/releases?per_page=100" --jq '.[] | select(.name=="diagnostic") | .id' 2>/dev/null | while read -r id; do gh api -X DELETE "repos/$GH_REPO/releases/$id" || true; done
+            exit 1
+          fi
           # Keep only the newest 3 releases; older ones and their tags are deleted.
           gh release list --limit 100 --json tagName,createdAt --jq 'sort_by(.createdAt) | reverse | .[3:] | .[].tagName' | while read -r old; do
             [[ "$old" =~ ^v[0-9A-Za-z.-]{1,40}$ ]] || continue
