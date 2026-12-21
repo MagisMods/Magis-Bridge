@@ -1,5 +1,5 @@
 name: Bridge
-run-name: ${{ inputs.stage == 'build' && format('Build - MagisBridge {0}', inputs.version) || inputs.stage == 'unpacked' && format('Unpacked Source {0}', inputs.version) || 'Unpack - MagisBridge source' }}
+run-name: ${{ inputs.stage == 'build' && format('Build - MagisBridge {0}', inputs.label) || inputs.stage == 'unpacked' && format('Unpacked Source {0}', inputs.version) || inputs.stage == 'unpacking' && format('Unpacking - Source {0}', inputs.version) || 'Unpack - MagisBridge source' }}
 # Upload a new source ZIP and this does everything: unpacks it into the main folder
 # (replacing the previous source), builds, tests, and publishes a new release.
 on:
@@ -12,6 +12,10 @@ on:
         required: false
         type: string
       stage:
+        description: Set automatically. Leave empty.
+        required: false
+        type: string
+      label:
         description: Set automatically. Leave empty.
         required: false
         type: string
@@ -30,8 +34,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   unpack:
-    name: Unpack source
-    if: inputs.stage == ''
+    name: ${{ inputs.stage == 'unpacking' && format('Unpacking {0}', inputs.label) || 'Find the uploaded source' }}
+    if: inputs.stage == '' || inputs.stage == 'unpacking'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -40,6 +44,7 @@ jobs:
     outputs:
       sha: ${{ steps.unpack.outputs.sha }}
       version: ${{ steps.unpack.outputs.version }}
+      label: ${{ steps.unpack.outputs.label }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -48,6 +53,7 @@ jobs:
         id: unpack
         env:
           SOURCE_ZIP: ${{ inputs.source_zip }}
+          DRY: ${{ inputs.stage == '' && '1' || '' }}
         run: |
           python3 - <<'PY'
           import os, pathlib, re, shutil, stat, subprocess, sys, tempfile, zipfile
@@ -56,7 +62,10 @@ jobs:
           temp = P(os.environ['RUNNER_TEMP']).resolve()
           requested = os.environ.get('SOURCE_ZIP', '').strip()
           KEEP = ('.git', '.github')
-          SKIP = ('.git', '.github', 'dist', 'signed')
+          def labelof(v):
+              m = re.match(r'(v[0-9]+[.][0-9]+[.][0-9]+)(?:-([0-9A-Za-z.-]+))?', v or '')
+              if not m: return v or 'unknown'
+              return (m.group(2).capitalize() + ' ' if m.group(2) else '') + m.group(1)
           def git(*a):
               return subprocess.run(['git', *a], cwd=root, capture_output=True, text=True, check=True).stdout.strip()
           def projects(base):
@@ -98,25 +107,28 @@ jobs:
                   if len(matches) == 1: return matches[0]
                   if len(matches) > 1: raise ValueError('Multiple nested source projects')
               return None
+          VERSION = ''
           def finish():
               git('config', 'user.name', 'github-actions[bot]')
               git('config', 'user.email', '41898282+github-actions[bot]@users.noreply.github.com')
               git('add', '-A')
               if subprocess.run(['git', 'diff', '--cached', '--quiet'], cwd=root).returncode != 0:
-                  m = re.search(r'buildVersion = "(v[0-9A-Za-z.-]+)"', (root / 'updates.go').read_text(encoding='utf-8'))
-                  git('commit', '-m', 'Unpack ' + (m.group(1) if m else 'new') + ' source [skip ci]')
+                  git('commit', '-m', 'Unpack ' + (VERSION or 'new') + ' source [skip ci]')
                   git('push', 'origin', 'HEAD')
               with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as f:
                   f.write('sha=' + git('rev-parse', 'HEAD') + chr(10))
-                  mv = re.search(r'buildVersion = "(v[0-9A-Za-z.-]+)"', (root / 'updates.go').read_text(encoding='utf-8'))
-                  f.write('version=' + (mv.group(1) if mv else 'unknown') + chr(10))
+                  f.write('version=' + (VERSION or 'unknown') + chr(10))
+                  f.write('label=' + labelof(VERSION) + chr(10))
           if requested:
               chosen = (root / requested).resolve()
               if not chosen.is_relative_to(root) or not chosen.is_file(): sys.exit('Invalid source_zip path')
               groups = [[chosen]]
           else:
               if projects(root) and not [p for p in root.iterdir() if p.suffix.lower() == '.zip']:
-                  print('Source files are already in the main folder; nothing to unpack.'); finish(); sys.exit(0)
+                  print('Source files are already in the main folder; nothing to unpack.')
+                  m0 = re.search(r'buildVersion = "(v[0-9A-Za-z.-]+)"', (root / 'updates.go').read_text(encoding='utf-8', errors='replace'))
+                  VERSION = m0.group(1) if m0 else ''
+                  finish(); sys.exit(0)
               found = []
               for p in root.rglob('*'):
                   if p.is_file() and p.suffix.lower() == '.zip' and not any(x in KEEP for x in p.relative_to(root).parts):
@@ -142,31 +154,53 @@ jobs:
           if not project: sys.exit('No Magis Bridge source found. Upload a ZIP containing go.mod, main.go and ui.html.')
           mv = re.search(r'buildVersion = "(v[0-9A-Za-z.-]+)"', (project / 'updates.go').read_text(encoding='utf-8', errors='replace'))
           rel = chosen_zip.relative_to(root)
-          # The kept ZIP is listed by version, like: Magis-Bridge v1.5.2-preview (Source).zip
-          if mv: rel = rel.parent / ('Magis-Bridge ' + mv.group(1) + ' (Source).zip')
+          VERSION = mv.group(1) if mv else ''
+          if os.environ.get('DRY'):
+              # First run: only read which ZIP and version this is, so the next runs can be named after it.
+              with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as f:
+                  f.write('zip=' + rel.as_posix() + chr(10))
+                  f.write('version=' + (VERSION or 'unknown') + chr(10))
+                  f.write('label=' + labelof(VERSION) + chr(10))
+              print('Found', rel, '->', mv.group(1) if mv else 'unknown'); sys.exit(0)
+          # The kept ZIP is listed by version, like: Magis-Bridge Beta v1.5.2 (Source).zip
+          if mv: rel = rel.parent / ('Magis-Bridge ' + labelof(mv.group(1)) + ' (Source).zip')
           saved = temp / 'keep.zip'; shutil.copy2(chosen_zip, saved)
           for item in list(root.iterdir()):
               if item.name in KEEP: continue
               shutil.rmtree(item) if item.is_dir() else item.unlink()
-          for item in project.iterdir():
-              if item.name in SKIP or item.suffix.lower() in ('.exe', '.test', '.prof'): continue
-              dest = root / item.name
+          # Only the README and the guides are unpacked; the source stays inside the ZIP.
+          for name in ('README.md', 'docs'):
+              item = project / name
+              if not item.exists(): continue
+              dest = root / name
               shutil.copytree(item, dest) if item.is_dir() else shutil.copy2(item, dest)
           (root / rel).parent.mkdir(parents=True, exist_ok=True)
           shutil.copy2(saved, root / rel)
-          print('Unpacked', rel, 'into the main folder; older source files were removed.')
+          print('Unpacked', rel, '- README and guides are in the main folder; older source files were removed.')
           finish()
           PY
+      - name: Start unpacking, named after the version
+        if: inputs.stage == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ZIP: ${{ steps.unpack.outputs.zip }}
+          VERSION: ${{ steps.unpack.outputs.version }}
+          LABEL: ${{ steps.unpack.outputs.label }}
+          BRANCH: ${{ github.ref_name }}
+        run: gh workflow run Bridge.yml --ref "$BRANCH" -f stage=unpacking -f source_zip="$ZIP" -f version="$VERSION" -f label="$LABEL"
       - name: Record the unpacked source
+        if: inputs.stage == 'unpacking'
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           SHA: ${{ steps.unpack.outputs.sha }}
           VERSION: ${{ steps.unpack.outputs.version }}
+          LABEL: ${{ steps.unpack.outputs.label }}
           BRANCH: ${{ github.ref_name }}
-        run: gh workflow run Bridge.yml --ref "$BRANCH" -f stage=unpacked -f sha="$SHA" -f version="$VERSION"
+        run: gh workflow run Bridge.yml --ref "$BRANCH" -f stage=unpacked -f sha="$SHA" -f version="$VERSION" -f label="$LABEL"
   unpacked:
-    name: Source ${{ inputs.version }} is in the main folder
+    name: Source ${{ inputs.label }} is in the main folder
     if: inputs.stage == 'unpacked'
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -181,15 +215,21 @@ jobs:
       - name: Check the unpacked source
         env:
           VERSION: ${{ inputs.version }}
+          LABEL: ${{ inputs.label }}
         run: |
-          grep -q "buildVersion = \"$VERSION\"" updates.go || { echo "updates.go does not say $VERSION"; exit 1; }
-          test -f README.txt || { echo 'README.txt is missing'; exit 1; }
+          test -f README.md || { echo 'README.md is missing'; exit 1; }
+          test -d docs || { echo 'docs folder is missing'; exit 1; }
+          zip="Magis-Bridge $LABEL (Source).zip"
+          test -f "$zip" || { echo "$zip is missing"; exit 1; }
+          unzip -p "$zip" updates.go | grep -q "buildVersion = \"$VERSION\"" || { echo "The ZIP does not say $VERSION"; exit 1; }
           {
-            echo "## Unpacked Source $VERSION"
+            echo "## MagisBridge $LABEL (Source)"
             echo
-            echo "Files in the main folder: $(git ls-files | wc -l)"
+            echo "The README and guides are in the main folder. The source is kept in the ZIP:"
             echo
-            echo "README.txt, the source and its folders are in the main folder; older source files were removed."
+            echo "- $zip"
+            echo
+            echo "Older source files and ZIPs were removed."
           } >> "$GITHUB_STEP_SUMMARY"
       - name: Start the build
         env:
@@ -197,10 +237,11 @@ jobs:
           GH_REPO: ${{ github.repository }}
           SHA: ${{ inputs.sha }}
           VERSION: ${{ inputs.version }}
+          LABEL: ${{ inputs.label }}
           BRANCH: ${{ github.ref_name }}
-        run: gh workflow run Bridge.yml --ref "$BRANCH" -f stage=build -f sha="$SHA" -f version="$VERSION"
+        run: gh workflow run Bridge.yml --ref "$BRANCH" -f stage=build -f sha="$SHA" -f version="$VERSION" -f label="$LABEL"
   windows:
-    name: Build - MagisBridge ${{ inputs.version }}
+    name: Build - MagisBridge ${{ inputs.label }}
     if: inputs.stage == 'build'
     runs-on: windows-2022
     timeout-minutes: 45
@@ -209,7 +250,6 @@ jobs:
       tag: ${{ steps.build.outputs.tag }}
     env:
       CGO_ENABLED: '0'
-      BRIDGE_SOURCE: ${{ github.workspace }}
       UPDATE_REPO: ${{ vars.MAGIS_RELEASE_REPO }}
       UPDATE_PUBKEY: ${{ vars.MAGIS_UPDATE_PUBKEY }}
       OFFICIAL_KEYS: ${{ vars.MAGIS_OFFICIAL_KEYS }}
@@ -221,6 +261,76 @@ jobs:
         with:
           ref: ${{ inputs.sha }}
           persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Extract the source from the kept ZIP
+        shell: pwsh
+        run: |
+          @'
+          import os, pathlib, stat, subprocess, sys, tempfile, zipfile, shutil
+          P = pathlib.Path
+          root = P(os.environ['GITHUB_WORKSPACE']).resolve()
+          temp = P(os.environ['RUNNER_TEMP']).resolve()
+          def projects(base):
+              found = []
+              for p in base.rglob('go.mod'):
+                  if any(x in ('.git', '.github', 'vendor', 'node_modules') for x in p.relative_to(base).parts): continue
+                  if (p.parent / 'main.go').is_file() and (p.parent / 'ui.html').is_file(): found.append(p.parent)
+              return found
+          def unpack(archive, dest):
+              dest.mkdir(parents=True, exist_ok=False)
+              with zipfile.ZipFile(archive) as z:
+                  entries = z.infolist()
+                  if len(entries) > 100000 or sum(i.file_size for i in entries) > 4 * 1024**3: raise ValueError('ZIP exceeds extraction limits')
+                  for i in entries:
+                      name = i.filename.replace(chr(92), '/')
+                      parts = pathlib.PurePosixPath(name).parts
+                      if not parts or name.startswith('/') or any(x == '..' or ':' in x for x in parts) or stat.S_ISLNK(i.external_attr >> 16): raise ValueError('Unsafe ZIP entry')
+                      out = dest.joinpath(*parts).resolve()
+                      if not out.is_relative_to(dest.resolve()): raise ValueError('Unsafe ZIP path')
+                      if i.is_dir(): out.mkdir(parents=True, exist_ok=True)
+                      else:
+                          out.parent.mkdir(parents=True, exist_ok=True)
+                          with z.open(i) as src, out.open('xb') as dst: shutil.copyfileobj(src, dst)
+          def locate(archive, depth=0):
+              base = P(tempfile.mkdtemp(prefix='bridge-', dir=temp)) / 'unpacked'
+              unpack(archive, base)
+              found = projects(base)
+              if len(found) == 1: return found[0]
+              if len(found) > 1: raise ValueError('Multiple Go projects in ZIP')
+              if depth < 2:
+                  matches = []
+                  for p in [q for q in base.rglob('*') if q.is_file() and q.suffix.lower() == '.zip']:
+                      try:
+                          r = locate(p, depth + 1)
+                          if r: matches.append(r)
+                      except (ValueError, zipfile.BadZipFile): pass
+                  if len(matches) == 1: return matches[0]
+                  if len(matches) > 1: raise ValueError('Multiple nested source projects')
+              return None
+          direct = projects(root)
+          if len(direct) == 1:
+              project = direct[0]
+          else:
+              zips = subprocess.run(['git', 'ls-files', '*.zip'], cwd=root, capture_output=True, text=True, check=True).stdout.splitlines()
+              ranked = []
+              for z in zips:
+                  stamp = subprocess.run(['git', 'log', '-1', '--format=%ct', '--', z], cwd=root, capture_output=True, text=True).stdout.strip()
+                  ranked.append((int(stamp or 0), z))
+              project = None
+              for _, z in sorted(ranked, reverse=True):
+                  print('Checking ZIP:', z)
+                  try: project = locate(root / z)
+                  except (ValueError, zipfile.BadZipFile) as e:
+                      print('Skipping invalid ZIP:', e); continue
+                  if project: break
+              if not project: sys.exit('No Magis Bridge source found in a ZIP in the repository.')
+          with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as f: f.write('BRIDGE_SOURCE=' + str(project) + chr(10))
+          print('Building project:', project)
+          '@ | python -
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - uses: actions/setup-go@v5
         with:
           go-version-file: ${{ env.BRIDGE_SOURCE }}/go.mod
@@ -316,10 +426,11 @@ jobs:
         working-directory: ${{ env.BRIDGE_SOURCE }}
         shell: pwsh
         run: |
-          Copy-Item README.txt,Notices.txt dist
+          Copy-Item README.md,Notices.txt dist
           Compress-Archive -Path dist/* -DestinationPath MagisBridge-Windows-x64.zip
           Get-FileHash MagisBridge-Windows-x64.zip -Algorithm SHA256 | ForEach-Object { $_.Hash.ToLower() + '  MagisBridge-Windows-x64.zip' } | Set-Content MagisBridge-Windows-x64.zip.sha256
       - name: Write change log
+        working-directory: ${{ env.BRIDGE_SOURCE }}
         shell: pwsh
         env:
           VERSION: ${{ steps.build.outputs.version }}
@@ -327,13 +438,13 @@ jobs:
         run: |
           $v = $env:VERSION
           $notes = "## Magis Bridge $v`n`n"
-          $log = Get-Content REMAINING_FEATURES.md -Raw -ErrorAction SilentlyContinue
+          $log = Get-Content docs/REMAINING_FEATURES.md -Raw -ErrorAction SilentlyContinue
           if ($log -and $log -match ('(?ms)^## Changed in ' + [regex]::Escape($v) + '[^\r\n]*\r?\n(.*?)(?=^## |\z)')) {
             $notes += "### What changed`n" + $Matches[1].Trim() + "`n`n"
           } else {
             $notes += "### What changed`nNo change log was written for this version.`n`n"
           }
-          $notes += "The full list of what is added and what still needs adding is REMAINING_FEATURES.md in the source.`n`n"
+          $notes += "The full list of what is added and what still needs adding is docs/REMAINING_FEATURES.md in the source.`n`n"
           $zip = (Get-FileHash MagisBridge-Windows-x64.zip -Algorithm SHA256).Hash.ToLower()
           $notes += "### Download`nUnzip MagisBridge-Windows-x64.zip and run MagisBridge.exe.`n`nSHA-256 of the ZIP: $zip`nBuilt from source commit $($env:COMMIT.Substring(0,7))`n"
           Set-Content release-notes.md $notes -Encoding utf8
@@ -371,6 +482,7 @@ jobs:
           GH_REPO: ${{ github.repository }}
           TAG: ${{ needs.windows.outputs.tag }}
           VERSION: ${{ needs.windows.outputs.version }}
+          LABEL: ${{ inputs.label }}
           SHA: ${{ inputs.sha }}
           RUN: ${{ github.run_number }}
         run: |
@@ -379,4 +491,4 @@ jobs:
           # Building the same version again replaces its release.
           gh release delete "$TAG" --cleanup-tag --yes 2>/dev/null || true
           # Not marked as a pre-release so the app's update check (latest release) can find it.
-          gh release create "$TAG" "${files[@]}" --target "$SHA" --title "Magis Bridge $VERSION (build #$RUN)" --notes-file release-notes.md --latest
+          gh release create "$TAG" "${files[@]}" --target "$SHA" --title "Magis Bridge $LABEL (build #$RUN)" --notes-file release-notes.md --latest
