@@ -1,0 +1,3 @@
+# Sharing addresses that new installs ask first for public listings.
+# One host per line, for example: my-pc.tail1234.ts.net
+# Leave empty to start only from addresses people add themselves.

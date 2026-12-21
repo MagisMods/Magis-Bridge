@@ -1,0 +1,2081 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=referrer content=no-referrer><title>Magis Bridge</title><style>
+*{box-sizing:border-box}body{margin:0;color:#edeef2;font:15px 'Segoe UI',Arial,sans-serif;background:linear-gradient(170deg,#141519 15%,#3c3d41 65%,#15161a);min-height:100vh}main{max-width:1100px;margin:30px auto;padding:0 18px}header{display:flex;justify-content:space-between;align-items:center;margin:0 0 24px}h1{font-size:29px;margin:0}h1 span{font-size:44px;color:#c5c6ca;margin-right:15px}small,.muted{color:#b6b7bb}header aside{text-align:right;line-height:1.7}.green{color:#c5c6ca}article{background:#232428ed;border:1px solid #45464a;border-radius:16px;padding:24px;box-shadow:0 15px 60px #0003}nav{display:flex;border-bottom:1px solid #45464a;margin-bottom:22px}nav button{flex:1;background:none;border:0;border-radius:0;color:#b6b7bb;padding:14px 5px}nav button.active{color:white;border-bottom:3px solid #c8c9cd;background:#ffffff05}button,input,select{font:inherit;color:inherit;border:1px solid #48494d;border-radius:8px;padding:10px 13px;background:#333438}button{cursor:pointer}button:hover{background:#48494d}button.primary{background:#e6e7eb;color:#1e1f23}input,select{background:#18191d}input:not([type=checkbox]){min-width:0;flex:1}label{display:block;font-size:12px;letter-spacing:1px;font-weight:600;margin:15px 0 7px}.row{display:flex;align-items:center;gap:10px;margin:10px 0}.between{justify-content:space-between}.row.wrap{flex-wrap:wrap}.formats button{flex:1}.selected{border-color:#c8c9cd;box-shadow:inset 0 -2px #c8c9cd}hr{border:0;border-top:1px solid #45464a;margin:18px 0}h2{font-size:18px;margin:10px 0}h3{font-size:15px;margin:10px 0}p{line-height:1.5;margin:8px 0}.list{max-height:235px;overflow:auto}.item{padding:12px 0;border-bottom:1px solid #45464a}.stats{display:flex;gap:30px;margin:15px 0}.stats div{flex:1}.stats strong{display:block;font-size:21px;margin-top:4px}.bar{height:7px;background:#45464a;border-radius:6px;overflow:hidden}.bar i{display:block;width:68%;height:100%;background:#c8c9cd}details{margin-top:15px}summary{cursor:pointer;color:#d5d6da}footer{text-align:center;margin:20px;color:#b6b7bb;font-size:12px}.notice{padding:9px 0;color:#c5c6ca}svg{width:100%;height:110px} .setting{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid #45464a} @media(max-width:750px){nav,.row,.stats{flex-wrap:wrap}header{align-items:flex-start}article{padding:15px}}
+
+body{background:radial-gradient(ellipse at 50% 85%,#3f4044 0%,#202125 55%,#141519 100%);font-size:14px}main{width:min(1360px,calc(100% - 48px));max-width:none;margin:20px auto;padding:0}header{margin-bottom:16px}article{padding:18px 24px;background:#232428e0}nav{margin-bottom:14px}nav button{padding:10px 5px}.lateral{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}.pane{min-width:0}.pane+.pane{border-left:1px solid #45464a;padding-left:28px}.row{margin:7px 0}label{margin:10px 0 5px}hr{margin:12px 0}.stats{gap:15px;margin:10px 0}.stats strong{font-size:19px}.list{max-height:290px}footer{margin:12px}details{margin-top:10px}svg{height:90px}.formats{display:grid;grid-template-columns:1fr 1fr}.formats button{font-size:13px}.setting{padding:9px 0}@media(max-width:800px){.lateral{grid-template-columns:1fr}.pane+.pane{border-left:0;padding-left:0;border-top:1px solid #45464a;padding-top:12px}main{width:calc(100% - 24px)}}
+
+body{background:radial-gradient(ellipse at 50% 90%,#393a3e,#1b1c20 65%,#15161a);font-size:14px}main{width:min(1360px,calc(100% - 48px));margin:22px auto}article{background:#212226e8;padding:0 24px 20px;border-color:#525357;box-shadow:0 16px 45px #0004}nav{margin-bottom:20px}nav button{padding:17px 5px}nav button.active{background:linear-gradient(transparent,#b4b5b915);border-bottom:2px solid #c6c7cb}.lateral{gap:24px;min-height:390px}.pane+.pane{padding-left:24px;border-color:#444549}button,input,select{padding:9px 12px;border-color:#646569;background:#313236}input,select{background:#191a1e}button.primary{background:#cacbcf;color:#202125;font-weight:600}.formats button{text-align:left;padding:12px}.formats strong{display:block;font-size:19px;margin-top:5px}.selected{background:#414246}.stats{background:#191a1e4f;border-radius:8px;padding:14px;gap:12px}.stats strong{font-size:23px}.item{padding:12px 10px;border-bottom:1px solid #3f4044}.item:hover{background:#ffffff05}.list{scrollbar-width:thin;scrollbar-color:#646569 transparent}.chart{background:#191a1e4f;border-radius:8px;padding:12px;margin-top:14px}.chart svg{height:100px}.drop{border:1px dashed #76777b;border-radius:8px;padding:12px;background:#191a1e40;margin-bottom:12px}.drop label{margin-top:0}.activity{background:#2d2e32;border-radius:8px;padding:12px;margin-top:20px}.activity h3{margin-top:0}.settings-layout{display:grid;grid-template-columns:190px 1fr;gap:24px}.settings-nav{display:flex;flex-direction:column;gap:7px;align-items:stretch}.settings-nav button{text-align:left}.settings-body{border-left:1px solid #444549;padding-left:24px}.setting{padding:13px 0}.setting input{accent-color:#c6c7cb}#notice:empty{display:none}footer{margin:14px 0} @media(max-width:800px){.settings-layout{grid-template-columns:1fr}.settings-nav{flex-direction:row;flex-wrap:wrap}.settings-body{border:0;padding:0}.lateral{min-height:0}}
+
+main{min-height:calc(100dvh - 36px);display:flex;flex-direction:column;margin:18px auto}article{flex:1;display:flex;flex-direction:column}#content{flex:1;display:flex;flex-direction:column;min-height:0}.lateral{flex:1;min-height:0}.pane{display:flex;flex-direction:column}.pane .chart{margin-top:auto}.chart svg{height:clamp(95px,17vh,190px)}.list{max-height:clamp(220px,40vh,430px)}.settings-layout{flex:1}.lower{margin-top:auto;padding-top:16px}.lower h3{color:#e4e5e9}.lower .item{padding:9px 0}.settings-body{display:flex;flex-direction:column}.settings-body .lower{margin-top:auto}.history-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;flex:1}.history-grid .list{max-height:45vh}.history-grid aside{border-left:1px solid #45464a;padding-left:24px}footer{margin:12px 0 0} @media(max-height:800px){main{margin:10px auto;min-height:calc(100dvh - 20px)}header{margin-bottom:8px}nav{margin-bottom:10px}nav button{padding:12px 5px}.row{margin:5px 0}.chart svg{height:95px}.lower{padding-top:8px}.stats{padding:10px}.item{padding:8px 6px}article{padding-bottom:12px}}@media(max-width:800px){.history-grid{grid-template-columns:1fr}.history-grid aside{border:0;padding:0}}
+
+.home-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr) minmax(0,1.15fr);gap:0;flex:1;min-height:0;background:#2b2c30;border:1px solid #55565a;border-radius:12px;overflow:hidden}.home-col{min-width:0;display:flex;flex-direction:column;padding:18px}.home-col+.home-col{border-left:1px solid #55565a}.home-overview{background:#222327}.home-col h2{margin:0 0 12px}.home-col .stats{gap:8px;padding:10px}.home-col .stats strong{font-size:20px}.home-col .row{flex-wrap:wrap}.home-col .list{max-height:clamp(200px,48vh,500px);overflow:auto}.discovery-option{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;margin:4px 0;padding:12px}.home-col .activity{margin-top:12px}.home-col .lower{margin-top:auto}.home-col .item{padding:12px 2px}.home-col input{width:100%}.home-col .primary{color:#202125}.home-col .stats small{font-size:11px}@media(max-width:850px){.home-layout{grid-template-columns:1fr}.home-col+.home-col{border-left:0;border-top:1px solid #55565a}}
+fieldset{border:0;padding:0;margin:0;min-width:0}fieldset:disabled{opacity:.38}fieldset:disabled button{cursor:default}.source-drop{min-height:175px;flex:1}.formats button{padding:8px 10px;min-height:76px;white-space:normal}.formats strong{font-size:18px;margin:2px 0}.formats small{display:block;font-size:11px;line-height:1.3;overflow-wrap:anywhere}.shared-list{background:#191a1e;border:1px solid #3b3c40;border-radius:9px;padding:14px;min-height:180px;flex:1;overflow-wrap:anywhere}.shared-list .row{flex-wrap:wrap}.shared-list b{min-width:0;overflow-wrap:anywhere}select{appearance:none;color-scheme:dark;background:#191a1e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23a8b6c5'/%3E%3C/svg%3E") no-repeat right 9px center;padding-right:30px;max-width:100%}select option{background:#222327;color:#edeef2}.tracker{width:100%;resize:vertical;background:#191a1e;color:#edeef2;border:1px solid #646569;border-radius:8px;padding:10px;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}.pane .row{flex-wrap:wrap}button{white-space:normal}  .bridge-shell{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px;min-height:0;height:clamp(340px,calc(100dvh - 220px),850px)}.bridge-index{background:#1d1e22;border:1px solid #444549;border-radius:10px;padding:14px;overflow:auto}.bridge-index button{display:block;width:100%;text-align:left;margin:7px 0;background:#2f3034}.bridge-scroll{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#646569 transparent;padding-right:10px;scroll-behavior:smooth}.bridge-group{background:#1d1e22;border:1px solid #444549;border-radius:10px;padding:16px;margin-bottom:12px;scroll-margin-top:2px;overflow-wrap:anywhere}.bridge-group h2{margin-top:0}.bridge-group .shared-list{min-height:0}.bridge-group .row{flex-wrap:wrap}.bridge-group .chart{margin-top:8px}@media(max-width:800px){.bridge-shell{grid-template-columns:1fr;height:auto}.bridge-index{display:none}.bridge-scroll{max-height:65vh}} 
+/* Refined desktop surfaces */
+article{border-color:#46474b;box-shadow:0 16px 50px #0004}button{transition:background .15s,border-color .15s}button:focus-visible,summary:focus-visible{outline:2px solid #bfc0c4;outline-offset:2px}.upload-view .lateral{align-items:stretch}.upload-view .pane{display:flex;flex-direction:column;min-width:0}.upload-view .source-drop,.share-panel{height:clamp(270px,43vh,440px);min-height:270px;flex:none;margin:0;box-sizing:border-box}.upload-view .source-drop{background:#1b1c20;border:1px solid #3b3c40;border-radius:12px;padding:16px}.share-panel{display:flex;flex-direction:column;background:#1b1c20;border:1px solid #3b3c40;border-radius:12px;padding:14px;gap:10px;overflow:hidden}.share-head,.share-foot,.share-title,.share-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.share-head h2{margin:0 0 3px;font-weight:600}.share-head h2 span{font-size:14px}.share-actions{display:flex;gap:5px;flex-wrap:wrap;align-items:center}.share-actions button{font-size:12px;padding:5px 9px;border-color:#46474b;background:#303135;border-radius:6px}.share-scroll{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;display:flex;flex-direction:column;gap:7px;padding-right:3px}.share-card{background:#222327;border-radius:8px;padding:9px 11px;overflow-wrap:anywhere}.share-card.running{background:#28292d}.share-title{flex-wrap:nowrap;align-items:flex-start}.folder-icon{display:grid;place-items:center;background:#37383c;color:#c8c9cd;border-radius:7px;width:32px;height:32px;flex:none;font-size:23px}.share-name{flex:1;min-width:0}.share-name small,.share-bottom small,.share-foot small{display:block}.share-bottom{margin-top:6px;padding-left:42px}.share-bottom b{font-size:13px;color:#cacbcf}.share-more{margin:0;position:relative}.share-more summary{list-style:none;padding:5px 8px}.share-more[open]>div{display:flex;gap:4px;flex-wrap:wrap}.share-foot{border-top:1px solid #37383c;padding-top:8px}.share-foot strong{font-size:21px;color:#cacbcf}.share-foot strong small{display:inline;font-size:12px}.share-foot svg{width:95px;height:30px}.bridge-group,.activity,.settings-body{border-color:#3b3c40}.upload-view .chart{margin-top:10px}.upload-view .formats button{min-height:65px}.upload-view fieldset{margin-top:10px}@media(max-width:800px){.upload-view .source-drop,.share-panel{height:340px}.share-bottom{padding-left:0}}
+.upload-view .source-drop,.upload-view .share-panel{height:clamp(319px,calc(100dvh - 454px),480px);padding:12px;gap:8px}
+.upload-view .chart,.upload-view fieldset{margin-top:auto}
+.upload-view .pane{gap:10px}
+.upload-view fieldset>.row:last-child{margin-bottom:0}
+.upload-view .chart svg{height:clamp(58px,11vh,120px)}
+.share-scroll{display:grid;grid-auto-rows:minmax(calc((100% - 14px)/3),auto);align-content:start;scroll-snap-type:y proximity}
+.share-card{display:grid;grid-template-columns:32px 1fr auto;align-items:center;column-gap:10px;padding:6px 10px;scroll-snap-align:start}
+.share-title,.share-bottom{display:contents}
+.share-card .folder-icon{grid-row:1/3}
+.share-name{grid-column:2;align-self:end;font-size:14px}
+.share-name small,.share-bottom>div:first-child small{display:inline;margin-left:8px;font-size:12px}
+.share-title>small{grid-column:3;grid-row:1;text-align:right;align-self:end;font-size:12px}
+.share-bottom>div:first-child{grid-column:2;align-self:start}
+.share-bottom .share-actions{grid-column:3;justify-content:end}
+.share-actions button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:28px;white-space:nowrap}
+.share-actions button:hover{background:#414246;border-color:#939498}
+.share-actions svg{width:14px;height:14px;flex:none}
+.share-foot{padding-top:6px}
+.share-foot>div{display:flex;align-items:center;gap:12px}
+.share-foot strong{font-size:17px}
+.share-head h2{font-size:19px;margin:0}
+.share-head small{font-size:12px}
+@media(max-height:830px){
+.upload-view .formats button{padding:5px 8px;min-height:56px}
+.upload-view .chart{padding:9px}
+.upload-view .chart svg{height:65px}
+}
+@media(max-width:1170px){
+.upload-view .source-drop,.upload-view .share-panel{height:390px}
+.share-card{grid-template-columns:1fr auto;gap:2px}
+.share-card .folder-icon{display:none}
+.share-name,.share-bottom>div:first-child{grid-column:1}
+.share-title>small,.share-bottom .share-actions{grid-column:2}
+.share-name small{display:block;margin:0}
+}
+@media(max-width:800px){.upload-view .source-drop{height:auto}.upload-view .share-panel{height:445px}}
+.share-card{line-height:16px}
+.share-actions button{line-height:16px}
+.share-head h2{line-height:22px}
+.share-head>div:first-child{line-height:16px}
+.share-more summary{line-height:16px}
+.share-card .share-actions{flex-wrap:nowrap}
+.share-more[open]>div{position:absolute;right:0;bottom:100%;padding:5px;background:#17181c;border-radius:7px;z-index:3;width:max-content}
+.share-card:first-child .share-more[open]>div{top:100%;bottom:auto}
+
+body{background:radial-gradient(ellipse at 50% 0,#303237,transparent 78%),#101114;color:#f0f1f4;accent-color:#dddfe6}
+h1{display:flex;align-items:center;gap:8px;letter-spacing:-.7px}
+h1 b{color:#c8cbd3}
+article{background:#1a1b1fee;border-color:#494b53;box-shadow:0 17px 55px #0005,inset 0 1px #ffffff08}
+nav button.active{background:linear-gradient(transparent,#e6e9f013);border-color:#ebeef5}
+button.primary{background:linear-gradient(#fafbfd,#c8ccd4);color:#15161a;border-color:#fff}
+.share-actions button{background:linear-gradient(#34363d,#292b31);border-color:#50535c}
+.share-actions button:hover{background:#42454c;border-color:#898d98}
+.share-card.running{background:linear-gradient(110deg,#292b32,#222429)}
+.share-card{box-shadow:inset 0 0 0 1px #ffffff09}
+.green{color:#b4dacb}
+/* Graph strokes are set by the renderer, including transparent pointer targets. */
+html{background:#0c0d10}
+body{background:none}
+main{width:min(1320px,90%)}
+article{background:rgba(16,18,23,.72);border-color:#dce2f442;box-shadow:0 12px 34px #0003}
+.home-layout,.home-overview,.upload-view .source-drop,.share-panel,.shared-list,.bridge-index,.bridge-group,.activity,.chart,.stats,.drop{background:rgba(20,22,28,.48);border-color:#dce2f431}
+.share-card,.share-card.running{background:#292c34a6;box-shadow:none}
+.share-card.running{background:#373a43a1}
+.share-actions button,button,button.primary,.bridge-index button{background:#30333bd9;border-color:#aeb5c049;color:#edf0f6;box-shadow:none;text-shadow:none}
+button.primary,button.selected{background:#40444ed9;border-color:#c8cfd980;color:#fff}
+button:hover:not(:disabled),.share-actions button:hover,.bridge-index button:hover{background:#464a54e0;border-color:#c8cfda99}
+nav button,nav button:hover:not(:disabled){background:transparent}
+nav button.active{background:#ffffff08;border-bottom:2px solid #c0c5cd}
+input,.tracker,select{background-color:#101217a6;border-color:#d4d8e059}
+input::placeholder,.tracker::placeholder{color:#b6bbc6}
+small,.muted,footer,nav button{color:#c9cdd6}
+@media(max-width:1300px){main{width:96%}}
+.home-col button.primary{color:#f3f4f7}fieldset:disabled{opacity:.55}
+
+select.dd-native{position:absolute!important;width:1px!important;height:1px!important;opacity:0;pointer-events:none}
+.dd-trigger{display:inline-flex;align-items:center;justify-content:space-between;gap:12px;min-width:95px;text-align:left;background:#292c35c9;border:1px solid #aeb5c059;color:#edf0f6;border-radius:8px;padding:9px 12px;font:inherit}
+.dd-trigger[aria-expanded=true]{background:#343740;border-color:#aeb5c0}
+.dd-trigger svg{width:14px;height:14px;flex:none}
+.dd-popup{position:fixed;z-index:10000;background:#20232bfa;border:1px solid #606570;border-radius:10px;padding:5px;box-shadow:0 10px 26px #0005;overflow:auto;color:#edf0f6;box-sizing:border-box;scrollbar-width:thin}
+.dd-popup[hidden]{display:none}
+.dd-option{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;text-align:left;border:0;border-radius:6px;background:transparent;color:inherit;font:inherit;white-space:normal}
+.dd-option[aria-selected=true]{background:#373b46;color:#fff}
+.dd-option:hover,.dd-option:focus-visible{background:#414550;outline:none}
+.dd-check{width:16px;flex:none;color:#d6dce7}
+.dd-trigger:disabled{opacity:.5}
+
+.bridge-index button{font-size:13px;padding:9px 10px}
+.bridge-group{scroll-margin-top:4px}
+.bridge-group h2{font-weight:600}
+
+.experimental-heading{border-bottom:1px solid #9297a24d;padding:4px 0 12px;margin-bottom:14px}
+.experimental-label{font-size:13px;letter-spacing:1.5px;font-weight:650;color:#d2d5dc}
+.experimental-heading p{font-size:13px;color:#b6bac3;margin:4px 0 0}
+.experimental-disabled{filter:grayscale(1);opacity:.48;pointer-events:none;user-select:none}
+.experimental-disabled button,.experimental-disabled select{box-shadow:none}
+[hidden]{display:none!important}header small{margin-left:10px;text-align:right}#login{margin-left:auto}#users{display:block}
+.box,dialog{background:#15171dd9;border:1px solid #555861;border-radius:12px;padding:16px;color:#eee}
+dialog::backdrop{background:#090a0cb0}
+.flex,.linkActions{display:flex;gap:7px;align-items:center;margin:9px 0;flex-wrap:wrap}
+input,.flex input{min-width:0;flex:1}#cards .rule,.entry{border-bottom:1px solid #ffffff24;padding:6px 0}
+#cards .rule{background:#ffffff06;border-radius:7px;margin-bottom:5px;padding:6px 10px}
+#cards .row{justify-content:space-between;margin:0}
+#cards button,.linkActions button,#titlebar button{font-size:12px;padding:6px 9px}
+#cards p,#safety,.pathStatus{font-size:12px;margin:3px 0}
+#cards,#entries{overflow:auto;max-height:320px}#cards:empty{display:none}
+.entry{display:flex;height:44px;align-items:center;gap:8px}.entry span:first-child{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#title{margin-right:auto;font-size:17px}
+#log,#recent{white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-height:55vh}
+#log{padding:16px;background:#11141ac9;border-radius:9px}
+#guide{grid-column:1/-1}#err,#dlError{color:#ffc1be}
+label{display:block;margin:12px 0 6px}#prepare{margin-top:12px}
+progress{width:100%;accent-color:#adbcc9}button:disabled{opacity:.45;cursor:default}
+#sources,#downloads{align-items:start}.formats{display:grid;grid-template-columns:1fr 1fr}
+.formats button[aria-pressed=true]{border-color:#c1c8d2;background:#424550}
+#nativeStatus,#headline,#detail,#cards strong,#cards p,#err,#dlError{overflow-wrap:anywhere}
+#nativeLink{width:100%}#experimental .bridge-shell{height:calc(100dvh - 290px)}
+#loginNote:empty,p:empty{display:none}#home .home-col{min-width:0}
+#experimental{overflow:hidden}#experimental .bridge-shell{overflow:hidden;grid-template-rows:minmax(0,1fr)}
+#experimental .bridge-scroll{min-height:0;overflow:hidden}
+#upGraph svg{height:52px}#upGraph .chart{margin-top:6px;padding:6px}
+#cards .rule{padding:4px 8px}.linkActions{margin:4px 0}
+#shares{padding:10px 14px}#guide{margin:0}
+.formats{gap:8px}#choose{min-height:clamp(320px,58vh,580px)}
+#cards .rule strong{min-width:0}#cards .row{flex-wrap:wrap}
+#cards .badge{font-size:12px;color:#b9dbd1}
+#titlebar{margin-top:0}#cards:has(.rule:nth-child(4)){max-height:264px}
+
+/* Compact share format selection */
+#sources .formats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+#sources .formats button{min-height:38px;height:auto;padding:7px 5px;white-space:normal;line-height:1.25;font-size:12px}
+#sources .formats .estimate{display:block;margin-top:3px;font-size:10px;font-weight:400;color:#b7c0cb;overflow-wrap:anywhere}
+#estimateInfo{display:block;margin-top:5px}
+@media(max-width:1050px){#sources .formats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+#cards,#sharedLinks{overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;max-height:none}
+#cards:empty,#sharedLinks:empty{display:none}
+#cards .act,#cards .reroll{display:none!important}
+#linksPanel{margin-top:12px;padding:12px}
+#sharedLinks{margin-top:8px}
+.shared-link-row{padding:8px 0;border-bottom:1px solid #ffffff20}
+.shared-link-row:last-child{border-bottom:0}
+.shared-link-row small{display:block;overflow-wrap:anywhere;margin-bottom:5px}
+.link-field{display:flex;align-items:center;gap:4px;background:#15181c;border:1px solid #444b53;border-radius:8px;padding:4px}
+.link-field input{flex:1;min-width:0;width:0;background:transparent;border:0;padding:5px;font-size:12px}
+.link-field button{display:grid;place-items:center;width:30px;height:30px;padding:5px;background:transparent;border:1px solid transparent;color:#bfc7d0;flex:none}
+.link-field button:hover,.link-field button:focus-visible{background:#30363d;border-color:#555e68;color:white}
+.link-field svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#upGraph{margin-top:14px}#upGraph .chart{margin:0;padding:10px;border:1px solid #373d44;border-radius:9px}
+#upGraph svg{height:100px}
+
+#cards .rule{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:6px;padding:6px 8px}
+#cards .rule>.row{grid-column:1;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+#cards .rule>.linkActions{grid-column:2;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:3px;margin:0}
+#cards .rule>.pathStatus,#cards .rule>p,#cards .rule>progress,#cards .rule>input{grid-column:1/-1}
+#cards .rule button{padding:4px 6px;font-size:11px}
+.shared-link-row{padding:5px 0}
+.shared-link-row small{margin-bottom:3px}
+@media(max-width:1050px){#cards .rule{grid-template-columns:1fr}#cards .rule>.linkActions{grid-column:1;justify-content:flex-start}}
+
+.source-picker{display:grid;gap:8px;margin:8px 0 12px;min-width:0}
+.source-picker #src{display:block;width:100%;min-width:0;resize:vertical;overflow-wrap:anywhere;white-space:pre-wrap;font:14px/1.4 "Segoe UI",Arial,sans-serif;color:inherit;background:#191a1e;border:1px solid #646569;border-radius:8px;padding:9px 12px;min-height:40px}
+.picker-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.picker-actions button{width:100%;min-width:0;min-height:36px;padding:7px 10px;text-align:center}
+
+/* Separate, clearly defined scrolling windows */
+#cards:not(:empty),#sharedLinks:not(:empty){background:rgba(12,15,19,.46);border:1px solid #555e69;border-radius:9px;padding:6px;overflow-y:auto;scrollbar-gutter:stable;scrollbar-color:#79838f #242a31;scrollbar-width:thin}
+#cards:not(:empty){margin-top:8px}
+#cards::-webkit-scrollbar,#sharedLinks::-webkit-scrollbar{width:10px}
+#cards::-webkit-scrollbar-track,#sharedLinks::-webkit-scrollbar-track{background:#242a31;border-radius:8px}
+#cards::-webkit-scrollbar-thumb,#sharedLinks::-webkit-scrollbar-thumb{background:#79838f;border:2px solid #242a31;border-radius:8px}
+
+#cards:not(:empty),#sharedLinks:not(:empty){scrollbar-width:auto}
+#filesScrollHint,#linksScrollHint{display:block;margin:5px 2px 0;color:#aab4bf;font-size:11px}
+
+/* Balanced space on either side of each scrolling window */
+#cards:not(:empty),#sharedLinks:not(:empty){scrollbar-gutter:stable both-edges;padding:7px}
+#cards .rule,.shared-link-row{box-sizing:border-box}
+.link-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px}
+.link-name{font-size:14px;font-weight:650;color:#f1f3f6;overflow-wrap:anywhere;min-width:0}
+.link-status{flex:none;font-size:11px;font-weight:650;padding:3px 8px;border-radius:12px;border:1px solid}
+.link-status.active{color:#9ce6b8;background:#19392b;border-color:#376b4c}
+.link-status.disabled{color:#ffacac;background:#402325;border-color:#85464a}
+.shared-link-row{padding:8px 2px}
+
+/* File actions */
+#cards .file-actions{display:flex;align-items:center;gap:6px}
+#cards .file-actions .files{padding:6px 9px;min-height:30px}
+#cards .file-actions .toggle{width:32px;height:32px;display:grid;place-items:center;padding:6px;border:1px solid #59616c;background:#282e36;border-radius:7px}
+#cards .toggle svg{width:17px;height:17px;fill:none;stroke:#d4dbe4;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#cards .toggle:not(.playing) svg{fill:#a5dfb9;stroke:#a5dfb9}
+#cards .toggle:hover{background:#39424c;border-color:#8793a1}
+.link-field button:last-child:hover{color:#ffacac}
+
+/* Sharing workspace */
+html,body{height:auto;min-height:100%;overflow-y:auto}
+main{min-height:calc(100vh - 36px);height:auto}
+article{flex:1 0 auto;overflow:visible}
+#sources.share-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"share receive" "network network" "files links" "guide guide";gap:14px;align-items:start}
+#sharePanel{grid-area:share;min-width:0}
+#receivePanel{grid-area:receive;min-width:0}
+#sources #upGraph{grid-area:network;margin:0;min-width:0}
+#sources #upGraph .chart{background:rgba(20,22,28,.55)}
+#sources #upGraph svg{height:85px}
+#sources #shares{grid-area:files;min-width:0}
+#sources #linksPanel{grid-area:links;margin:0;min-width:0}
+#sources #guide{grid-area:guide}
+#sources #choose{min-height:0;padding:0;border:0;background:none}
+#receivePanel textarea,#receivePanel input{width:100%;min-width:0}
+#receivePanel .flex input{width:0}
+#receivePanel .row{flex-wrap:wrap}
+@media(max-width:780px){#sources.share-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"share" "receive" "network" "files" "links" "guide"}}
+
+/* Matched panels and compact, consistent list rows */
+#sources.share-grid{align-items:stretch;grid-template-rows:auto auto auto auto}
+#sources #sharePanel,#sources #receivePanel,#sources #shares,#sources #linksPanel{height:100%;display:flex;flex-direction:column;min-width:0}
+#sources #choose{display:flex;flex-direction:column;align-items:stretch;gap:4px}
+#sources #prepare{align-self:flex-start;margin:0 0 7px}
+#sources #shares,#sources #linksPanel{padding:14px}
+#sources #linksPanel>strong{font-size:16px;line-height:1.4;margin:0 0 8px}
+#sources #cards:not(:empty),#sources #sharedLinks:not(:empty){height:calc(5 * 76px + 16px);max-height:calc(5 * 76px + 16px)!important;overflow-y:scroll;margin:6px 0 0;padding:7px;flex:none}
+#sources #cards .rule,#sources .shared-link-row{height:76px;min-height:76px;margin:0;padding:7px 8px;overflow:hidden;border-radius:6px}
+#sources #cards .rule{grid-template-columns:minmax(0,1fr) auto;align-content:center}
+#sources .shared-link-row{border-bottom:1px solid #ffffff20;display:flex;flex-direction:column;justify-content:center;gap:4px}
+#sources .link-heading{margin:0;min-height:20px}
+#sources .link-name,#sources #cards strong{font-size:14px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sources .link-field{margin:0;padding:2px 4px;min-height:30px}
+#sources .link-field button{height:26px;width:26px;padding:4px}
+#sources .link-field svg{width:16px;height:16px}
+#sources #cards .file-actions .toggle{width:34px;height:34px;border-radius:9px;background:#242c35;border:1px solid #55616d;box-shadow:inset 0 1px #ffffff0d}
+#sources #cards .toggle svg{width:18px;height:18px;stroke-width:2;stroke-linecap:round}
+#sources #cards .toggle.playing svg{stroke:#d4dce5;stroke-width:2.5}
+#sources #cards .toggle:not(.playing) svg{fill:#a9e3be;stroke:#a9e3be;stroke-width:1.4;transform:translateX(1px)}
+#sources #cards .toggle:hover{background:#394650;border-color:#8193a2}
+#sources #cards .badge,#sources #cards p{font-size:11px}
+#sources #cards .rule>.pathStatus:empty{display:none}
+@media(max-width:1050px){#sources #cards .rule{grid-template-columns:minmax(0,1fr) auto}#sources #cards .rule>.file-actions{grid-column:2;justify-content:flex-end}}
+@media(max-width:780px){#sources.share-grid{grid-template-rows:auto}#sources #sharePanel,#sources #receivePanel,#sources #shares,#sources #linksPanel{height:auto}}
+
+/* Center panel headings and balance the list gutters */
+#sources #shares,#sources #linksPanel{align-items:stretch}
+#sources #titlebar{display:grid;grid-template-columns:1fr auto auto;align-items:center}
+#sources #titlebar #title{text-align:center}
+#sources #linksPanel>strong{text-align:center}
+#sources #cards:not(:empty),#sources #sharedLinks:not(:empty){scrollbar-width:thin;scrollbar-color:#414851 transparent;scrollbar-gutter:stable both-edges}
+#sources #cards::-webkit-scrollbar,#sources #sharedLinks::-webkit-scrollbar{width:5px}
+#sources #cards::-webkit-scrollbar-track,#sources #sharedLinks::-webkit-scrollbar-track{background:transparent}
+#sources #cards::-webkit-scrollbar-thumb,#sources #sharedLinks::-webkit-scrollbar-thumb{background:#414851;border:0;border-radius:8px}
+#sources #cards:hover,#sources #sharedLinks:hover{scrollbar-color:#69737f transparent}
+#sources #filesScrollHint,#sources #linksScrollHint{text-align:center}
+
+#sources #titlebar{position:relative;display:flex;justify-content:flex-end;min-height:34px}
+#sources #titlebar #title{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+#sources #shareLinkSearch{width:100%;margin:0;padding:7px 10px;min-height:34px}
+#sources #linksPanel>strong{min-height:34px;display:grid;place-items:center;margin:0}
+#sources .shared-link-row[hidden]{display:none!important}
+@media(max-width:1050px){#sources #titlebar{flex-wrap:wrap}#sources #titlebar #title{position:static;transform:none;flex:1;text-align:center}}
+
+#sources #prepare{align-self:flex-start;width:auto;min-width:clamp(120px,25%,180px);min-height:38px;padding:7px 12px;margin:8px 0 0;font-size:13px;line-height:1.25}
+
+.network-page{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
+.network-page>.box{margin:0;min-width:0}
+.network-overview,.network-graph{grid-column:1/-1}
+.network-heading{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.network-heading h2,.network-page h2{margin:0 0 10px}
+.network-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+.network-stats>div{background:#22272e;border:1px solid #414852;border-radius:9px;padding:10px 12px;min-width:0}
+.network-stats small,.network-stats strong{display:block;overflow-wrap:anywhere}
+.network-stats strong{font-size:17px;margin-top:3px;color:#dce3ea}
+#networkConnection{color:#a7d9bd}
+.network-graph .chart{margin:0}
+.network-graph svg{height:clamp(110px,18vh,220px)}
+@media(max-width:780px){.network-page{grid-template-columns:1fr}.network-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+#sources #sharePanel{padding:16px 18px}
+#sources #choose{gap:4px}
+#sources #prepare{align-self:stretch;width:100%;min-width:0;min-height:38px;margin:12px 0 0;padding:7px 12px}
+#sources #err:empty{display:none}
+#sources #sharePanel:has(#work[hidden]){padding-bottom:16px}
+
+#sources #choose{flex:1}
+#sources #choose>.flex:has(label){margin-top:auto}
+
+/* Matching sharing and linking panels */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#sources .panel-heading{font-size:19px;line-height:1.3;font-weight:650;margin:0 0 8px;color:#f0f2f5}
+#sources #sharePanel,#sources #receivePanel{padding:16px 18px}
+#sources #choose{gap:8px}
+#sources .source-picker{margin:0;gap:8px}
+#sources .source-picker #src,#sources #nativeLink{display:block;width:100%;min-height:88px;height:88px;resize:vertical;padding:11px 12px;border:1px solid #555d67;border-radius:8px;background:#191c20;color:#eef1f4;font:14px/1.45 "Segoe UI",Arial,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+#sources .share-format-group{display:flex;flex-direction:column;gap:8px;margin-top:8px;padding:12px;border:1px solid #3d444d;border-radius:9px;background:rgba(20,23,28,.35)}
+#sources .share-format-group h3{font-size:15px;margin:0;color:#e0e5ea;font-weight:650}
+#sources .share-format-group #estimateInfo{margin:0}
+#sources .share-format-group .formats{margin:0}
+#sources .share-format-group #prepare{width:100%;margin:4px 0 0}
+#sources #receivePanel{display:flex;flex-direction:column;gap:8px}
+#sources #receivePanel label{margin:3px 0 0}
+#sources #receivePanel .flex,#sources #receivePanel .row{margin:0}
+#sources #receivePanel .peerInfo{margin:0}
+
+/* Paired file and link lists */
+#sources #shares,#sources #linksPanel{padding:14px;display:flex;flex-direction:column;align-items:stretch}
+#sources #titlebar,#sources #linksPanel>strong{height:36px;min-height:36px;margin:0;display:flex;align-items:center;justify-content:center}
+#sources #titlebar{justify-content:flex-end}
+#sources #titlebar #title{font-size:16px;text-align:center}
+#sources #linksPanel>strong{font-size:16px;text-align:center}
+#sources #search,#sources #shareLinkSearch{width:100%;height:36px;min-height:36px;padding:7px 10px;margin:0;box-sizing:border-box}
+#sources #cards:not(:empty),#sources #sharedLinks:not(:empty){margin:8px 0 0;height:396px;max-height:396px!important}
+#sources #cards .rule,#sources .shared-link-row{height:76px;min-height:76px}
+#sources #cards .rule{grid-template-columns:minmax(0,1fr) 116px;column-gap:8px;align-content:center;padding:6px 8px}
+#sources #cards .file-actions{display:grid;grid-template-columns:76px 34px;gap:4px;justify-content:end;align-content:center}
+#sources #cards .file-actions .files{width:76px;height:30px;min-height:30px;padding:4px 5px;font-size:11px;white-space:nowrap}
+#sources #cards .file-actions .toggle{width:34px;height:30px;border-radius:7px;padding:5px}
+#sources #cards .file-actions .file-status{grid-column:1/-1;width:100%;text-align:center;line-height:16px;padding:1px 5px;border-radius:6px}
+#sources #cards .rule>.row{align-self:start}
+#sources #cards .rule>p{grid-column:1;grid-row:2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sources #cards .rule>.file-actions{grid-column:2;grid-row:1/3}
+#sources #cards .rule>.pathStatus:not(:empty){grid-column:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sources #filesScrollHint,#sources #linksScrollHint{min-height:16px;margin:4px 0 0;text-align:center}
+#sources #speed{margin-top:auto}
+@media(max-width:1050px){#sources #titlebar #title{position:static;transform:none}}
+
+#sources #search,#sources #shareLinkSearch{flex:0 0 36px;height:36px;min-height:36px;max-height:36px}
+#sources #titlebar,#sources #linksPanel>strong{flex:0 0 36px}
+
+/* Compact confirmation controls */
+#promptBox form{display:flex;justify-content:flex-end;gap:6px;margin:12px 0 0}
+#promptBox form button,#promptBox form button.primary{width:78px;min-width:78px;height:30px;min-height:30px;padding:4px 8px;margin:0;border:1px solid #505760;border-radius:6px;background:#292e35;color:#e3e7ec;box-shadow:none;text-shadow:none;filter:none;font:600 12px "Segoe UI",Arial,sans-serif;transition:background .12s}
+#promptBox form button:hover,#promptBox form button.primary:hover{background:#343b44;border-color:#68727e;box-shadow:none;filter:none}
+#promptBox form button:focus-visible{outline:1px solid #aab4c0;outline-offset:2px;box-shadow:none}
+
+/* Flat, compact playback controls and status lights */
+#sources #titlebar #startAll,#sources #titlebar #stopAll{
+ display:inline-flex;align-items:center;justify-content:center;gap:5px;
+ width:78px;height:30px;min-height:30px;padding:4px 6px;margin:0;
+ border:1px solid #505963;border-radius:7px;background:#282e35;color:#dbe1e8;
+ box-shadow:none;text-shadow:none;filter:none;font-size:11px;font-weight:600
+}
+#sources #titlebar #startAll svg,#sources #titlebar #stopAll svg{width:14px;height:14px;fill:currentColor;flex:none}
+#sources #titlebar #startAll:hover:not(:disabled),#sources #titlebar #stopAll:hover:not(:disabled),
+#sources #cards .file-actions button:hover:not(:disabled){background:#343c45;border-color:#697480;box-shadow:none;filter:none}
+#sources #cards .file-actions{position:relative;display:grid;grid-template-columns:82px 34px;gap:4px;align-items:center}
+#sources #cards .file-actions .files,#sources #cards .file-actions .toggle{
+ height:32px;min-height:32px;padding:5px;display:flex;align-items:center;justify-content:center;
+ border:1px solid #515b65;border-radius:7px;background:#282e35;color:#dbe1e8;box-shadow:none;filter:none
+}
+#sources #cards .file-actions .files{width:82px;gap:4px;font-size:11px}
+#sources #cards .file-actions .files svg{width:14px;height:14px;flex:none}
+#sources #cards .file-actions .toggle{width:34px}
+#sources #cards .toggle svg{width:18px;height:18px;fill:currentColor;stroke:none;transform:none!important}
+#sources #cards .toggle:not(.playing) svg{fill:#a9dfbc;stroke:none}
+#sources .link-status,#sources .file-status{
+ display:block;position:relative;width:9px;height:9px;min-width:9px;padding:0;
+ border:0;border-radius:50%;font-size:0;line-height:0;overflow:hidden;background:#82909e
+}
+#sources .link-status.active,#sources .file-status.active{background:#76cf99}
+#sources .link-status.disabled,#sources .file-status.disabled{background:#e47d81}
+#sources #cards .file-actions .file-status{position:absolute;right:1px;top:-7px;grid-column:auto;width:8px;height:8px;min-width:8px}
+#sources .link-heading{justify-content:space-between}
+#sources #cards .rule{grid-template-columns:minmax(0,1fr) 120px}
+#sources #titlebar button:focus-visible,#sources #cards .file-actions button:focus-visible{outline:1px solid #aab4c0;outline-offset:2px}
+
+/* Match the paired list headers, search fields and footers */
+#sources #shares,#sources #linksPanel{min-width:0;display:flex;flex-direction:column;align-items:stretch}
+#sources #titlebar,#sources #linksPanel>strong{
+ position:relative;display:flex;align-items:center;justify-content:center;
+ flex:0 0 32px;height:32px;min-height:32px;margin:0
+}
+#sources #titlebar #title{position:absolute;left:50%;transform:translateX(-50%);font-size:15px;white-space:nowrap;text-align:center}
+#sources #titlebar #startAll,#sources #titlebar #stopAll{
+ position:absolute;right:0;width:59px;height:25px;min-height:25px;padding:3px 4px;
+ gap:3px;font-size:10px;border-radius:6px;box-shadow:none;filter:none
+}
+#sources #titlebar #startAll{right:63px}
+#sources #titlebar button svg{width:11px;height:11px}
+#sources #search,#sources #shareLinkSearch{
+ display:block;flex:0 0 32px;width:100%;height:32px;min-height:32px;max-height:32px;
+ box-sizing:border-box;margin:4px 0 0;padding:5px 10px;border-radius:7px;font-size:13px
+}
+#sources #cards:not(:empty),#sources #sharedLinks:not(:empty){flex:0 0 auto;margin:8px 0 0}
+#sources #filesScrollHint,#sources #linksScrollHint{
+ display:block;min-height:20px;margin:7px 0 2px;text-align:center;
+ font-size:12px;font-weight:600;letter-spacing:.01em;color:#b4beca
+}
+#sources #filesScrollHint strong,#sources #linksScrollHint strong{color:#e2e7ed;font-weight:700}
+#sources #speed{margin:4px 0 0}
+@media(max-width:900px) and (min-width:781px){
+ #sources #titlebar #title{position:absolute;left:50%;transform:translateX(-50%);font-size:14px}
+ #sources #titlebar #startAll,#sources #titlebar #stopAll{width:25px}
+ #sources #titlebar #startAll{right:29px}
+ #sources #titlebar button span{display:none}
+}
+
+/* File status follows the name; links retain their text labels */
+#sources #cards .file-name{display:inline-flex;align-items:center;gap:7px;min-width:0;max-width:100%}
+#sources #cards .file-name strong{min-width:0;overflow:hidden;text-overflow:ellipsis}
+#sources #cards .file-name .file-status{position:static;display:inline-block;flex:0 0 8px;width:8px;height:8px;min-width:8px;top:auto;right:auto}
+#sources #sharedLinks .link-status{
+ display:inline-block;position:static;width:auto;height:auto;min-width:0;padding:3px 8px;
+ border:1px solid;border-radius:12px;font-size:11px;line-height:1.25;font-weight:650;overflow:visible
+}
+#sources #sharedLinks .link-status.active{color:#9ce6b8;background:#19392b;border-color:#376b4c}
+#sources #sharedLinks .link-status.disabled{color:#ffacac;background:#402325;border-color:#85464a}
+
+/* Identical search fields in both partner panels */
+#sources #shares,#sources #linksPanel{box-sizing:border-box;width:100%;min-width:0;padding:14px}
+#sources .list-search{
+ appearance:none;-webkit-appearance:none;box-sizing:border-box;display:block;
+ flex:0 0 36px;width:100%;min-width:0;max-width:100%;height:36px;min-height:36px;max-height:36px;
+ margin:4px 0 0;padding:0 10px;border:1px solid #535b65;border-radius:7px;
+ background:#191c20;color:#eef1f4;font:13px/normal "Segoe UI",Arial,sans-serif;
+ box-shadow:none;outline-offset:2px
+}
+#sources #titlebar button{white-space:nowrap;flex-wrap:nowrap}
+@media(min-width:1051px){
+ #sources #titlebar #startAll,#sources #titlebar #stopAll{width:64px}
+ #sources #titlebar #startAll{right:68px}
+}
+
+/* Centered single-line list title with matching playback buttons */
+#sources #shares{container-type:inline-size}
+#sources #titlebar{
+ position:relative;display:flex;justify-content:flex-end;align-items:center;
+ flex:0 0 32px;height:32px;min-height:32px;flex-wrap:nowrap;margin:0
+}
+#sources #titlebar #title{
+ position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;
+ font-size:15px;line-height:1.2;text-align:center;margin:0
+}
+#sources #titlebar #startAll,#sources #titlebar #stopAll{
+ position:absolute;width:62px;height:26px;min-width:62px;min-height:26px;
+ display:inline-flex;align-items:center;justify-content:center;gap:3px;
+ padding:2px 4px;margin:0;white-space:nowrap;line-height:1;
+ font-size:10px;border-radius:6px
+}
+#sources #titlebar #startAll{right:66px}
+#sources #titlebar #stopAll{right:0}
+#sources #titlebar button span{display:inline;white-space:nowrap}
+#sources #titlebar button svg{width:11px;height:11px;flex:none}
+@container(max-width:350px){
+ #sources #titlebar #startAll,#sources #titlebar #stopAll{width:54px;min-width:54px;font-size:9px;padding:2px;gap:2px}
+ #sources #titlebar #startAll{right:58px}
+}
+@container(max-width:320px){
+ #sources #titlebar #startAll,#sources #titlebar #stopAll{width:27px;min-width:27px}
+ #sources #titlebar #startAll{right:31px}
+ #sources #titlebar button span{display:none}
+}
+
+/* More visible bridge scenery on Networking */
+.network-page{
+ padding:14px;border:1px solid #48515c;border-radius:13px;
+ background:
+  linear-gradient(180deg,rgba(17,21,27,.43),rgba(17,21,27,.30) 52%,rgba(17,21,27,.48)),
+  #171b21
+}
+.network-page>.box{background:rgba(20,23,29,.76);border-color:rgba(150,163,179,.32)}
+.network-page .network-graph{background:rgba(20,23,29,.53)}
+.network-page #netGraph .chart{background:transparent;border-color:rgba(150,163,179,.20)}
+.network-page .network-stats>div{background:rgba(35,40,48,.83)}
+
+/* One backdrop across every tab */
+.network-page{padding:0;border:0;background:none}
+.network-page>.box,.network-page .network-graph{background:rgba(25,28,34,.76);border-color:#48515c}
+.network-page #netGraph .chart{background:rgba(18,21,26,.38)}
+.network-page .network-download,.network-page .network-controls{
+ align-self:stretch;height:100%;min-height:160px;box-sizing:border-box;display:flex;flex-direction:column;align-items:stretch
+}
+.contribution-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
+.contribution-heading h3{margin:0;font-size:15px}
+#contributionTotal{font-size:13px;color:#dbe4ec}
+#contributionList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 12px;margin-top:8px}
+.contribution-row{display:flex;align-items:center;gap:7px;min-width:0;padding:5px 7px;background:rgba(23,26,31,.55);border:1px solid #424a54;border-radius:6px}
+.contribution-color{width:9px;height:9px;border-radius:50%;flex:none}
+.contribution-row>span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.contribution-row small{white-space:nowrap}
+@media(max-width:780px){#contributionList{grid-template-columns:1fr}}
+
+#sources .download-format-group{display:flex;flex-direction:column;gap:9px;margin-top:8px;padding:12px;border:1px solid #3d444d;border-radius:9px;background:rgba(20,23,28,.35)}
+#sources .download-format-group h3{font-size:15px;margin:0;color:#e0e5ea;font-weight:650}
+#sources .download-format-group label{margin:0;font-size:12px;color:#bdc7d2}
+#sources .download-format-group .flex{display:flex;gap:7px;align-items:stretch}
+#sources .download-format-group .flex input{flex:1;min-width:0;width:0}
+#sources .download-format-group button{min-height:35px;padding:6px 10px;white-space:nowrap}
+.auto-reuse{padding:9px 10px;border:1px solid #46515b;border-radius:7px;background:rgba(35,41,48,.55)}
+.auto-reuse strong,.auto-reuse small{display:block}
+.auto-reuse strong{font-size:13px;color:#dce5eb}
+.auto-reuse small{font-size:11px;line-height:1.4;margin-top:3px;overflow-wrap:anywhere}
+.auto-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#81cf9c;margin-right:4px}
+.reuse-advanced{margin:0;font-size:12px;color:#bdc7d2}
+.reuse-advanced summary{cursor:pointer}
+.reuse-advanced label,.reuse-advanced .flex{margin-top:6px!important}
+#sources .download-format-group .row{display:flex;gap:6px;flex-wrap:wrap;margin:0}
+@media(max-width:780px){#sources .download-format-group .flex{flex-wrap:wrap}#sources .download-format-group .flex input{flex-basis:100%;width:100%}}
+
+/* Interactive network graphs */
+.graph-header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.graph-header h2{margin:0;font-size:18px;line-height:1.3}
+.graph-options-host{position:relative;flex:none}
+.graph-options summary{list-style:none;cursor:pointer;white-space:nowrap;border:1px solid #505a65;border-radius:7px;background:#292f37;padding:6px 9px;font-size:12px;color:#dce3ea}
+.graph-options summary::-webkit-details-marker{display:none}
+.graph-options-menu,.contribution-menu{
+ background:#20252c;border:1px solid #55606b;border-radius:9px;padding:9px;box-shadow:0 7px 18px #0005;z-index:30
+}
+.graph-options-menu{position:absolute;top:calc(100% + 5px);right:0;width:185px;display:flex;flex-direction:column;gap:7px}
+.graph-options-menu label{font-size:12px;margin:0;color:#d2dae2;display:flex;align-items:center;gap:6px}
+.graph-options-menu input{width:auto;margin:0}
+.range-buttons{display:flex;gap:4px}
+.range-buttons button{flex:1;padding:4px;font-size:11px}
+.range-buttons button[aria-pressed=true]{background:#414b56;border-color:#788594}
+.compact-graph{
+ grid-area:network;min-width:0;border:1px solid #48515c;border-radius:10px;padding:12px;
+ background:rgba(25,28,34,.76);display:flex;flex-direction:column;gap:8px
+}
+.graph-shell .interactive-chart{margin:8px 0 0;background:rgba(18,21,26,.34);border:1px solid #3f4852;border-radius:8px;padding:9px}
+.graph-shell .interactive-chart svg{width:100%;height:clamp(115px,18vh,210px)}
+.compact-graph .interactive-chart svg{height:clamp(108px,15vh,155px)}
+.compact-legend:not([hidden]){max-height:110px;overflow:auto;scrollbar-width:thin}
+.graph-shell .line-hit{stroke:transparent;fill:none;opacity:0!important}
+.graph-shell .line-hit{cursor:pointer}
+.contribution-row{cursor:pointer;text-align:left;color:#e1e6ec;font:13px "Segoe UI",Arial,sans-serif;box-shadow:none}
+.contribution-row:hover{background:#303842;filter:none}
+.contribution-row[aria-pressed=true]{border-color:#92a5b7;background:#323c46}
+.contribution-row.muted-line{opacity:.46}
+.compact-legend:not([hidden]){display:flex;flex-wrap:wrap;gap:5px}
+.compact-legend .contribution-row{width:auto;max-width:230px}
+.contribution-menu{position:fixed;min-width:178px;display:flex;flex-direction:column;gap:4px;z-index:1000}
+.contribution-menu strong{font-size:12px;padding:3px 5px;color:#c3ced8;overflow-wrap:anywhere}
+.contribution-menu button{text-align:left;padding:6px 8px;font-size:12px;box-shadow:none}
+.graph-notice{position:fixed;bottom:18px;right:18px;z-index:1100;background:#303942;border:1px solid #65717e;border-radius:8px;padding:9px 12px;font-size:13px}
+
+.github-shortcut{display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid #414c58;border-radius:9px;background:rgba(25,30,37,.7)}
+.github-shortcut h3,.github-shortcut p{margin:0}
+.github-shortcut h3{font-size:15px}
+.github-shortcut button{align-self:flex-start}
+#githubMessage:empty{display:none}
+
+/* Clear graph selector and connection value */
+.graph-options summary{display:flex;align-items:center;gap:7px;min-height:32px;padding:5px 9px;border-radius:8px;background:#2b323b;border:1px solid #56616d;font-weight:600}
+.graph-options .view-icon{color:#a9c8df;font-size:15px}
+.graph-options .chevron{color:#aab5c0;font-size:15px}
+.graph-options-menu{width:210px;padding:9px;gap:7px;background:#222831;border-color:#586473}
+.graph-options-menu>small{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#aebac7}
+.view-choices{display:flex;flex-direction:column;gap:3px}
+.view-choices button{padding:6px 8px;text-align:left;font-size:12px;border:1px solid transparent;background:transparent;box-shadow:none}
+.view-choices button[aria-pressed=true]{background:#364553;border-color:#627d92;color:#e6f2ff}
+.option-divider{height:1px;background:#414a54}
+.graph-lane{padding:4px 0;border-top:1px solid #41474f;cursor:pointer}
+.graph-lane svg{height:42px!important}
+.share-bar{display:flex;height:24px;border-radius:6px;overflow:hidden;margin:12px 0}
+.share-bar button{height:100%;min-width:0;padding:0;border:0;border-radius:0;box-shadow:none}
+.metric-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;font-weight:600}
+.header-network-status{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.header-network-status{gap:2px}
+.header-network-status #online,.header-network-status #users{
+ display:block;padding:0;border:0;border-radius:0;background:none;
+ font-size:12px;font-weight:500;line-height:1.4
+}
+.header-network-status #users{color:#aeb3bb}
+#networkConnection{font-size:17px;line-height:1.35}
+
+.startup-overlay{position:fixed;inset:0;z-index:20000;display:grid;place-items:center;background:#101217;color:#edf0f6;overflow:auto;padding:24px}
+.startup-overlay[hidden],.startup-overlay [hidden]{display:none!important}
+.startup-overlay{opacity:1;transition:opacity .3s ease}.startup-overlay.leaving{opacity:0;pointer-events:none}
+.startup-overlay::before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at center,#38434a 0%,#171c23 48%,#0c0e12 85%);pointer-events:none}
+.startup-brand,.terms-card{position:relative;z-index:1}
+.startup-brand{text-align:center;animation:startup-fade 1s ease-out both}
+.startup-mark{width:100px;height:100px;object-fit:contain}
+.startup-brand h2{font-size:34px;letter-spacing:1px;margin:12px 0}
+.startup-progress{width:190px;height:3px;margin:24px auto;background:#41464e;overflow:hidden;border-radius:4px}
+.startup-progress i{display:block;height:100%;width:100%;background:#b6d7cb}
+.terms-card{width:min(560px,100%);padding:26px;border:1px solid #59616b;border-radius:14px;background:#191d24;box-shadow:0 16px 55px #0006}
+.terms-card.step-enter{animation:step-enter .35s ease-out both}
+.terms-card.step-exit{animation:step-exit .22s ease-in both;pointer-events:none}
+@keyframes step-enter{from{opacity:0}to{opacity:1}}
+@keyframes step-exit{from{opacity:1}to{opacity:0}}
+@media(prefers-reduced-motion:reduce){.terms-card.step-enter,.terms-card.step-exit{animation:none}}
+.terms-card h2{margin:0 0 8px;font-size:24px}
+.terms-scroll{max-height: min(42vh,320px);overflow:auto;border:1px solid #424852;border-radius:8px;padding:14px 18px;margin:16px 0;line-height:1.55;background:#11151b}
+.terms-scroll h3{font-size:15px;margin:12px 0 4px}.terms-scroll p{margin:4px 0 10px}
+.terms-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.terms-check{display:flex;align-items:center;gap:9px}.terms-check input{width:17px;height:17px}
+.terms-card input:not([type=checkbox]){display:block;width:100%;margin-top:8px;padding:11px;border:1px solid #59616b;border-radius:8px;background:#11151b;color:#edf0f6}
+@keyframes menu-fade-in{from{opacity:0}to{opacity:1}}
+#content>.menu-fade{animation:menu-fade-in .25s ease-out both}
+@media(prefers-reduced-motion:reduce){#content>.menu-fade{animation:none}}
+.settings-copyright{color:#c5cad3;font-size:13px}
+@keyframes startup-fade{from{opacity:0}to{opacity:1}}
+
+
+@media(prefers-reduced-motion:reduce){.startup-brand,.startup-mark,.startup-progress i{animation:none}.startup-overlay{transition:none}.startup-progress i{width:100%}}
+
+/* Graph display controls */
+.graph-options-menu{width:240px;padding:12px;gap:8px;background:#20252c;border:1px solid #505b68;border-radius:10px;box-shadow:0 8px 24px #0005}
+.graph-options-menu>small{font-size:11px;letter-spacing:.06em;color:#b4bfcb;line-height:1.4}
+.graph-options-menu .range-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.graph-options-menu .range-buttons button{width:100%;min-height:30px;padding:4px 6px;border:1px solid #4a535e;border-radius:6px;background:#292f37;color:#d5dce5;font-size:12px;font-weight:500}
+.graph-options-menu .range-buttons button[aria-pressed=true]{background:#3b4b5a;border-color:#788fa3;color:#f1f6fb}
+.graph-options-menu .option-divider{height:1px;background:#414a54;margin:2px 0}
+.graph-options-menu .display-options{display:flex;flex-direction:column;gap:2px}
+.graph-options-menu .display-option{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:33px;padding:5px 7px;margin:0;border-radius:6px;color:#dce3eb;font-size:13px;font-weight:500;text-align:left;cursor:pointer}
+.graph-options-menu .display-option:hover{background:#2d343d}
+.graph-options-menu .display-option input{position:absolute;width:1px;height:1px;opacity:0;margin:0;pointer-events:none}
+.graph-options-menu .check-mark{display:grid;place-items:center;width:17px;height:17px;flex:none;border:1px solid #758292;border-radius:4px;background:#1b2026;color:transparent}
+.graph-options-menu .check-mark svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.graph-options-menu input:checked + .check-mark{background:#a9c8df;border-color:#a9c8df;color:#17212a}
+.graph-options-menu input:focus-visible + .check-mark,.graph-options-menu button:focus-visible{outline:2px solid #c1daed;outline-offset:2px}
+.graph-shell svg,.home-overview svg{shape-rendering:geometricPrecision}
+
+/* Graph selector icons */
+.graph-options .view-icon,.graph-choice-icon{display:inline-flex;align-items:center;justify-content:center;flex:none}
+.graph-options .view-icon{width:24px;height:24px;color:#b6c5d3}
+.graph-options .view-icon svg,.graph-choice-icon svg{width:22px;height:22px;display:block;overflow:visible}
+.view-choices button{display:flex;align-items:center;gap:9px;min-height:34px}
+.graph-choice-icon{width:24px;height:24px}
+.graph-options .chevron{display:inline-flex;margin-left:2px}
+.graph-options .chevron svg{width:14px;height:14px}
+
+/* Neutral application surfaces */
+article{background:rgba(22,22,22,.84);border-color:#4b4b4b;box-shadow:0 14px 42px #0005,inset 0 1px #ffffff0a}
+.home-layout,.home-overview,.upload-view .source-drop,.share-panel,.shared-list,.bridge-index,.bridge-group,.activity,.chart,.stats,.drop,
+.network-page>.box,.network-page .network-graph,.compact-graph,.graph-shell .interactive-chart,.pane.box,.box{
+ background-color:rgba(31,31,31,.76);border-color:#484848
+}
+.home-layout{background:rgba(29,29,29,.78)}
+.share-card,.share-card.running,.contribution-row,.network-stats>div{background:#292929b8;border-color:#494949}
+button,button.primary,.share-actions button,.bridge-index button,.dd-trigger,.graph-options summary{
+ background:#303030;color:#ededed;border-color:#515151;box-shadow:none
+}
+button.primary,button.selected,button[aria-pressed=true]{background:#414141;border-color:#777;color:#fff}
+button:hover:not(:disabled),.share-actions button:hover,.bridge-index button:hover{background:#3b3b3b;border-color:#777}
+nav button,nav button:hover:not(:disabled){background:transparent}
+nav button.active{background:#ffffff08;border-bottom-color:#d0d0d0}
+input,.tracker,select,textarea{background-color:#1d1d1d;border-color:#505050;color:#eee}
+.graph-options-menu,.contribution-menu,.dd-popup,.terms-card{background:#242424;border-color:#505050}
+.graph-options-menu .range-buttons button,.graph-options-menu .display-option .check-mark{background:#292929;border-color:#555}
+.graph-options-menu input:checked + .check-mark{background:#d1d1d1;border-color:#d1d1d1;color:#171717}
+.graph-options-menu .range-buttons button[aria-pressed=true],.view-choices button[aria-pressed=true],.dd-option[aria-selected=true]{background:#414141;border-color:#707070;color:#fff}
+.graph-options-menu .display-option:hover,.contribution-row:hover{background:#343434}
+.graph-options .view-icon,.graph-options .chevron{color:#c1c1c1}
+.graph-options-menu .option-divider{background:#494949}
+.startup-overlay::before{background:radial-gradient(ellipse at center,#383838 0%,#1b1b1b 48%,#0d0d0d 85%)}
+.startup-progress i{background:#c9c9c9}
+small,.muted,footer,nav button{color:#bcbcbc}
+
+/* Home panels */
+#home.home-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto minmax(150px,1fr);gap:16px;align-content:start;overflow:visible;border:0;background:none}
+#home .home-col{display:flex;flex-direction:column;gap:10px;min-width:0;padding:20px;border:1px solid #484848;border-radius:10px;background:rgba(31,31,31,.76)}
+#home .home-col h2{font-size:20px;margin:0;color:#f0f0f0}
+#home .home-col h3{font-size:15px;margin:0}
+#home .home-caption{margin:0;color:#bcbcbc;font-size:13px}
+.home-action-list{display:grid;gap:8px}
+#home .home-action{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;text-align:left;background:#292929;border:1px solid #494949;border-radius:8px;color:#eee;box-shadow:none}
+#home .home-action:hover{background:#353535;border-color:#747474}
+.home-action-icon{display:grid;place-items:center;width:36px;height:36px;flex:none;background:#333;border:1px solid #505050;border-radius:7px;color:#d5d5d5}
+.home-action-icon svg{width:21px;height:21px}
+.home-action-copy{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.home-action-copy strong{font-size:14px;font-weight:600}
+.home-action-copy small{font-size:12px;color:#bcbcbc;font-weight:400}
+.home-arrow{font-size:22px;color:#aaa}
+#home .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0;border:0;background:none}
+#home .stats>div{background:#292929;border:1px solid #494949;border-radius:8px;padding:10px 12px}
+#home .stats strong{display:block;font-size:22px;color:#f1f1f1}
+.home-activity-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#home #localGraph .chart{margin:0;padding:9px 12px}
+#home #localGraph svg{display:block;width:100%;height:clamp(85px,12vh,130px)}
+#home #recent{white-space:pre-line;overflow-wrap:anywhere;max-height:300px;overflow:auto;color:#d2d2d2;font-size:14px}
+#home #downloadNow{margin:0;color:#bcbcbc;font-size:13px}
+@media(max-width:800px){#home.home-layout{grid-template-columns:1fr;grid-template-rows:auto}#home .home-col{padding:15px}}
+#home #recent{display:grid;gap:6px;white-space:normal}
+ .home-recent-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;background:#292929;border:1px solid #494949;border-radius:7px}
+ .home-recent-row strong{font-size:13px;font-weight:600;overflow-wrap:anywhere}
+ .home-recent-row small{display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:12px}
+ .home-recent-row i{width:7px;height:7px;border-radius:50%;background:#919191}
+ .home-recent-row i.on{background:#8fbaa2}
+ #updateNotice{font-size:11px;padding:3px 7px;border-radius:5px;color:#ddd;background:#303030;border:1px solid #555;box-shadow:none}
+
+.network-extra{grid-column:1/-1}
+.network-extra .network-stats{grid-template-columns:repeat(5,minmax(0,1fr))}
+.network-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+#cards .rule{height:auto!important;max-height:none!important;overflow:visible!important}
+#cards .share-tools{grid-column:1/-1;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+#cards .backup-link{grid-column:1/-1;justify-self:start;padding:6px 10px;font-size:13px;margin:4px 0}
+#upGraph .graph-options,#upGraph .graph-options-host{align-self:center;height:auto}
+#upGraph .graph-options summary{height:36px;min-height:0!important}
+.share-tools button,#queueList button{padding:6px 10px;font-size:13px}
+#donePanel,#queuePanel{border:1px solid #494949;border-radius:9px;padding:12px;margin:12px 0}
+#donePanel small{display:block;margin:2px 0 10px;overflow-wrap:anywhere}
+.queue-head{display:flex;justify-content:space-between;align-items:center}
+#queueList{max-height:260px;overflow:auto}
+#queueList progress{width:100%;height:5px;margin-top:6px}
+.queue-head select,.queue-tools select,.tool-dialog select,#discoverKind,#linkHours{background:#292929;color:#eee;border:1px solid #555;border-radius:7px;padding:7px}
+.queue-tools{flex-wrap:wrap;justify-content:flex-end}
+.live-tools{gap:6px;flex-wrap:wrap;margin-top:8px}.live-tools button{padding:6px 10px;font-size:13px}
+.link-options{margin-top:12px}.link-options .flex label{flex:1;min-width:0}.link-options input,.link-options select{width:100%;margin-top:5px}
+#addToNote{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid #6a7f88;border-radius:8px;padding:9px 11px;margin:10px 0}#addToNote[hidden]{display:none}
+#ownerPanel{border:1px solid #494949;border-radius:9px;padding:10px 12px;margin:10px 0}#ownerPanel small{display:block;margin:2px 0 8px}#ownerPanel[hidden]{display:none}
+.queue-tools select,.tool-dialog select,#discoverKind,#linkHours{appearance:auto!important}
+.tool-dialog{width:min(440px,92vw);background:#1d1f22!important}.tool-dialog label:not(.switch-row){display:block;margin-top:10px}.tool-dialog input:not([type=checkbox]),.tool-dialog select,.tool-dialog textarea{display:block;width:100%;margin-top:5px;box-sizing:border-box}.tool-dialog .buttons{margin-top:16px;justify-content:flex-end}
+.discover-tools{display:flex;gap:8px;margin:8px 0}.discover-tools input{flex:1;min-width:0}
+#discoverList{overflow:auto;max-height:min(46vh,420px)}#discoverList .seed-row small{overflow-wrap:anywhere}
+#backupText{width:100%;min-height:74px;box-sizing:border-box;overflow-wrap:anywhere;font-size:12px}
+.asleep *{animation:none!important;transition:none!important}
+#linkInfo:empty{display:none}
+#linkInfo{margin:10px 0}
+#versionInfo{text-transform:none;letter-spacing:0;font-weight:400}
+#versionRow{margin-top:12px}
+.limit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.limit-grid label{min-width:0}
+.limit-grid input{display:block;width:100%!important;max-width:100%;margin:6px 0 0}
+#seedLink{width:100%}
+#seedList>strong{display:block;margin-top:12px}
+.switch-row{display:flex;gap:11px;align-items:flex-start;margin:12px 0;text-transform:none;letter-spacing:0;font-size:14px;cursor:pointer}
+.switch-row input[type=checkbox]{width:18px!important;height:18px;min-width:0;flex:none!important;margin:2px 0 0;padding:0;accent-color:#c3d5dc}
+.switch-row b,.switch-row small,.seed-row b,.seed-row small,#swarmLive>strong,#swarmLive>small{display:block}
+.switch-row small{font-weight:400;margin-top:2px}
+.swarm-panel .badge{font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;border:1px solid #6b6b6b;vertical-align:3px;margin-left:6px}
+.source-rows,#seedList{max-height:220px;overflow:auto}
+.source-row,.seed-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #494949}
+.seed-row>div:first-child{min-width:0;overflow-wrap:anywhere}
+.seed-row .flex{flex:none}
+#swarmStatus:empty,#limitStatus:empty{display:none}
+.network-tools small{color:#b9b9b9}
+#contributionSearch{width:100%;margin-top:9px}
+.favorite-tools{display:flex;align-items:center;gap:8px}
+.favorite-toggle{padding:4px 8px!important;min-width:32px;line-height:1.2}
+.favorite-toggle[aria-pressed=true]{color:#f0cc79}
+.history-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.history-tools select{background:#292929;color:#eee;border:1px solid #555;border-radius:7px;padding:8px}
+@media(max-width:600px){.network-extra .network-stats,.limit-grid{grid-template-columns:1fr}}
+
+/* Gold and graphite design (v1.5.2) */
+html,body{background:#121316}body{color:#eceef2}
+article{background:#16171b;border:1px solid #2a2c33;border-radius:16px;box-shadow:none}
+.home-layout,.home-overview,.upload-view .source-drop,.share-panel,.shared-list,.bridge-index,.bridge-group,.activity,.chart,.stats,.drop,.network-page>.box,.network-page .network-graph,.compact-graph,.graph-shell .interactive-chart,.pane.box,.box,#home .home-col{background:#1a1b20;border-color:#2a2c33;border-radius:14px}
+.network-page{background:none;border:0;padding:0}
+.share-card,.share-card.running,.contribution-row,.network-stats>div,#home .stats>div,#home .home-action,.network-page .network-stats>div,#donePanel,#queuePanel,#ownerPanel{background:#121316;border-color:#2a2c33;border-radius:12px}
+#home .home-action:hover{background:#1f2026;border-color:#4a4e5c}
+#home .home-action-icon{background:#1a1b20;border-color:#363944;color:#e0b85c;border-radius:9px}
+button,.dd-trigger,.share-actions button,.bridge-index button,.graph-options summary{background:#24262d;border-color:#363944;color:#eceef2;border-radius:10px}
+button:hover:not(:disabled),.share-actions button:hover,.bridge-index button:hover{background:#2d3039;border-color:#4a4e5c}
+button.primary,button.selected,button[aria-pressed=true]{background:#e0b85c;border-color:#e0b85c;color:#16140d;font-weight:600}
+button.primary:hover:not(:disabled){background:#ecc873;border-color:#ecc873}
+input,.tracker,select,textarea,.queue-head select,.queue-tools select,.tool-dialog select,#discoverKind,#linkHours,.history-tools select{background:#121316;border-color:#363944;border-radius:10px;color:#eceef2}
+input:focus,textarea:focus,select:focus{outline:none;border-color:#e0b85c;box-shadow:0 0 0 3px #e0b85c26}
+:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #e0b85c;outline-offset:2px}
+input[type=checkbox],.switch-row input[type=checkbox],progress{accent-color:#e0b85c}
+progress::-webkit-progress-value{background:#e0b85c}
+::selection{background:#5c4a1f;color:#fff}
+#tabs{gap:4px;border-bottom:1px solid #2a2c33;margin-bottom:20px}
+#tabs button{flex:0 0 auto;padding:13px 20px;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;color:#a4a8b1;font-weight:500}
+#tabs button:hover:not(:disabled){background:none;color:#eceef2}
+#tabs button.active{background:none;color:#e0b85c;border-bottom-color:#e0b85c}
+header img{width:44px;height:44px;border-radius:12px;filter:none}
+header h1{font-size:22px;font-weight:600;gap:12px}
+#updateNotice{background:none;border-color:#e0b85c;color:#e0b85c}
+.swarm-panel .badge{border-color:#e0b85c;color:#e0b85c}
+.graph-options-menu input:checked+.check-mark,.graph-options-menu .range-buttons button[aria-pressed=true],.view-choices button[aria-pressed=true],.dd-option[aria-selected=true]{background:#e0b85c;border-color:#e0b85c;color:#16140d}
+.startup-progress i{background:#e0b85c}
+dialog,.tool-dialog,.terms-card,.dd-popup,.graph-options-menu,.contribution-menu{background:#1a1b20!important;border:1px solid #363944;border-radius:14px}
+small,.muted,footer{color:#a4a8b1}
+body .formats.formats button{background:#24262d;border-color:#363944;color:#eceef2}body .formats.formats button[aria-pressed=true]{background:#e0b85c;border-color:#e0b85c;color:#16140d;box-shadow:none}
+html{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}header img{image-rendering:auto}
+</style>
+<div id="startupOverlay" class="startup-overlay" role="dialog" aria-modal="true" aria-label="Magis Bridge startup">
+ <div id="startupBrand" class="startup-brand"><img class="startup-mark" src="data:image/webp;base64,__LOGO__" alt=""><h2>Magis Bridge</h2><div class="startup-progress"><i></i></div><small>Starting application</small></div>
+ <section id="termsCard" class="terms-card" hidden>
+  <h2>Terms of Service</h2><small>Magis Bridge · Version 1.1</small>
+  <div class="terms-scroll" tabindex="0" aria-label="Terms of Service text">
+   <h3>1. Authorized sharing</h3><p>Only share files you own or have permission to distribute. You are responsible for complying with applicable laws and third-party rights.</p>
+   <h3>2. Links and privacy</h3><p>Anyone who receives an active share link may be able to download its files. Keep links private and pause or delete shares when access is no longer needed. Network connections may expose your network address to peers.</p>
+   <h3>3. Backups and reliability</h3><p>Keep independent backups of important files. Transfers can fail or be interrupted. Verify received files before deleting originals.</p>
+   <h3>4. Software and third parties</h3><p>Magis Bridge is provided as available without a guarantee of uninterrupted operation. Tailscale and other third-party services are subject to their own terms. Nothing here limits rights that cannot legally be excluded.</p>
+   <h3>5. Public listings</h3><p>Public discovery is optional and off until you turn it on. If you list a link, its name, description, size, your identity name and your sharing address become public and are copied to other people's apps. Withdrawn listings can remain visible until the other apps update or the listing expires. Only list files you have the right to distribute to anyone. Listings by other people are not reviewed, so check who shared a file before you open it.</p>
+   <h3>6. Copyright</h3><p>© 2026 MagisMods. All rights reserved. Third-party materials remain the property of their respective owners.</p>
+  </div>
+  <label class="terms-check"><input id="termsAgree" type="checkbox"> I have read and accept these terms.</label>
+  <div id="termsError" role="status"></div>
+  <div class="terms-actions"><button id="termsDecline">Decline</button><button id="termsAccept" class="primary" disabled>Accept and continue</button></div>
+ </section>
+ <section id="nameCard" class="terms-card" hidden>
+  <h2>Set your name</h2><p>Choose a display name for Magis Bridge. You can change it in Settings later.</p>
+  <div id="nameForm"><label for="startupName">Display name</label><input id="startupName" maxlength="40" required autocomplete="nickname" placeholder="Enter your name">
+  <div id="nameError" role="status"></div><div class="terms-actions"><button id="saveStartupName" class="primary" type="button">Save and continue</button></div></div>
+ </section>
+ <section id="termsDeclined" class="terms-card" hidden><h2>Terms declined</h2><p>Close this window to exit Magis Bridge, or review the terms again.</p><button id="termsReview">Review terms</button></section>
+</div>
+<main><header><h1><img src="data:image/webp;base64,__LOGO__" alt="" width=58 height=58>Magis <b style="font-weight:400">Bridge</b></h1><button id="login" onclick="run('connect')">Connect to Tailscale</button><small class=header-network-status style="text-align:right"><b id=online style="color:#ff9797">Tailscale - Not connected</b><div id=liveMode></div><span id=users hidden aria-hidden="true"></span><button id=updateNotice type=button hidden onclick="goPage(5);document.getElementById('updateStatus').focus()">Update available</button></small></header><aside id=loginNote></aside><article><nav id=tabs><button onclick="goPage(0)">Home</button><button onclick="goPage(1)">Upload / Download</button><button onclick="goPage(2)">Networking</button><button onclick="goPage(3)">Bridging - Torrent</button><button onclick="goPage(4)">History</button><button onclick="goPage(5)">Settings</button></nav><section id=content>
+<section id="home" class="home-layout">
+ <div class="home-col box home-actions"><h2>Quick actions</h2><p class="home-caption">Private sharing</p><div class="home-action-list"><button class="home-action" onclick="goPage(1);document.getElementById('nativeLink').focus()"><span class="home-action-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 14.5l5-5m-7 2-2 2a4 4 0 005.7 5.7l2-2m-2.4-10.4 2-2a4 4 0 015.7 5.7l-2 2"/></svg></span><span class="home-action-copy"><strong>Open a share link</strong><small>Download from a Magis Bridge link</small></span><span class="home-arrow" aria-hidden="true">›</span></button><button class="home-action" onclick="goPage(1)"><span class="home-action-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 012-2h5l2 2h7a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg></span><span class="home-action-copy"><strong>Share files</strong><small>Choose files or a folder to share</small></span><span class="home-arrow" aria-hidden="true">›</span></button><button class="home-action" onclick="goPage(4)"><span class="home-action-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 118 8 8 8 0 01-7-4M4 7v5h5m3-5v5l3 2"/></svg></span><span class="home-action-copy"><strong>Transfer history</strong><small>Review previous transfers</small></span><span class="home-arrow" aria-hidden="true">›</span></button></div></div>
+ <div class="home-col box home-overview"><h2>Overview</h2><div class="stats"><div>Active links<strong id="liveCount">—</strong></div><div>Downloaders<strong id="people">—</strong></div></div>
+ <div class="home-activity-heading"><h3>Current activity</h3><small id="now"></small></div><div id="localGraph"></div><p id="downloadNow"></p></div>
+ <div class="home-col box home-recent"><h2>Shared links</h2><div id="recent"></div></div>
+ <div class="home-col box home-popular"><h2>Public discovery</h2><div id=discoverOff><p class="home-caption muted">See files that other people chose to list. Off until you turn it on. While it is on, your app exchanges listings with others and they can see your network address. Your own links stay private unless you list them.</p><button id=discoverOn>Turn on</button></div>
+ <div id=discoverPane hidden><div class=discover-tools><input id=discoverQuery placeholder="Search public files" aria-label="Search public files"><select id=discoverKind aria-label="Category"><option value="">All</option></select></div><label class=switch-row><input type=checkbox id=discoverTrusted><span><b>Only people I trust</b></span></label><div id=discoverList></div><p id=discoverInfo class="home-caption" role=status></p><details><summary>Options</summary><label for=discoverHost>Add a sharing address to ask</label><div class=flex><input id=discoverHost placeholder="name.tail1234.ts.net"><button id=discoverAdd>Add</button></div><button id=discoverStop>Turn off</button></details></div></div>
+</section><section id=downloads hidden class=network-page>
+<div class="box network-overview"><div class=network-heading><h2>Networking</h2><button onclick="run('state');nativeCall('native-state')">Refresh status</button></div>
+<div class=network-stats><div><small>Connection</small><strong id=networkConnection>—</strong></div><div><small>Active shares</small><strong id=networkShares>—</strong></div><div><small>Downloaders</small><strong id=networkUsers>—</strong></div><div><small>Upload speed</small><strong id=networkRate>—</strong></div></div></div>
+<div class="box network-graph graph-shell" data-graph="network"><div class=graph-header><h2>Network activity</h2><div class=graph-options-host></div></div><div id=netGraph></div><div class=contribution-heading><h3>Upload contributions</h3><strong id=contributionTotal>—</strong></div><small>Payload sent by this app, grouped by shared file.</small><input id=contributionSearch placeholder="Search contributions" aria-label="Search contributions"><div id=contributionList></div></div>
+<div class="box swarm-limits"><h2>Speed limits</h2><p>Megabits per second. Use 0 for unlimited.</p>
+<div class=limit-grid><label>Upload<input id=limitUp type=number min=0 max=100000 step=any value=0></label><label>Download<input id=limitDown type=number min=0 max=100000 step=any value=0></label><label>Per person<input id=limitPeer type=number min=0 max=100000 step=any value=0></label></div>
+<label class=switch-row><input type=checkbox id=netGaming><span><b>Gaming mode</b><small>Slows transfers automatically when your connection's delay rises.</small></span></label>
+<label class=switch-row><input type=checkbox id=netMulti><span><b>Use Wi-Fi and Ethernet together</b><small>Experimental. Adds the second adapter only while it makes direct downloads faster.</small></span></label>
+<div class=network-tools><button class=primary id=saveLimits>Save limits</button><small id=limitStatus role=status></small></div></div>
+<div class="box swarm-panel"><h2>Private swarm <span class=badge>Beta</span></h2>
+<label class=switch-row><input type=checkbox id=netSwarm><span><b>Use private swarm</b><small>People with the same link trade verified pieces directly. They can see your network address and your upload is used. The sender must turn this on too.</small></span></label>
+<label class=switch-row><input type=checkbox id=netSeed><span><b>Keep seeding finished downloads</b><small>Share completed files with others who have the link until you stop.</small></span></label>
+<label class=switch-row><input type=checkbox id=netHelper><span><b>Be a helper</b><small>Serves people behind strict routers and keeps the swarm open while the sender is offline. Uses your upload and Tailscale sharing, and others in the swarm can see your Tailscale address.</small></span></label>
+<div id=swarmLive></div><div id=seedList></div>
+<details id=addSeedBox><summary>Seed files you already have</summary><label for=seedLink>Original share link</label><input id=seedLink placeholder="Paste the Magis Bridge link"><label for=seedPass>Link password</label><input id=seedPass type=password maxlength=100 autocomplete=off placeholder="Only if the link has one" style="width:100%"><label for=seedPath>Matching file or folder</label><div class=flex><input id=seedPath placeholder="Path on this PC"><button id=seedFolder>Folder</button><button id=seedFile>File</button></div><button id=addSeed>Verify and seed</button></details>
+<p id=swarmStatus role=status></p></div>
+<div class="box network-extra"><h2>Session overview</h2>
+<div class=network-stats><div><small>Uploaded this session</small><strong id=netUploaded>—</strong></div><div><small>Download progress</small><strong id=netProgress>—</strong></div><div><small>Network speed</small><strong id=netWire>—</strong></div><div><small>Verified speed</small><strong id=netEffective>—</strong></div><div><small>Last graph sample</small><strong id=netSample>—</strong></div></div>
+<div class=network-tools><button id=copyNetwork>Copy graph CSV</button><button id=resetGraph>Clear graph history</button><small id=networkToolStatus role=status>Graph history covers the last 60 seconds.</small></div></div>
+<div class="box network-download"><h2>Download activity</h2><p id=dlSummary></p><div id=routeRow><button hidden id=refreshRoute onclick="this.disabled=true;nativeCall('native-refresh')">Refresh QUIC</button><div><div class=modeName id=modeName hidden>Download mode</div><div id=nativeRoute class=pathStatus></div><div id=retryText></div></div></div><progress hidden id=nativeProgress aria-label="Download progress"></progress><p id=nativeStatus role=status></p><p id=dlError role=alert></p>
+<small class=peerInfo>Direct downloads share your network address with the sender. Only open links you trust.</small>
+</div>
+<div class="box network-controls"><h2>Network controls</h2><p id=netState></p><div class=flex><button onclick="run('state');nativeCall('native-state')">Refresh status</button><button onclick="goPage(4)">Transfer log</button></div></div>
+</section><section id=sources hidden class=share-grid>
+<div id=sharePanel class=box><div id=choose class=box><h2 class=panel-heading>File Sharing</h2><label class=sr-only for=src>File or folder to share</label>
+<div class=source-picker><textarea id=src rows=3 placeholder="Paste a file or folder path" aria-label="File or folder path" spellcheck=false></textarea><div class=picker-actions><button onclick="pick('folder')">Choose folder</button><button onclick="pick('file')">Choose file</button></div></div>
+<input type=hidden id=mode value=direct>
+<div class=share-format-group><h3>Share &amp; Formatting</h3><small id=estimateInfo role=status>Choose a file or folder to calculate storage automatically.</small><div class=formats aria-label="Transfer format"><button data-mode=direct aria-pressed=true>Original files</button><button data-mode=auto>ZIP</button><button data-mode=zstd>TAR.ZST</button><button data-mode=store>ZIP · no compression</button></div>
+<div id=save hidden><label for=dst>Save archive to</label><div class=flex><input id=dst placeholder="Where to save the archive"><button onclick="pick('folder',true)">Choose destination</button></div></div>
+<div id=versionRow hidden><label for=shareVersion>Version <small id=versionInfo></small></label><input id=shareVersion maxlength=40 placeholder="Optional, for example 1.4.2"></div>
+<div id=addToNote hidden><span id=addToText></span><button id=addToCancel type=button>Cancel</button></div>
+<details class=link-options id=linkOptions><summary>Password and expiry</summary><div class=flex><label>Password<input id=linkPass type=password maxlength=100 autocomplete=new-password placeholder="Optional, at least 6 characters"></label><label>Link expires<select id=linkHours><option value="">Never</option><option value=1>In 1 hour</option><option value=24>In 1 day</option><option value=168>In 7 days</option><option value=720>In 30 days</option></select></label></div></details>
+<button class="primary" id=prepare hidden>Check files for sharing</button></div>
+
+</div>
+<div hidden id=work><div id=stage class=eyebrow>Preparing</div><h1 id=headline></h1><p id=detail></p><progress id=bar hidden></progress>
+<div class=row><button class=primary hidden id=share>Create link</button><button hidden id=cancel>Stop checking</button><button hidden id=reset>Start over</button></div>
+</div><p id=err role=alert></p>
+</div>
+<div class="box" id=receivePanel><h2 class=panel-heading>Share Linking</h2>
+<textarea class=tracker rows=3 aria-label="Share link" id=nativeLink placeholder="Paste a Magis Bridge or GitHub link"></textarea>
+<div id=githubShortcut class=github-shortcut hidden><h3>GitHub download</h3><small>Open the GitHub page in your browser to download the release or file.</small><button id=githubOpen type=button>Open GitHub download</button><p id=githubMessage role=status></p></div>
+<div class=download-format-group>
+<h3>Download Settings</h3>
+<label for=nativeDst>Save download to</label>
+<div class=flex><input id=nativeDst placeholder="Paste a folder path or browse"><button onclick="nativePick()">Choose destination</button></div>
+<div class=auto-reuse><strong><span class=auto-dot></span> Automatic file reuse</strong>
+<small id=reuseStatus>Matching game folders are checked when the download starts. Existing files stay read only.</small></div>
+<details class=reuse-advanced><summary>Choose a different game folder</summary>
+<label for=reuse>Existing game folder</label>
+<div class=flex><input id=reuse placeholder="Optional override"><button onclick="nativePick('reuse')">Choose folder</button><button onclick="$('reuse').value=''">Clear</button></div>
+</details>
+<label for=nativePass>Link password</label><input id=nativePass type=password maxlength=100 autocomplete=off placeholder="Only if the sender set one" style="width:100%">
+<div class="row buttons"><button class=primary id=startDl onclick="nativeCall('native-start')">Start download</button><button id=checkLink>Check link</button><button id=addQueue>Add to queue</button><button id=stopDl disabled onclick="nativeCall('native-stop')">Stop download</button><button id=delDl onclick="deleteDownload()">Clear download</button></div>
+<p id=linkInfo role=status></p>
+<div id=ownerPanel hidden><strong id=ownerName></strong><small id=ownerInfo></small><div class=flex><button id=ownerTrust type=button>Trust sender</button><button id=ownerBlock type=button>Block sender</button></div></div>
+<div id=donePanel hidden><strong id=doneTitle></strong><small id=doneNote></small><div class=flex><button id=doneOpen>Open folder</button><button id=doneExtract>Extract</button><button id=doneDelete>Delete file</button></div></div>
+<div id=queuePanel hidden><div class=queue-head><strong>Download queue</strong><div class="flex queue-tools"><label>At once <select id=setParallel aria-label="Downloads at the same time"><option value=1>1</option><option value=2>2</option><option value=3>3</option><option value=4>4</option></select></label><button id=queueClear hidden>Clear finished</button><button id=queueToggle></button></div></div><div id=queueList></div></div>
+<label class=switch-row><input type=checkbox id=setExtras><span><b>Also get files added later</b><small>If the sender adds files to a link you downloaded from, they join your queue.</small></span></label>
+<label class=switch-row><input type=checkbox id=setExtract><span><b>Extract after download</b><small>ZIP and TAR.ZST files are unpacked into a new folder once verified.</small></span></label>
+<label class=switch-row id=deleteRow><input type=checkbox id=setDelete><span><b>Then delete the archive</b><small>Only after everything extracts. Kept if you are seeding it.</small></span></label>
+</div>
+</div>
+<div id=upGraph class="graph-shell compact-graph" data-graph="sharing" aria-label="Network activity"><div class=graph-header><h2>Network activity</h2><div class=graph-options-host></div></div><div id=shareGraph></div><div id=shareGraphLegend class=compact-legend></div></div>
+<section id=shares class=box>
+<div id=titlebar class=flex><strong id=title>Shared files</strong><button id=startAll aria-label="Play all" title="Play all" onclick="batch(true)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 5.3c-.8-.5-1.7.1-1.7 1v11.4c0 .9.9 1.5 1.7 1l10-5.7c.8-.5.8-1.5 0-2z"/></svg><span>Play all</span></button><button id=stopAll aria-label="Pause all" title="Pause all" onclick="batch(false)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.6"/><rect x="13.5" y="5" width="4" height="14" rx="1.6"/></svg><span>Pause all</span></button></div>
+<p id=network></p><button id=auth hidden>Sign in</button><button id=retry hidden>Reconnect</button>
+<div id=filehead class=flex hidden><button id=back>All links</button><strong class="fill cut" id=group></strong><span class=badge id=groupCount></span></div>
+<input class="list-search" id=search hidden placeholder="Search files" aria-label="Search files">
+<div class=favorite-tools id=favoriteTools><button id=favoritesOnly aria-pressed=false>Favorites only</button><small id=favoriteStatus role=status></small></div>
+<small id=noLinks>No links yet. Check your files to create one.</small><div id=cards tabindex=0 aria-label="Shared files list"></div><small id=filesScrollHint hidden></small><div id=entries hidden></div>
+<p id=batchMsg></p><p class=muted id=speed></p></section>
+<section id=linksPanel class=box><strong>Share Links</strong><input class="list-search" id=shareLinkSearch placeholder="Search links" aria-label="Search Share Links"><div id=sharedLinks tabindex=0 aria-label="Share Links"></div><small id=linksScrollHint hidden></small><small id=noSharedLinks>No shared links yet.</small></section>
+
+<div id=guide class=rule><strong id=explain></strong><p class=muted id=helper></p></div>
+</section><section id=experimental hidden><div class="experimental-heading"><span class="experimental-label">EXPERIMENTAL FEATURES</span><p>Bridging - Torrent is temporarily unavailable.</p></div><div class="bridge-shell experimental-disabled" inert="" aria-disabled="true"><aside class="bridge-index"><h2>Bridging - Torrent</h2><small>Jump to section</small><button onclick="document.getElementById('bridge-0').scrollIntoView({block:'start',behavior:'smooth'})">Sharing &amp; seeding</button><button onclick="document.getElementById('bridge-4').scrollIntoView({block:'start',behavior:'smooth'})">Shared download pool</button><button onclick="document.getElementById('bridge-1').scrollIntoView({block:'start',behavior:'smooth'})">Add existing files</button><button onclick="document.getElementById('bridge-2').scrollIntoView({block:'start',behavior:'smooth'})">Find &amp; import torrents</button><button onclick="document.getElementById('bridge-3').scrollIntoView({block:'start',behavior:'smooth'})">Publish a torrent</button><button onclick="document.getElementById('bridge-5').scrollIntoView({block:'start',behavior:'smooth'})">Network activity</button><button onclick="document.getElementById('bridge-6').scrollIntoView({block:'start',behavior:'smooth'})">Bandwidth &amp; seeding</button></aside><div class="bridge-scroll"><section class="bridge-group" id="bridge-0"><h2>Sharing &amp; seeding</h2><div class="stats"><div><small>Active sources</small><strong>3</strong></div><div><small>Uploaded</small><strong>430.4 GB</strong></div><div><small>Upload speed</small><strong>24 Mbps</strong></div></div><div class="shared-list"><div class="row between"><b>Example source · 100% verified</b><small>Bridging</small></div><div class="row"><button class="" onclick="seed=!seed;render()">Pause seeding</button><button class="" onclick="note('Open location: beta only')">Open location</button><button class="" onclick="note('Force recheck: beta only')">Force recheck</button></div><p class="muted">Hybrid · verified pieces available to both eligible networks</p></div></section><section class="bridge-group" id="bridge-4"><h2>Shared download pool</h2><p class="green">● Automatic pooling enabled</p><div class="stats"><div><small>External peers</small><strong>500</strong></div><div><small>Bridge peers</small><strong>25</strong></div><div><small>Combined download</small><strong>112.4 MB/s</strong></div></div><p class="muted">Verified pieces can be shared with both eligible networks. Duplicate requests are avoided.</p></section><section class="bridge-group" id="bridge-1"><h2>Add existing files</h2><label>ORIGINAL SHARE OR MAGNET LINK</label><div class="row"><input placeholder="Paste link"><button class="" onclick="note('Choose folder: beta only')">Choose folder</button></div><div class="row"><button class="primary" onclick="note('Beta: verify matching pieces before seeding')">Verify and add</button></div><small>Reuse existing files without copying. Only verified pieces are shared.</small></section><section class="bridge-group" id="bridge-2"><h2>Find &amp; import torrents</h2><label>MAGNET LINK</label><div class="row"><input placeholder="Paste magnet or Bridge link"><button class="" onclick="note('Open .torrent: beta only')">Open .torrent</button></div><div class="row"><button class="" onclick="note('Discover public peers: beta only')">Discover public peers</button><button class="" onclick="note('Import .torrent: beta only')">Import .torrent</button><button class="" onclick="note('Select files: beta only')">Select files</button><button class="" onclick="note('File priorities: beta only')">File priorities</button></div><p class="muted">Discover public BitTorrent peers and compatible Bridge sources. Private tracker restrictions apply.</p></section><section class="bridge-group" id="bridge-3"><h2>Publish a torrent</h2><label>SOURCE TO PUBLISH</label><div class="row"><input placeholder="Select a verified source"><button class="" onclick="note('Choose folder: beta only')">Choose folder</button></div><div class="row wrap"><select class="dd-native" tabindex="-1" aria-hidden="true"><option>Bridge hybrid v1/v2</option><option>Bridge v1</option><option>Bridge v2</option></select><button type="button" class="dd-trigger" aria-haspopup="listbox" aria-expanded="false"><span>Bridge hybrid v1/v2</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button><select class="dd-native" tabindex="-1" aria-hidden="true"><option>Private</option><option>Unlisted</option><option>Public</option></select><button type="button" class="dd-trigger" aria-haspopup="listbox" aria-expanded="false"><span>Private</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button><button class="" onclick="note('Create .torrent: beta only')">Create .torrent</button><button class="" onclick="note('Export magnet: beta only')">Export magnet</button><button class="" onclick="note('Copy magnet: beta only')">Copy magnet</button></div><label>TRACKER URLS</label><textarea class="tracker" rows="3" placeholder="Optional tracker URLs for public Bridge sharing — one URL per line"></textarea><small>Private Bridge chains are never published to public peers.</small></section><section class="bridge-group" id="bridge-5"><details class="chart" open=""><summary>Network activity</summary><div class="row"><select onchange="note('Graph view: '+this.value)" class="dd-native" tabindex="-1" aria-hidden="true"><option>Local activity</option><option>Swarm activity</option><option>Connection types</option><option>Individual user</option></select><button type="button" class="dd-trigger" aria-haspopup="listbox" aria-expanded="false"><span>Local activity</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button><input placeholder="Search Source 00001" oninput="note(this.value?'Source search: '+this.value:'')"><select class="dd-native" tabindex="-1" aria-hidden="true"><option>60s</option><option>5m</option><option>1h</option></select><button type="button" class="dd-trigger" aria-haspopup="listbox" aria-expanded="false"><span>60s</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button></div><svg viewBox="0 0 900 110" preserveAspectRatio="none"><path d="M0 25H900M0 55H900M0 85H900" stroke="#45464a"></path><polyline points="0,90 90,70 180,78 270,40 360,55 450,25 540,38 630,20 720,30 810,12 900,20" fill="none" stroke="#c8c9cd" stroke-width="2"></polyline><polyline points="0,100 90,95 180,83 270,90 360,70 450,78 540,60 630,70 720,48 810,55 900,50" fill="none" stroke="#c5c6ca" stroke-width="2"></polyline></svg><small>● Total 112.4 MB/s　 <span class="green">● YOU - Source 00001</span>　 · simulated</small></details><div class="stats"><div><small>QUIC</small><strong>65.2 MB/s</strong></div><div><small>External torrent</small><strong>38.4 MB/s</strong></div><div><small>WebRTC</small><strong>8.8 MB/s</strong></div></div></section><section class="bridge-group" id="bridge-6"><h2>Bandwidth &amp; seeding</h2><div class="setting">Ratio limit<select class="dd-native" tabindex="-1" aria-hidden="true"><option>Unlimited</option><option>1.0</option><option>2.0</option></select><button type="button" class="dd-trigger" aria-haspopup="listbox" aria-expanded="false"><span>Unlimited</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button></div><label>UPLOAD LIMIT</label><div class="row"><input placeholder="Unlimited Mbps"><button class="" onclick="note('Apply: beta only')">Apply</button></div><label>DOWNLOAD LIMIT</label><div class="row"><input placeholder="Unlimited Mbps"><button class="" onclick="note('Apply: beta only')">Apply</button></div><div class="setting">Ask to seed completed downloads<input type="checkbox" checked=""></div><small>Shared bandwidth limits and gaming protection apply across both networks.</small></section></div></div></section>
+<section id=history hidden><h2>Transfer history</h2><div class=history-tools><label for=historyType>Event type</label><select id=historyType><option value="">All events</option><option>START</option><option>READY</option><option>COMPLETE</option><option>SUCCESS</option><option>STOPPED</option><option>ERROR</option><option>STALL</option><option>PERFORMANCE</option></select><button id=copyHistory>Copy filtered history</button><button id=readErrors>View error log</button><small id=historyStatus role=status></small></div><div class=row><input id=query placeholder="Search recent activity" oninput="filterLog()"><button onclick="readLog()">Refresh</button></div><div id=log></div></section>
+<section id=settings hidden class=lateral><div class="pane box"><div class="settings-copyright">© 2026 MagisMods. All rights reserved.</div>
+ <h2>Profile</h2><label for="profileName">Display name</label><div class="flex"><input id="profileName" maxlength="40" autocomplete="nickname"><button onclick="saveProfileName()">Save name</button></div><p id="profileSaved" role="status"></p><hr><h2>Signed identity</h2><p>Optional. Signs your links so people can recognize you again. Anyone can pick any name, so compare the code with the person before trusting it.</p><div id=identityNow hidden><strong id=identityName></strong><p>Code <b id=identityCode></b> <button id=identityCopy type=button>Copy full key</button></p></div><label for=identityField>Name shown on your links</label><div class=flex><input id=identityField maxlength=40><button id=identitySave>Create identity</button></div>
+<details><summary>Back up or restore</summary><label for=identityPass>Backup password</label><input id=identityPass type=password maxlength=100 autocomplete=off placeholder="At least 8 characters" style="width:100%"><label for=backupText>Backup text</label><textarea id=backupText spellcheck=false placeholder="Paste a backup here to restore it"></textarea><div class=flex><button id=identityExport>Create backup</button><button id=identityImport>Restore backup</button><button id=identityRemove hidden>Remove identity</button></div></details><p id=identityNote role=status></p><div id=peopleList></div><hr><h2>Downloads</h2><label>Default download folder</label><div class=flex><input id=defaultFolder><button onclick="nativePick('defaultFolder')">Choose folder</button></div><button onclick="saveFolder()">Save default</button><p id=saved></p><hr><h2>Background</h2><p>Close the window to keep transfers running in the system tray. Right-click the tray icon for speed limits, pausing or exit.</p><label class=switch-row><input type=checkbox id=setAwake><span><b>Keep the PC awake during transfers</b><small>The screen can still turn off.</small></span></label><hr><h2>GitHub updates</h2><p id=updateStatus tabindex="-1">Checking for releases…</p><button onclick="updates(false)">Check now</button> <button id=getRelease hidden onclick="updates(true)">View release</button> <button id=getUpdate hidden>Download update</button> <button class=primary id=installUpdate hidden>Install and restart</button><label class=switch-row id=autoRow><input type=checkbox id=setAuto><span><b>Update automatically</b><small>Downloads signed updates and installs them the next time the app opens. A version that fails to start is rolled back.</small></span></label></div></section>
+</section></article>
+<div id=contributionMenu class=contribution-menu hidden role=menu><strong id=menuContributionName></strong><button id=pauseContribution role=menuitem>Pause contribution</button><button id=copyContribution role=menuitem>Copy link code</button><button id=openContribution role=menuitem>Open shared file</button></div>
+<div id=graphNotice class=graph-notice role=status hidden></div>
+<footer>Magis Bridge __VERSION__ · Created by MagisMods</footer></main>
+<dialog id=accessBox class=tool-dialog><h2>Password and expiry</h2><p id=accessName></p><label>New password<input id=accessPass type=password maxlength=100 autocomplete=new-password placeholder="Leave empty to keep it as it is"></label><label class=switch-row id=accessClearRow><input type=checkbox id=accessClear><span><b>Remove the password</b></span></label><label>Expiry<select id=accessHours><option value=keep>Keep as it is</option><option value="">Never</option><option value=1>In 1 hour</option><option value=24>In 1 day</option><option value=168>In 7 days</option><option value=720>In 30 days</option></select></label><p>Running transfers pause for a moment. After a password change, everyone needs the new one.</p><div class="row buttons"><button id=accessCancel>Cancel</button><button class=primary id=accessSave>Save</button></div></dialog>
+<dialog id=publicBox class=tool-dialog><h2>List publicly</h2><p id=publicName></p><label>Category<select id=publicKind></select></label><label>Description<textarea id=publicAbout rows=3 maxlength=280 placeholder="Optional"></textarea></label><label class=switch-row><input type=checkbox id=publicConsent><span><b>Make this link public</b><small>Anyone can find and download it. I have the right to share it with everyone. My identity name and sharing address will be visible.</small></span></label><p id=publicError role=alert></p><div class="row buttons"><button id=publicCancel>Cancel</button><button class=primary id=publicSave>List publicly</button></div></dialog>
+<dialog id=promptBox><p id=question></p><form method=dialog><button value=no autofocus>Cancel</button> <button class=primary value=yes>Continue</button></form></dialog><script>function routeLabel(e,v){
+ if(e.textContent===v)return
+ e.textContent=v
+ if(v)e.animate([{color:'#ffda86',background:'#473826'},{color:'#b5d9ff',background:'transparent'}],2400)
+}
+let neededPassword=false,checkedOwner=null
+let lastStatus={},requestSerial=0,displayedSerial=0
+async function nativePick(id='nativeDst'){
+ try{let r=await fetch('folder',{method:'POST'});if(!r.ok)throw Error(await r.text());let value=await r.text();if(value)$(id).value=value}
+ catch(e){txt('dlError',e.message)}
+}
+async function deleteDownload(){
+ if(await ask(lastStatus.HasPartial?'Delete the unfinished download and its saved progress? Your game folder is untouched.':'Clear this download from the app? Saved files will stay on disk.'))nativeCall('native-delete')
+}
+async function nativeCall(a){
+ const seq=++requestSerial
+ try{
+ if(a!=='native-state')txt('dlError','')
+ let r=await fetch(a,{method:'POST',body:a==='native-state'?'':new URLSearchParams({reuse:$('reuse').value,link:$('nativeLink').value.trim(),dst:$('nativeDst').value,password:$('nativePass').value})})
+ if(!r.ok)throw Error(await r.text())
+ let s=await r.json()
+ if(a==='native-delete')for(let id of ['nativeLink','nativeDst','reuse','nativePass'])$(id).value=''
+ if(seq<displayedSerial)return
+ displayedSerial=seq;lastStatus=s
+ txt('reuseStatus',s.ReuseFolder?'Using read-only folder · '+s.ReuseFolder+(s.OutputFolder?' · Saving to '+s.OutputFolder:''): 'Matching game folders are checked when the download starts. Existing files stay read only. If you select the game folder itself, the archive is saved in a sibling Magis Bridge Downloads folder.')
+
+ for(let el of document.querySelectorAll('#receivePanel textarea,#receivePanel input,#receivePanel .flex button,#startDl,#delDl'))el.disabled=s.Busy
+ updateGithubShortcut(s.Busy)
+ $('stopDl').disabled=!s.Busy||s.Phase==='Stopping'
+ txt('startDl',s.HasPartial&&!s.Busy?'Resume download':'Start download')
+ txt('delDl',s.HasPartial?'Delete partial file':'Clear download')
+ renderFinished(s);showOwner(s.OwnerKey?{Owner:s.Owner,OwnerKey:s.OwnerKey,Trust:s.Trust,Note:'Signed this download'}:checkedOwner)
+ if(s.NeedPassword&&!s.Busy&&!neededPassword){goPage(1);$('nativePass').focus()}neededPassword=!!s.NeedPassword&&!s.Busy
+ let bar=$('nativeProgress');bar.hidden=!s.Total;bar.max=s.Total||1;bar.value=s.Done||0
+ $('refreshRoute').hidden=!s.Refresh;$('refreshRoute').disabled=!s.Refresh
+ $('modeName').hidden=!s.Route;txt('retryText',s.Retry||'')
+ routeLabel($('nativeRoute'),[s.Route,s.Detail,s.Switches?s.Switches+' switches':''].filter(Boolean).join(' · '))
+ txt('nativeStatus',s.Phase?[s.Phase,s.Total?size(s.Done)+' of '+size(s.Total):'',s.Speed?(s.Speed/1e6).toFixed(1)+' MB/s average':'',s.Reused?size(s.Reused)+' reused':'',s.Peers?s.Peers+(s.Peers===1?' peer':' peers'):'',s.PeerBytes?size(s.PeerBytes)+' from peers':'',s.Error].filter(Boolean).join(' · '):'')
+ }catch(e){txt('dlError',e.message)}
+}
+const $=id=>document.getElementById(id), show=(id,yes)=>{const e=$(id);if(e.hidden===!!yes)e.hidden=!yes},txt=(id,v)=>{const e=$(id);v=String(v??'');if(e.textContent!==v)e.textContent=v}
+let kind='auto',samples=[],pending=false,localError=''
+const size=n=>n>=1e12?+(n/1e12).toFixed(3)+' TB':n>=1e9?+(n/1e9).toFixed(2)+' GB':n>=1e6?+(n/1e6).toFixed(2)+' MB':n>=1000?+(n/1000).toFixed(1)+' KB':n+' B'
+function selectPath(path,type){clearEstimate();kind=type;$('src').value=path;fitSourcePath();show('prepare',!!path);findShareVersion(path);localError='';scheduleEstimate(path)}
+async function pick(type,save=false){
+try{const r=await fetch(type,{method:'POST'});if(!r.ok)throw Error(await r.text());let p=await r.text();if(p){if(save)$('dst').value=p;else {selectPath(p,type);}}}catch(e){localError=e.message}}
+function fitSourcePath(){
+ const field=$('src');field.style.height='auto';field.style.height=(field.scrollHeight+2)+'px'
+}
+window.addEventListener('resize',fitSourcePath)
+function fitLinkField(){
+ const field=$('nativeLink');field.style.height='auto';field.style.height=Math.max(88,field.scrollHeight+2)+'px'
+}
+$('nativeLink').addEventListener('input',fitLinkField)
+function githubTarget(raw){
+ try{
+  const u=new URL(raw.trim())
+  if(!['http:','https:'].includes(u.protocol)||u.host.toLowerCase()!=='github.com'||u.username||u.password)return ''
+  const parts=u.pathname.split('/').filter(Boolean)
+  if(parts.length<2||!parts.slice(0,2).every(v=>/^[a-zA-Z0-9][a-zA-Z0-9_.-]*$/.test(v)))return ''
+  u.protocol='https:'
+  if(parts.length===2)u.pathname='/'+parts[0]+'/'+parts[1].replace(/\.git$/i,'')+'/releases/latest'
+  return u.href
+ }catch{return ''}
+}
+function updateGithubShortcut(busy=false){
+ const target=githubTarget($('nativeLink').value)
+ $('githubShortcut').hidden=!target
+ document.querySelector('#receivePanel .download-format-group').hidden=!!target
+ $('githubOpen').disabled=!!busy
+ $('startDl').disabled=!!busy||!!target
+}
+$('nativeLink').addEventListener('input',()=>{txt('githubMessage','');updateGithubShortcut(!!lastStatus.Busy)})
+$('githubOpen').onclick=async()=>{
+ const raw=$('nativeLink').value.trim(),target=githubTarget(raw)
+ if(!target)return
+ try{
+  if(window.magisStandalonePreview){window.open(target,'_blank','noopener,noreferrer')}
+  else await api('github-open',new URLSearchParams({link:raw}))
+  txt('githubMessage','Opened GitHub in your browser.')
+ }catch(e){txt('githubMessage',e.message)}
+}
+
+window.addEventListener('resize',fitLinkField)
+$('src').oninput=()=>selectPath($('src').value,'auto')
+$('src').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();if($('src').value)$('prepare').click()}}
+for(let b of document.querySelectorAll('[data-mode]'))b.onclick=()=>{
+$('mode').value=b.dataset.mode
+for(let v of document.querySelectorAll('[data-mode]'))v.setAttribute('aria-pressed',v===b)
+show('save',b.dataset.mode!=='direct');show('guide',b.dataset.mode!=='direct'||!$('cards').children.length)
+}
+$('prepare').onclick=()=>{let direct=$('mode').value==='direct';if(!direct&&!$('dst').value){localError='Choose where to save the archive.';$('dst').focus();return}
+run(direct?(kind==='folder'?'stream':kind==='file'?'existing':'detect'):'pack')}
+for(let id of ['share','cancel','reset','auth','retry'])$(id).onclick=()=>run(id==='auth'?'open':id)
+let focusKey='',page=0,hasMore=false,loading=false,revision=0,linkSearch=''
+function view(key){
+if(!focusKey)linkSearch=$('search').value
+focusKey=key;revision++;loading=false;page=0;hasMore=true;$('entries').replaceChildren()
+$('search').value=key?'':linkSearch
+show('entries',!!key);show('filehead',!!key);show('cards',!key);show('search',!!key||$('cards').children.length>4)
+$('search').placeholder='Search files'
+if(key){let c=$('c'+key);txt('group',c.querySelector('strong').textContent);txt('groupCount',c.querySelector('.badge').textContent);$('groupCount').className=c.querySelector('.badge').className;loadPage(false)}else filterLinks()
+}
+function filterLinks(){
+ for(let c of $('cards').children)c.hidden=!c.dataset.name.includes($('search').value.toLowerCase())||(favoritesOnly&&!favorites.has(c.id.slice(1)))
+ fitSharedLists()
+}
+function counter(el,n){el.textContent=n+' downloading';el.classList.toggle('on',n>0)}
+async function loadPage(refresh){
+if(!focusKey||loading||(!refresh&&!hasMore))return
+const v=revision,list=$('entries'),height=44,top=list.scrollTop
+let offset=refresh?Math.max(0,Math.floor(top/height)-1):list.querySelectorAll('.entry').length
+let cursor=refresh?(list.children[offset]?.dataset.cursor||0):page
+loading=true
+try{
+let r=await fetch('contents',{method:'POST',body:new URLSearchParams({key:focusKey,search:$('search').value,offset:cursor})})
+if(v!==revision||!r.ok)return
+let data=await r.json();if(v!==revision)return
+if(!refresh&&!offset&&!data.Rows?.length)list.textContent='No matching files.'
+for(let x of data.Rows||[]){
+let row=list.children[offset++]
+if(!row){
+if(refresh)break
+row=document.createElement('div');row.className='entry';row.dataset.cursor=x.Cursor
+row.innerHTML='<span></span><small></small><b class=badge></b>'
+row.firstChild.textContent=x.Name;row.title=x.Name;row.children[1].textContent=size(x.Size);list.append(row)}
+counter(row.lastChild,x.Users)
+}
+if(!refresh){page=data.Next;hasMore=data.More}
+}finally{if(v===revision)loading=false}
+}
+$('entries').onscroll=()=>{let l=$('entries');if(l.scrollHeight-l.scrollTop-l.clientHeight<130)loadPage(false)}
+$('search').oninput=()=>{if(!focusKey)return filterLinks();revision++;loading=false;page=0;hasMore=true;$('entries').replaceChildren();loadPage(false)}
+$('back').onclick=()=>view('')
+function cards(s){
+let all=s.Shares||[],net=s.Network
+show('login',!net.Link);txt('login',net.Auth?(net.Approval?'Approve sharing':'Open sign-in'):net.Active?'Connecting…':'Connect to Tailscale')
+$('login').disabled=net.Active&&!net.Auth
+txt('loginNote',all.length?'':net.Error||(net.Active&&!net.Link?net.Status:''))
+show('noLinks',!all.length)
+let selected=all.find(x=>x.Key===focusKey)
+if(focusKey&&!selected?.Running)view('')
+if(focusKey){txt('group',selected.Name);counter($('groupCount'),selected.Stats.Users);loadPage(true)}
+show('search',true)
+show('favoriteTools',!focusKey)
+txt('title','Shared files')
+txt('network',net.Error||(net.Active&&!net.Link?net.Status:''))
+show('auth',false);show('retry',false)
+txt('auth',net.Approval?'Approve sharing':'Sign in to Tailscale')
+let parent=$('cards')
+for(let c of [...parent.children])if(!all.some(x=>x.Key===c.id.slice(1)))c.remove()
+for(let [position,x] of all.entries()){
+let id='c'+x.Key,c=$(id),stats=x.Stats,t=stats.Report
+if(!c){
+c=document.createElement('div');c.id=id;c.className='rule'
+c.innerHTML='<div class=row><span class=file-name><strong></strong><span class="file-status link-status" role=img></span></span><span class=badge></span></div><div class="linkActions file-actions"><button class=files><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7a2 2 0 0 1 2-2h4.3l2 2H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5.5a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>View files</span></button><button class=toggle></button></div><div class=pathStatus></div><p class=muted></p><progress hidden aria-label="Receiver progress"></progress>'
+c.dataset.name=x.Name.toLowerCase();parent.insertBefore(c,parent.children[position]||null)
+const star=document.createElement('button');star.className='favorite-toggle';star.textContent='☆';star.type='button'
+star.onclick=()=>toggleFavorite(x.Key);c.querySelector('.file-actions').append(star)
+c.querySelector('.files').onclick=()=>view(x.Key)
+const tools=document.createElement('div');tools.className='share-tools flex'
+for(const [label,go] of [['Full recheck',()=>shareTool('recheck',x.Key)],['Find moved files',()=>moveShare(x.Key,x.Folder)],['Update to current files',async()=>{if(await ask('Share the files as they are now under the same link? Unfinished downloads of the old version will need to start again.'))shareTool('update-share',x.Key)}]]){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=go;tools.append(b)}
+c.append(tools)
+const liveTools=document.createElement('div');liveTools.className='live-tools flex'
+for(const [name,label,go] of [['add','Add files',()=>setAddTo(x.Key,x.Name)],['access','Password and expiry',()=>openAccess(x.Key)],['public','List publicly',()=>openPublic(x.Key)]]){const b=document.createElement('button');b.type='button';b.dataset.tool=name;b.textContent=label;b.onclick=go;liveTools.append(b)}
+c.append(liveTools)
+const backup=document.createElement('button');backup.type='button';backup.className='backup-link';backup.textContent='Copy link with backups';backup.title='Also works while you are offline, through helpers in this swarm';backup.hidden=true;c.append(backup)
+c.querySelector('.toggle').onclick=async()=>{if(c.dataset.live==='yes'){if(await ask('Pause sharing for all receivers? You can resume it later.'))run('pause-link',x.Key)}else run('resume',x.Key)}
+}
+
+const star=c.querySelector('.favorite-toggle'),fav=favorites.has(x.Key)
+if(star){star.textContent=fav?'★':'☆';star.setAttribute('aria-pressed',String(fav));star.title=fav?'Remove favorite':'Add favorite';star.setAttribute('aria-label',star.title+' '+x.Name)}
+routeLabel(c.querySelector('.pathStatus'),x.Running&&x.Latest?'Last block · '+x.Latest+(x.Switches?' · '+x.Switches+' switches':''):'');counter(c.querySelector('.badge'),stats.Users)
+c.querySelector('.badge').hidden=!x.Running
+const backup=c.querySelector('.backup-link');backup.hidden=!x.BackupLink;backup.onclick=async()=>{backup.textContent=await copyText(x.BackupLink)?'Copied':'Clipboard unavailable';setTimeout(()=>backup.textContent='Copy link with backups',1500)}
+const tools=c.querySelector('.share-tools');tools.hidden=!!x.Running;for(const b of tools.children)b.disabled=!!(s.Busy||s.Path)
+const liveTools=c.querySelector('.live-tools');liveTools.hidden=!!x.Parent
+liveTools.querySelector('[data-tool=add]').hidden=!x.Running
+const pub=liveTools.querySelector('[data-tool=public]');pub.hidden=!discoverOn||!x.Running||x.Password;pub.textContent=listed.has(x.Key)?'Withdraw listing':'List publicly'
+c.querySelector('.files').hidden=false
+c.querySelector('.files').disabled=!x.Running||!x.Folder
+const fileStatus=c.querySelector('.file-status')
+fileStatus.textContent=x.Running?'Active':'Disabled'
+fileStatus.title=x.Running?'Active':'Disabled'
+fileStatus.setAttribute('aria-label',fileStatus.title)
+fileStatus.classList.toggle('active',!!x.Running);fileStatus.classList.toggle('disabled',!x.Running)
+c.querySelector('strong').textContent=x.Name;c.querySelector('strong').title=x.Source
+
+c.dataset.live=x.Running?'yes':'no'
+
+let action=c.querySelector('.toggle')
+const actionLabel=x.Running?'Pause sharing':'Resume sharing'
+action.innerHTML=x.Running?pauseIcon:playIcon
+action.title=actionLabel;action.setAttribute('aria-label',actionLabel)
+action.classList.toggle('playing',!!x.Running)
+action.disabled=!x.Running&&(s.Busy||!!s.Path)
+
+let info=stats.Finished?'Receiver finished at '+stats.Finished+' · '+Math.floor(t.Elapsed/60)+' min '+t.Elapsed%60+' s elapsed':t.Phase?t.Phase+(t.ETA>0?' · '+Math.floor(t.ETA/60)+' min '+t.ETA%60+' s left · Finish around '+new Date(Date.now()+t.ETA*1000).toLocaleTimeString():''):stats.Users?'Sending…':'Waiting for download'
+let progress=c.querySelector('progress')
+progress.hidden=!x.Running||!t.Phase||!t.Total
+progress.max=t.Total||1;progress.value=t.Done
+if(!progress.hidden)info=Math.floor(100*t.Done/t.Total)+'% · '+info
+if(stats.Users>1)info='Latest update · '+info
+c.querySelector('p').textContent=(x.Parent?'Added to '+(all.find(y=>y.Key===x.Parent)?.Name||'another link')+' · ':'')+(x.Password?'Password set · ':'')+(x.Expires?(x.Expires*1000>Date.now()?'Expires '+new Date(x.Expires*1000).toLocaleString():'Expired')+' · ':'')+(listed.has(x.Key)?'Public · ':'')+(x.Version?'Version '+x.Version+' · ':'')+(x.Running?(x.Folder?x.Count+(x.Count===1?' file':' files')+' · ':'')+size(x.Size)+' · '+info:'Stopped · Start sharing to check the files and restore this link.')
+}lastShareBusy=!!(s.Busy||s.Path)
+renderSharedLinks(all)
+show('linksPanel',!focusKey)
+if(!focusKey)filterLinks()
+fitSharedLists()
+}
+const playIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 5.3c-.8-.5-1.7.1-1.7 1v11.4c0 .9.9 1.5 1.7 1l10-5.7c.8-.5.8-1.5 0-2z"/></svg>'
+const pauseIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.6"/><rect x="13.5" y="5" width="4" height="14" rx="1.6"/></svg>'
+const deleteIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-1 14H7L6 7m4 4v6m4-6v6"/></svg>'
+const copyIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/></svg>'
+const rerollIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 8a8 8 0 0 0-14-3L3 8m0-5v5h5M4 16a8 8 0 0 0 14 3l3-3m0 5v-5h-5"/></svg>'
+function renderSharedLinks(all){
+ const list=$('sharedLinks')
+ for(let row of [...list.children])if(!all.some(x=>x.Key===row.dataset.key))row.remove()
+ for(let [i,x] of all.entries()){
+  let row=[...list.children].find(e=>e.dataset.key===x.Key)
+  if(!row){
+   row=document.createElement('div');row.className='shared-link-row';row.dataset.key=x.Key
+   row.innerHTML='<div class="link-heading"><strong class="link-name"></strong><span class="link-status"></span></div><div class="link-field"><input readonly aria-label="Share URL"><button title="Copy link" aria-label="Copy link">'+copyIcon+'</button><button title="Reroll link" aria-label="Reroll link">'+rerollIcon+'</button><button title="Delete link" aria-label="Delete link">'+deleteIcon+'</button></div>'
+   const buttons=row.querySelectorAll('button'),input=row.querySelector('input')
+   buttons[0].onclick=async()=>{try{await navigator.clipboard.writeText(input.value);buttons[0].title='Copied'}catch{input.focus();input.select()}}
+   buttons[1].onclick=async()=>{if(await ask('Generate a new link? The old link will stop working for everyone.'))run('reroll',x.Key)}
+   buttons[2].onclick=async()=>{if(await ask('Delete this link for everyone? Your source files will stay on disk.'))run('remove',x.Key)}
+   list.insertBefore(row,list.children[i]||null)
+  }
+  row.querySelector('.link-name').textContent=x.Name+(x.Parent?' (added file)':'')
+  row.hidden=!x.Name.toLowerCase().includes($('shareLinkSearch').value.trim().toLowerCase())
+  const status=row.querySelector('.link-status')
+  status.textContent=x.Running?'Active':'Disabled'
+  status.title=x.Running?'Active':'Disabled'
+  status.setAttribute('aria-label',status.title)
+  status.classList.toggle('active',!!x.Running)
+  status.classList.toggle('disabled',!x.Running)
+  const input=row.querySelector('input'),buttons=row.querySelectorAll('button')
+  input.value=x.Stats.Link||'';input.placeholder=x.Running?'Link unavailable':'Sharing stopped'
+  buttons[0].disabled=!input.value;buttons[1].disabled=!!(lastShareBusy||!x.Running||x.Parent||x.Password);buttons[1].title=x.Password?'Remove the password before making a new link':'Reroll link';buttons[2].disabled=lastShareBusy
+ }
+ show('noSharedLinks',!all.length)
+}
+let lastShareBusy=false
+$('shareLinkSearch').oninput=()=>{
+ const query=$('shareLinkSearch').value.trim().toLowerCase()
+ for(let row of $('sharedLinks').children)row.hidden=!row.querySelector('.link-name').textContent.toLowerCase().includes(query)
+ fitSharedLists()
+}
+function fitSharedLists(){
+ for(let id of ['cards','sharedLinks']){
+  const list=$(id),rows=[...list.children].filter(e=>!e.hidden)
+  const hint=$(id==='cards'?'filesScrollHint':'linksScrollHint')
+  hint.hidden=false
+  const count=document.createElement('strong')
+  count.textContent=rows.length+' total'
+  hint.replaceChildren(count)
+  if(rows.length>5)hint.append(' · Scroll for more')
+ }
+}
+window.addEventListener('resize',fitSharedLists)
+async function run(a,key=''){
+if(pending){if(a!=='state')setTimeout(()=>run(a,key),150);return}
+pending=true
+try{
+if(a!=='state')localError=''
+let r=await fetch(a,{method:'POST',body:a==='state'?'':new URLSearchParams({key,src:$('src').value,dst:$('dst').value,mode:$('mode').value,version:$('shareVersion').value,...(a==='share'?{password:addTo?'':$('linkPass').value,hours:addTo?'':$('linkHours').value,parent:addTo}:{})})}),s=await r.json()
+let waiting=s.Network.Active&&!s.Online&&!s.Network.Error
+txt('online','Tailscale - '+(s.Online?'Connected':waiting?'Pending':'Not connected'))
+$('online').style.color=s.Online?'#9bbcad':waiting?'#c9ae80':'#d19c9c'
+let routes=[...new Set((s.Shares||[]).filter(c=>c.Stats.Users&&c.Latest).map(c=>c.Latest.split(' · ')[0]))]
+let mode=lastStatus.Busy?lastStatus.Route:routes.join(' / ')
+txt('liveMode',mode?'Mode · '+mode:'')
+txt('users','Bridge Downloaders - '+s.Users)
+if(a==='share'&&!s.Error){$('linkPass').value='';$('linkHours').value='';setAddTo('');selectPath('','auto');view('')}
+let ready=!!s.Path,working=s.Busy||ready
+show('choose',!working);show('work',working);show('bar',s.Busy);show('share',ready);show('reset',ready);show('cancel',s.Busy)
+txt('stage',ready?'Ready to share':'Preparing')
+txt('headline',s.Busy?s.Status:s.Path)
+txt('detail',s.Busy?(s.Total?size(s.Done)+' of '+size(s.Total):'Leave the original files in place.'):size(s.Size)+(s.Virtual?' · Original files':''))
+$('bar').max=s.Total||1;$('bar').value=s.Done
+txt('err',localError||s.Error||s.LogError)
+const face=JSON.stringify([s.Shares,s.Network,s.Busy,s.Path,focusKey]);if(face!==lastFace||a!=='state'||focusKey||performance.now()-lastFaceAt>15000){lastFace=face;lastFaceAt=performance.now();cards(s)}
+let now=performance.now()
+if(samples.length&&(s.Sent<samples.at(-1).bytes||now-samples.at(-1).time>6000))samples=[]
+samples.push({time:now,bytes:s.Sent})
+while(samples.length>1&&now-samples[0].time>5000)samples.shift()
+let elapsed=now-samples[0].time,rate=(s.Sent-samples[0].bytes)*.008/Math.max(1,elapsed)
+refreshPanel(s,rate);txt('speed',size(s.Sent)+' sent · '+(elapsed<500?'Measuring…':rate.toFixed(1)+' Mbps'))
+$('speed').title='Payload sent across all links, averaged over the last 5 seconds'
+if(s.Busy&&s.Total>0){
+$('detail').textContent=Math.floor(100*s.Done/s.Total)+'% · '+$('detail').textContent
+if(window.stepName!==s.Status){window.stepName=s.Status;window.stepStart=Date.now()}
+if(s.Done>0&&s.Done<s.Total&&Date.now()-stepStart>1000){let secs=Math.ceil((Date.now()-stepStart)*(s.Total-s.Done)/s.Done/1000);$('detail').textContent+=' · About '+Math.floor(secs/60)+' min '+secs%60+' s left in this step'}
+}else window.stepName=''
+if(s.Current&&s.Busy)$('detail').textContent+=' · '+s.Current
+show('guide',!s.Shares?.length)
+let compressed=$('mode').value!=='direct'
+txt('explain',working?'Keep Magis Bridge running':compressed?'Save a local archive':'Original files, no extra copy')
+txt('helper',working?'Keep your PC awake and leave the files unchanged until downloading finishes.':compressed?'Choose a destination outside your original folder. The app will check the archive before sharing.':'Your friend can save the whole folder or pick individual files. You won’t need space for a ZIP.')
+}catch{txt('online','Tailscale - Not connected');$('online').style.color='#ff9797';txt('users','Bridge Downloaders - 0');txt('liveMode','');txt('err','Could not reach Magis Bridge. Please reopen the app.')}finally{pending=false}}
+const pages=['home','sources','downloads','experimental','history','settings']
+function goPage(i){
+ pages.forEach((id,n)=>{
+  const section=$(id)
+  section.classList.remove('menu-fade')
+  show(id,i===n)
+  if(i===n){void section.offsetWidth;section.classList.add('menu-fade')}
+ })
+ ;[...$('tabs').children].forEach((b,n)=>b.classList.toggle('active',n===i))
+ if(i===4)readLog()
+ if(panel.Shares){flatDrawn={};renderContributionViews();lastFace=''}
+ if(i===0)discover()
+ if(i===5)loadIdentity()
+}
+function ask(message){
+ let d=$('promptBox');if(d.open)return false
+ txt('question',message);d.returnValue='no';d.showModal()
+ return new Promise(resolve=>d.onclose=()=>resolve(d.returnValue==='yes'))
+}
+let records=[],lastFace='',lastFaceAt=0
+async function api(action,body){
+ let r=await fetch(action,{method:'POST',body});if(!r.ok)throw Error(await r.text());return r.text()
+}
+async function readLog(){
+ try{records=(await api('history')).trim().split('\n').filter(Boolean).reverse();txt('historyStatus','');filterLog()}catch(e){txt('log',e.message)}
+}
+function filteredHistory(){
+ const query=$('query').value.toLowerCase(),kind=$('historyType').value
+ return records.filter(x=>x.toLowerCase().includes(query)&&(!kind||x.split('\t')[1]===kind||x.includes('] '+kind+' ')))
+}
+async function copyText(text){
+ try{await navigator.clipboard.writeText(text);return true}catch{
+ const el=document.createElement('textarea');el.value=text;el.style.position='fixed';el.style.opacity='0';document.body.append(el);el.select()
+ const ok=document.execCommand('copy');el.remove();return ok
+ }
+}
+$('historyType').onchange=filterLog
+$('copyHistory').onclick=async()=>txt('historyStatus',await copyText(filteredHistory().join('\n'))?'Copied filtered history.':'Clipboard unavailable.')
+$('readErrors').onclick=async()=>{
+ try{
+  records=(await api('errors')).trim().split('\n').filter(Boolean).reverse()
+  $('query').value='';$('historyType').value='';filterLog()
+  txt('historyStatus','Showing error log. Refresh to return to transfer history.')
+ }catch(e){txt('historyStatus',e.message)}
+}
+function filterLog(){
+ let lines=filteredHistory()
+ txt('log',lines.join('\n\n')||'No matching activity.')
+}
+async function saveFolder(){
+ try{let folder=await api('set-folder',$('defaultFolder').value.trim());if(!lastStatus.Busy&&!lastStatus.HasPartial)$('nativeDst').value=folder;txt('saved','Preference saved.')}catch(e){txt('saved',e.message)}
+}
+api('get-folder').then(v=>{if(!$('defaultFolder').value)$('defaultFolder').value=v;if(!$('nativeDst').value&&!lastStatus.Busy)$('nativeDst').value=v}).catch(e=>txt('saved',e.message))
+let cancelStarts=false,panel={},rates=[],queue=[],starting=false
+function batch(start){
+ if(start){cancelStarts=false;queue=(panel.Shares||[]).filter(x=>!x.Running&&!x.Parent).map(x=>x.Key);nextLink()}
+ else stopLinks()
+}
+async function stopLinks(){
+ if(!await ask('Stop all shared links and cancel queued starts?'))return
+ queue=[];cancelStarts=true;starting=false
+ await run('pause-all')
+ txt('batchMsg','Stop requested for active links. Check link status below.')
+}
+function nextLink(){
+ if(cancelStarts||panel.Busy||panel.Path||!queue.length||pending)return
+ let key=queue.shift();starting=true;run('resume',key)
+}
+function renderHomeRecent(shares){
+ const host=$('recent')
+ const signature=JSON.stringify(shares.slice(0,5).map(x=>[x.Name,x.Running]))
+ if(host.dataset.signature===signature)return
+ host.dataset.signature=signature
+ host.replaceChildren()
+ if(!shares.length){const empty=document.createElement('p');empty.className='home-caption';empty.textContent='No shared links yet.';host.append(empty);return}
+ for(const share of shares.slice(0,5)){
+  const row=document.createElement('div'),name=document.createElement('strong'),status=document.createElement('small'),dot=document.createElement('i')
+  row.className='home-recent-row';name.textContent=share.Name
+  dot.className=share.Running?'on':'off';dot.setAttribute('aria-hidden','true')
+  status.append(dot,share.Running?'Sharing':'Stopped');row.append(name,status);host.append(row)
+ }
+}
+function refreshPanel(s,rate){
+ panel=s;let all=s.Shares||[],live=all.filter(x=>x.Running)
+ if(starting&&!s.Busy){starting=false;if(s.Error){queue=[];txt('batchMsg','Start interrupted. '+s.Error)}else setTimeout(nextLink,20)}
+ $('startAll').disabled=!!(s.Busy||s.Path||queue.length||all.length===live.length)
+ $('stopAll').disabled=!live.length&&!queue.length&&!starting&&!s.Busy
+ const connectionType=lastStatus.Busy&&lastStatus.Route?lastStatus.Route:[...new Set((s.Shares||[]).filter(x=>x.Stats?.Users&&x.Latest).map(x=>x.Latest.split(' · ')[0]))].join(' / ')||'Tailscale'
+ txt('networkConnection',s.Online?'Connected : '+connectionType:s.Network?.Active?'Connecting':'Disconnected')
+ $('networkConnection').style.color=s.Online?'#a7d9bd':'#ffacac';
+ txt('netUploaded',size(s.Sent||0))
+ txt('netProgress',lastStatus.Total?Math.floor(100*(lastStatus.Done||0)/lastStatus.Total)+'%':lastStatus.Phase||'Idle')
+ txt('netWire',lastStatus.Busy?((lastStatus.WireSpeed||0)*8/1e6).toFixed(1)+' Mbps':'Idle');txt('netEffective',lastStatus.Busy?((lastStatus.EffectiveSpeed||0)*8/1e6).toFixed(1)+' Mbps':'Idle')
+ txt('netSample',new Date().toLocaleTimeString())
+ txt('networkShares',live.length);txt('networkUsers',s.Users||0);txt('networkRate',rate.toFixed(1)+' Mbps')
+ txt('liveCount',live.length);txt('people',s.Users);txt('netState',$('online').textContent+' · '+($('liveMode').textContent||'No active route'))
+ renderHomeRecent(all)
+ txt('now','Upload · '+rate.toFixed(1)+' Mbps')
+ txt('downloadNow',$('nativeStatus').textContent||'No recent download')
+ txt('dlSummary',lastStatus.DiskInfo||lastStatus.Phase||'Ready for a share link')
+ document.querySelectorAll('[data-mode]').forEach(b=>b.disabled=!$('src').value.trim())
+ rates.push(rate);if(rates.length>60)rates.shift()
+ let peak=Math.max(1,...rates),points=rates.map((r,i)=>[300-(rates.length-1-i)*5,74-70*r/peak].join(',')).join(' ')
+ for(let id of ['localGraph'])if($(id)&&$(id).offsetParent)$(id).innerHTML='<div class=chart><small>Local upload · '+rate.toFixed(1)+' Mbps</small><svg viewBox="0 0 300 80" preserveAspectRatio="none"><path d="M0 20H300M0 45H300M0 74H300" stroke="#555861"/><g data-plot-origin="'+Date.now()+'" data-plot-span="60"><path d="'+smoothPlotPath(points,15)+'" fill="none" stroke="#c3d5dc" stroke-width="1.2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></g></svg></div>'
+ updateContributionGraph(all,s.Sent||0,rate)
+}
+const contributionColors=['#56b4e9','#32c98a','#f1a544','#b58aff','#f06b9c','#34cbd0','#d7d34e','#879bff','#ff785c','#91cd55','#e58bea','#55a9a3','#edc49a']
+const contributionHistory=new Map()
+let contributionColorSerial=0
+function nextContributionColor(){
+ const used=new Set([...contributionHistory.values()].map(h=>h.color))
+ return contributionColors.find(c=>!used.has(c))||'hsl('+((++contributionColorSerial*137.508)%360)+' 65% 68%)'
+}
+const graphOptions={
+ network:{seconds:60,grid:true,legend:true,view:'files',separate:false},
+ sharing:{seconds:60,grid:true,legend:true,view:'files',separate:false}
+}
+let isolatedKey='',latestContributions=[],latestContributionTotal=0
+const networkSamples=[]
+const savedFilePoints=new Map()
+let graphHistoryLoaded=false,lastGraphSave=0
+async function loadGraphHistory(){
+ try{
+  const old=JSON.parse(await api('graph-history-get')),now=Date.now()
+  const first=networkSamples[0]?.time??now
+  networkSamples.unshift(...old.filter(x=>x.time>now-60000&&x.time<first))
+ }catch{}
+ finally{graphHistoryLoaded=true}
+ try{
+  const now=Date.now()
+  for(const [key,points] of Object.entries(JSON.parse(await api('graph-files-get'))))savedFilePoints.set(key,points.filter(p=>p.time>now-60000))
+  for(const [key,h] of contributionHistory){const old=savedFilePoints.get(key);if(old){const first=h.points[0]?.time??now;h.points.unshift(...old.filter(p=>p.time<first));savedFilePoints.delete(key)}}
+ }catch{}
+}
+function persistGraphHistory(now){
+ if(!graphHistoryLoaded||now-lastGraphSave<10000)return
+ lastGraphSave=now
+ api('graph-history-save',JSON.stringify(networkSamples.slice(-120))).catch(()=>{})
+ const files={}
+ for(const [key,h] of [...contributionHistory].filter(([,h])=>h.points.some(p=>p.rate>.05)).slice(0,100))files[key]=h.points.slice(-90)
+ api('graph-files-save',JSON.stringify(files)).catch(()=>{})
+}
+const svgNS='http://www.w3.org/2000/svg'
+
+// Shape-preserving cubic interpolation keeps peaks within the measured values.
+function smoothPlotPath(text,maxGap=Infinity){
+ const points=text.trim().split(/\s+/).map(p=>p.split(',').map(Number)).filter(p=>p.length===2&&p.every(Number.isFinite))
+ const runs=[]
+ for(const p of points){
+  const run=runs.at(-1),last=run?.at(-1)
+  if(!last||p[0]<=last[0]||p[0]-last[0]>maxGap)runs.push([p])
+  else run.push(p)
+ }
+ const fmt=n=>Number(n.toFixed(3))
+ return runs.map(run=>{
+  let d='M'+run[0].map(fmt).join(' ')
+  if(run.length===1)return d+' l0.01 0'
+  const h=[],s=[],m=[]
+  for(let i=0;i<run.length-1;i++){
+   h.push(run[i+1][0]-run[i][0])
+   s.push((run[i+1][1]-run[i][1])/h[i])
+  }
+  m[0]=s[0];m[run.length-1]=s.at(-1)
+  for(let i=1;i<run.length-1;i++){
+   const a=s[i-1],b=s[i],w1=2*h[i]+h[i-1],w2=h[i]+2*h[i-1]
+   m[i]=a*b<=0?0:(w1+w2)/(w1/a+w2/b)
+  }
+  for(let i=0;i<run.length-1;i++){
+   const [x,y]=run[i],[xx,yy]=run[i+1],dx=h[i]/3
+   d+=' C'+[x+dx,y+dx*m[i],xx-dx,yy-dx*m[i+1],xx,yy].map(fmt).join(' ')
+  }
+  return d
+ }).join(' ')
+}
+const plotReducedMotion=matchMedia('(prefers-reduced-motion: reduce)')
+// The lines move about five pixels a second, so ten small steps look the same
+// as a redraw on every monitor refresh. Nothing runs while the graph is flat,
+// covered, or the window is hidden.
+function animatePlots(){
+ if(asleep||document.hidden||plotReducedMotion.matches||!moving())return
+ const now=Date.now()
+ for(const host of ['localGraph','netGraph','shareGraph'].map($)){
+  if(!host||!host.offsetParent)continue
+  for(const g of host.querySelectorAll('[data-plot-origin]')){
+   const elapsed=Math.max(0,Math.min(2,(now-Number(g.dataset.plotOrigin))/1000))
+   g.setAttribute('transform','translate('+(-300*elapsed/Number(g.dataset.plotSpan))+' 0)')
+  }
+ }
+}
+const moving=()=>rates.some(r=>r>.05)||lastStatus.Busy
+setInterval(animatePlots,100)
+
+function updateContributionGraph(shares,total,uploadRate){
+ const now=Date.now(),present=new Set(shares.map(x=>x.Key))
+ const preview=!!window.magisStandalonePreview
+ const download=preview?18+8*Math.sin(now/3700):lastStatus.Busy?(lastStatus.Speed||0)*8/1e6:0
+ const latency=preview?28+5*Math.sin(now/4200):lastStatus.Busy&&lastStatus.LatencyAvailable?lastStatus.LatencyMs:null
+ networkSamples.push({time:now,upload:uploadRate||0,download,latency})
+ while(networkSamples.length&&now-networkSamples[0].time>60000)networkSamples.shift()
+ persistGraphHistory(now)
+ if(preview&&networkSamples.length===1){
+  const seed=[]
+  for(let i=59;i>=1;i--)seed.push({time:now-i*1000,upload:12+5*Math.sin(i/4),download:18+8*Math.sin(i/5),latency:28+5*Math.sin(i/7)})
+  networkSamples.unshift(...seed)
+ }
+
+ for(let key of contributionHistory.keys())if(!present.has(key))contributionHistory.delete(key)
+ if(isolatedKey&&!present.has(isolatedKey))isolatedKey=''
+ latestContributions=shares.map(x=>{
+  let h=contributionHistory.get(x.Key)
+  if(!h){
+   h={last:x.SentBytes||0,time:now,points:savedFilePoints.get(x.Key)||[],color:nextContributionColor()}
+   if(window.magisStandalonePreview&&x.Running){
+    const index=contributionHistory.size
+    for(let i=59;i>=1;i--)h.points.push({time:now-i*1000,rate:Math.max(.1,(index+1)*1.1+Math.sin(i/(3+index)+index)*(.45+index*.12))})
+   }
+   contributionHistory.set(x.Key,h)
+  }
+  const bytes=x.SentBytes||0,dt=Math.max(1,now-h.time)
+  let rate=bytes>=h.last?(bytes-h.last)*.008/dt:0
+  if(window.magisStandalonePreview){
+   const i=shares.indexOf(x)
+   rate=x.Running?Math.max(.1,(i+1)*1.1+Math.sin(now/3600+i)*(.45+i*.12)):0
+  }
+  // Smooth only the plotted rate. Transfer totals and current rates remain raw.
+  const previous=h.points.at(-1)?.rate??rate
+  const alpha=1-Math.exp(-Math.min(dt,15000)/3000)
+  const plotRate=Math.max(0,previous+alpha*(rate-previous))
+  h.points.push({time:now,rate:plotRate});while(h.points.length&&now-h.points[0].time>60000)h.points.shift()
+  h.last=bytes;h.time=now
+  return {key:x.Key,name:x.Name,running:x.Running,bytes,rate,history:h}
+ })
+ latestContributionTotal=total
+ renderContributionViews(true)
+}
+function svgElement(tag,attrs={}){
+ const e=document.createElementNS(svgNS,tag)
+ for(let [k,v] of Object.entries(attrs))e.setAttribute(k,v)
+ return e
+}
+// Hold the vertical scale to avoid rescaling on every small rate change.
+const plotScales=new Map()
+function stablePlotScale(key,maximum,now){
+ const target=Math.max(1,maximum*1.12)
+ const decade=10**Math.floor(Math.log10(target))
+ const rounded=([1,2,5,10].find(v=>v*decade>=target)||10)*decade
+ let state=plotScales.get(key)
+ if(!state||rounded>state.max){state={max:rounded,belowSince:0};plotScales.set(key,state)}
+ else if(rounded<state.max&&target<state.max*.6){
+  if(!state.belowSince)state.belowSince=now
+  if(now-state.belowSince>15000){state.max=rounded;state.belowSince=0}
+ }else state.belowSince=0
+ return state.max
+}
+let flatDrawn={}
+function renderContributionViews(polled){
+ const series=latestContributions
+ for(let graph of ['network','sharing']){
+  if(polled){
+   if(!$(graph==='network'?'netGraph':'shareGraph').offsetParent){flatDrawn[graph]='';continue}
+   const flat=moving()?'':JSON.stringify([series.map(x=>[x.key,x.running]),graphOptions[graph]])
+   if(flat&&flat===flatDrawn[graph])continue
+   flatDrawn[graph]=flat
+  }
+  const opt=graphOptions[graph],host=$(graph==='network'?'netGraph':'shareGraph')
+  const now=Date.now(),windowStart=now-opt.seconds*1000
+  const visible=series.map(x=>({...x,points:x.history.points.filter(p=>p.time>=windowStart)}))
+  const peak=stablePlotScale(graph,Math.max(1,...visible.flatMap(x=>x.points.map(p=>p.rate))),now)
+  const chart=document.createElement('div');chart.className='chart interactive-chart'
+  const caption=document.createElement('small');chart.append(caption)
+  const makeSvg=(height=80)=>svgElement('svg',{viewBox:'0 0 300 '+height,preserveAspectRatio:'none',role:'img'})
+  const grid=(svg)=>{if(opt.grid)svg.append(svgElement('path',{d:'M0 20H300M0 45H300M0 74H300',stroke:'#50565e','stroke-width':.7,fill:'none','vector-effect':'non-scaling-stroke'}))}
+  const drawLine=(svg,points,color,key='',opacity=1,dash='')=>{
+   if(!points.length)return
+   const group=svgElement('g',{opacity,'data-plot-origin':now,'data-plot-span':opt.seconds})
+   if(key)group.setAttribute('data-contribution',key)
+   const d=smoothPlotPath(points,900/opt.seconds)
+   const line=svgElement('path',{d,fill:'none',stroke:color,'stroke-width':1.2,'stroke-linecap':'round','stroke-linejoin':'round','vector-effect':'non-scaling-stroke','pointer-events':'none',style:'stroke:'+color+';stroke-width:1.2px;fill:none'})
+   if(dash)line.setAttribute('stroke-dasharray',dash)
+   group.append(line)
+   if(key)group.append(svgElement('path',{d,fill:'none',stroke:'transparent','stroke-width':8,'vector-effect':'non-scaling-stroke','pointer-events':'stroke',class:'line-hit',opacity:0,style:'opacity:0;stroke:transparent;fill:none'}))
+   svg.append(group)
+  }
+  const pointsFor=(points,max)=>points.map(p=>[(p.time-windowStart)/(opt.seconds*1000)*300,74-70*p.rate/max].join(',')).join(' ')
+  let chartLegend=[]
+  if(opt.view==='files'){
+   caption.textContent='Upload by shared file · Mbps · 3s smoothing · '+opt.seconds+'s'
+   const ordered=visible.slice().sort((a,b)=>Number(a.key===isolatedKey)-Number(b.key===isolatedKey))
+   if(opt.separate&&ordered.length){
+    for(let x of ordered){
+     const lane=document.createElement('div');lane.className='graph-lane';lane.dataset.contribution=x.key
+     const label=document.createElement('small');label.textContent=x.name;label.style.color=x.history.color
+     const svg=makeSvg();grid(svg);drawLine(svg,pointsFor(x.points,peak),x.history.color,x.key,isolatedKey&&isolatedKey!==x.key ? .18 : 1)
+     lane.append(label,svg);chart.append(lane)
+    }
+   }else{
+    const svg=makeSvg();grid(svg)
+    ordered.forEach((x,i)=>drawLine(svg,pointsFor(x.points,peak),x.history.color,x.key,isolatedKey&&isolatedKey!==x.key ? .18 : 1,i>=8?'4 3':''))
+    chart.append(svg)
+   }
+  }else if(opt.view==='speed'||opt.view==='latency'){
+   const samples=networkSamples.filter(p=>p.time>=windowStart)
+   const fields=opt.view==='speed'?[['upload','Upload','#56b4e9'],['download','Download average','#f1a544']]:[['latency','QUIC download RTT','#b58aff']]
+   caption.textContent=opt.view==='speed'?'Transfer speed · Mbps · '+opt.seconds+'s':'Connection latency · QUIC download RTT · ms'
+   const max=Math.max(1,...samples.flatMap(p=>fields.map(([k])=>p[k]??0)))
+   const svg=makeSvg();grid(svg)
+   for(let [key,label,color] of fields){
+    let segment=[]
+    const flush=()=>{drawLine(svg,pointsFor(segment,max),color,'',1,key==='download'?'5 3':'');segment=[]}
+    for(let p of samples){if(p[key]==null){flush();continue}segment.push({time:p.time,rate:p[key]})}
+    flush();chartLegend.push([label,color,samples.at(-1)?.[key]])
+   }
+   chart.append(svg)
+   if(opt.view==='latency'&&!samples.some(p=>p.latency!=null)){const note=document.createElement('small');note.textContent='No active QUIC download latency available.';chart.append(note)}
+  }else{
+   caption.textContent='Contribution share · bytes sent'
+   const total=series.reduce((n,x)=>n+x.bytes,0)
+   const bar=document.createElement('div');bar.className='share-bar'
+   for(let x of series){
+    const part=document.createElement('button');part.type='button';part.dataset.contribution=x.key
+    part.style.background=x.history.color;part.style.width=(total?100*x.bytes/total:0)+'%'
+    part.style.opacity=isolatedKey&&isolatedKey!==x.key?'.18':'1'
+    part.title=x.name+' · '+(total?100*x.bytes/total:0).toFixed(1)+'%';bar.append(part)
+   }
+   chart.append(bar)
+   const note=document.createElement('small');note.textContent=total?size(total)+' across current shares':'No contribution data yet';chart.append(note)
+  }
+  if(chartLegend.length){
+   const strip=document.createElement('div');strip.className='metric-legend'
+   for(let [label,color,value] of chartLegend){
+    const el=document.createElement('span');el.style.color=color;el.textContent=label+' · '+(value==null?'Unavailable':value.toFixed(1)+(opt.view==='speed'?' Mbps':' ms'));strip.append(el)
+   }
+   chart.append(strip)
+  }
+  host.replaceChildren(chart)
+  const legend=$(graph==='network'?'contributionList':'shareGraphLegend')
+  legend.hidden=!(opt.view==='share'||(opt.view==='files'&&opt.legend))
+  // Keep buttons stable during polling to preserve keyboard focus.
+  for(let row of [...legend.children])if(!series.some(x=>x.key===row.dataset.contribution))row.remove()
+  for(let x of series){
+   let row=[...legend.children].find(e=>e.dataset.contribution===x.key)
+   if(!row){
+    row=document.createElement('button');row.type='button';row.className='contribution-row';row.dataset.contribution=x.key
+    const dot=document.createElement('span');dot.className='contribution-color'
+    const name=document.createElement('span'),value=document.createElement('small')
+    row.append(dot,name,value);legend.append(row)
+   }
+   if(graph==='network')row.hidden=!x.name.toLowerCase().includes($('contributionSearch').value.toLowerCase())
+   row.children[0].style.background=x.history.color
+   row.children[1].textContent=x.name
+   const totalBytes=series.reduce((n,v)=>n+v.bytes,0)
+   row.children[2].textContent=opt.view==='share'?(totalBytes?100*x.bytes/totalBytes:0).toFixed(1)+'%':size(x.bytes)+' · '+x.rate.toFixed(1)+' Mbps'
+   row.setAttribute('aria-pressed',String(isolatedKey===x.key))
+   row.classList.toggle('muted-line',!!isolatedKey&&isolatedKey!==x.key)
+   row.title='Click to highlight. Right-click for actions.'
+  }
+ }
+ txt('contributionTotal',size(latestContributionTotal)+' sent')
+}
+function toggleContribution(key){
+ isolatedKey=isolatedKey===key?'':key
+ renderContributionViews()
+}
+function openContributionFile(key){
+ const item=(panel.Shares||[]).find(x=>x.Key===key)
+ if(!item)return
+ goPage(1);if(focusKey)view('')
+ $('search').value='';filterLinks()
+ const card=$('c'+key)
+ if(item.Running&&item.Folder&&card){view(key);return}
+ if(card){card.tabIndex=-1;card.scrollIntoView({block:'nearest'});card.focus()}
+}
+async function copyContributionCode(key){
+ try{await navigator.clipboard.writeText(key);graphNotice('Contribution link code copied.')}
+ catch{
+  const f=document.createElement('textarea');f.value=key;f.style.position='fixed';f.style.opacity='0';document.body.append(f);f.select()
+  const ok=document.execCommand('copy');f.remove();graphNotice(ok?'Contribution link code copied.':'Copy unavailable in this browser.')
+ }
+}
+let graphNoticeTimer
+function graphNotice(message){
+ const el=$('graphNotice');el.textContent=message;el.hidden=false;clearTimeout(graphNoticeTimer)
+ graphNoticeTimer=setTimeout(()=>el.hidden=true,2400)
+}
+function closeContributionMenu(){ $('contributionMenu').hidden=true }
+function openContributionMenu(key,x,y){
+ const share=(panel.Shares||[]).find(s=>s.Key===key)
+ if(!share)return
+ const menu=$('contributionMenu');menu.dataset.key=key
+ txt('menuContributionName',share.Name)
+ $('pauseContribution').disabled=!share.Running||!!(panel.Busy||panel.Path)
+ menu.hidden=false
+ menu.style.left=Math.max(8,Math.min(x,innerWidth-menu.offsetWidth-8))+'px'
+ menu.style.top=Math.max(8,Math.min(y,innerHeight-menu.offsetHeight-8))+'px'
+ menu.querySelector('button:not(:disabled)')?.focus()
+}
+
+function graphIcon(view){
+ const axes='<path d="M3 4v16h18" stroke="#758391" stroke-width="1.1" opacity=".7"/>'
+ const paths={
+  files:axes+'<path d="M4.5 15.5l4-4 3.5 2 4-6 5 2" stroke="#56b4e9"/><path d="M4.5 12l4-3 4 1 4-5 4.5 1" stroke="#32c98a"/><path d="M4.5 18l4-2 4 1 4-3 4.5 1" stroke="#f1a544"/>',
+  speed:axes+'<path d="M4.5 15l4-5 4 2 4-6 4.5 2" stroke="#56b4e9"/><path d="M4.5 17l4-2 4 1 4-4 4.5 1" stroke="#f1a544" stroke-dasharray="2.5 1.8"/>',
+  share:'<circle cx="12" cy="12" r="8" stroke="#3e4853" stroke-width="3.4"/><circle cx="12" cy="12" r="8" stroke="#56b4e9" stroke-width="3.4" stroke-dasharray="22 50" transform="rotate(-90 12 12)"/><circle cx="12" cy="12" r="8" stroke="#32c98a" stroke-width="3.4" stroke-dasharray="15 50" stroke-dashoffset="-24" transform="rotate(-90 12 12)"/><circle cx="12" cy="12" r="8" stroke="#f1a544" stroke-width="3.4" stroke-dasharray="10 50" stroke-dashoffset="-41" transform="rotate(-90 12 12)"/>',
+  latency:axes+'<path d="M4.5 14h4l2.5-6 3.5 9 3-5h3.5" stroke="#b58aff"/>'
+ }
+ return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">'+(paths[view]||paths.files)+'</svg>'
+}
+
+function initGraphControls(){
+ for(let shell of document.querySelectorAll('.graph-shell')){
+  const graph=shell.dataset.graph,host=shell.querySelector('.graph-options-host')
+  host.innerHTML='<details class="graph-options"><summary><span class="view-icon" aria-hidden="true"></span><span class="view-label">Per-file activity</span><span class="chevron" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></span></summary><div class="graph-options-menu"><small>Graph view</small><div class="view-choices"></div><div class="option-divider"></div><small>Display</small><div class="range-buttons"><button data-range="15">15s</button><button data-range="30">30s</button><button data-range="60">60s</button></div><div class="option-divider"></div><div class="display-options"><label class="display-option"><span>Gridlines</span><input type="checkbox" data-option="grid"><span class="check-mark" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8l3 3 7-7"/></svg></span></label><label class="display-option"><span>Contributions</span><input type="checkbox" data-option="legend"><span class="check-mark" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8l3 3 7-7"/></svg></span></label><label class="display-option"><span>Separate file lines</span><input type="checkbox" data-option="separate"><span class="check-mark" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8l3 3 7-7"/></svg></span></label></div></div></details>'
+  const options=graphOptions[graph]
+  const views=[['files','Per-file activity'],['speed','Upload / download'],['share','Contribution share'],['latency','Connection latency']]
+  const choices=host.querySelector('.view-choices')
+  function updateButtons(){
+   host.querySelector('.view-label').textContent=views.find(v=>v[0]===options.view)[1]
+   host.querySelector('.view-icon').innerHTML=graphIcon(options.view)
+   host.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===options.view)))
+   host.querySelectorAll('[data-range]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.range===options.seconds)))
+  }
+  for(let [value,label] of views){
+   const button=document.createElement('button');button.type='button';button.dataset.view=value
+   const icon=document.createElement('span'),text=document.createElement('span')
+   icon.className='graph-choice-icon';icon.setAttribute('aria-hidden','true');icon.innerHTML=graphIcon(value)
+   text.textContent=label;button.append(icon,text)
+   button.onclick=()=>{options.view=value;updateButtons();host.querySelector('details').open=false;renderContributionViews()}
+   choices.append(button)
+  }
+  host.querySelector('[data-option="grid"]').checked=options.grid
+  host.querySelector('[data-option="legend"]').checked=options.legend
+  host.querySelector('[data-option="separate"]').checked=options.separate
+  updateButtons()
+  host.querySelectorAll('[data-range]').forEach(b=>b.onclick=()=>{options.seconds=+b.dataset.range;updateButtons();renderContributionViews()})
+  host.querySelectorAll('[data-option]').forEach(b=>b.onchange=()=>{options[b.dataset.option]=b.checked;renderContributionViews()})
+  shell.addEventListener('click',e=>{const hit=e.target.closest('[data-contribution]');if(hit&&!host.contains(hit))toggleContribution(hit.dataset.contribution)})
+  shell.addEventListener('contextmenu',e=>{const hit=e.target.closest('[data-contribution]');if(hit){e.preventDefault();openContributionMenu(hit.dataset.contribution,e.clientX,e.clientY)}})
+ }
+ const menu=$('contributionMenu')
+ $('pauseContribution').onclick=async()=>{const key=menu.dataset.key;closeContributionMenu();if(await ask('Pause sharing this file for all receivers?'))run('pause-link',key)}
+ $('copyContribution').onclick=()=>{const key=menu.dataset.key;closeContributionMenu();copyContributionCode(key)}
+ $('openContribution').onclick=()=>{const key=menu.dataset.key;closeContributionMenu();openContributionFile(key)}
+ document.addEventListener('pointerdown',e=>{if(!menu.contains(e.target))closeContributionMenu();document.querySelectorAll('.graph-options[open]').forEach(d=>{if(!d.contains(e.target))d.open=false})})
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeContributionMenu();document.querySelectorAll('.graph-options[open]').forEach(d=>d.open=false)}})
+}
+// Preferences are stored by the desktop app, whose local port changes on restart.
+let favorites=new Set(),favoritesOnly=false,preferencesReady=false,preferenceTimer,preferenceWrite=Promise.resolve()
+function saveUIPreferences(){
+ if(!preferencesReady)return
+ clearTimeout(preferenceTimer)
+ preferenceTimer=setTimeout(()=>{
+  const graphs={}
+  for(const [key,g] of Object.entries(graphOptions))graphs[key]={Seconds:g.seconds,Grid:g.grid,Legend:g.legend,Separate:g.separate,View:g.view}
+  const body=JSON.stringify({Version:1,Graphs:graphs,Favorites:[...favorites]})
+  preferenceWrite=preferenceWrite.catch(()=>{}).then(()=>api('preferences-save',body)).catch(()=>txt('favoriteStatus','Could not save preferences.'))
+ },200)
+}
+function toggleFavorite(key){
+ if(favorites.has(key))favorites.delete(key)
+ else if(favorites.size<500)favorites.add(key)
+ else{txt('favoriteStatus','Favorite limit reached.');return}
+ saveUIPreferences();cards(panel);filterLinks()
+}
+$('favoritesOnly').onclick=()=>{
+ favoritesOnly=!favoritesOnly;$('favoritesOnly').setAttribute('aria-pressed',String(favoritesOnly))
+ $('favoritesOnly').textContent=favoritesOnly?'Show all files':'Favorites only';filterLinks()
+}
+$('contributionSearch').oninput=renderContributionViews
+$('copyNetwork').onclick=async()=>{
+ const csv=['timestamp,upload_mbps,download_mbps,latency_ms',...networkSamples.map(x=>[new Date(x.time).toISOString(),x.upload,x.download,x.latency??''].join(','))].join('\n')
+ txt('networkToolStatus',await copyText(csv)?'Graph CSV copied.':'Clipboard unavailable.')
+}
+$('resetGraph').onclick=()=>{
+ networkSamples.length=0;lastGraphSave=0;api('graph-history-save','[]').catch(()=>{});api('graph-files-save','{}').catch(()=>{});savedFilePoints.clear()
+ for(const h of contributionHistory.values())h.points.length=0
+ renderContributionViews();txt('networkToolStatus','Graph history cleared. Transfer totals are unchanged.')
+}
+async function loadUIPreferences(){
+ try{
+  const p=JSON.parse(await api('preferences-get'))
+  favorites=new Set(p.Favorites||[])
+  for(const key of ['network','sharing']){
+   const v=p.Graphs?.[key];if(!v)continue
+   Object.assign(graphOptions[key],{seconds:v.Seconds,grid:v.Grid,legend:v.Legend,separate:v.Separate,view:v.View})
+   const host=document.querySelector('[data-graph="'+key+'"] .graph-options-host'),g=graphOptions[key]
+   if(!host)continue
+   host.querySelector('.view-label').textContent=({files:'Per-file activity',speed:'Upload / download',share:'Contribution share',latency:'Connection latency'})[g.view]
+   host.querySelector('.view-icon').innerHTML=graphIcon(g.view)
+   host.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===g.view)))
+   host.querySelectorAll('[data-range]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.range===g.seconds)))
+   host.querySelectorAll('[data-option]').forEach(b=>b.checked=g[b.dataset.option])
+  }
+  preferencesReady=true;renderContributionViews()
+ }catch{txt('favoriteStatus','Preferences could not be loaded.')}
+}
+initGraphControls()
+document.querySelectorAll('.graph-options-host').forEach(host=>host.addEventListener('change',saveUIPreferences))
+document.querySelectorAll('.graph-options-host').forEach(host=>host.addEventListener('click',e=>{if(e.target.closest('[data-view],[data-range]'))saveUIPreferences()}))
+loadUIPreferences()
+loadGraphHistory()
+let estimateID=0,estimateTimer=null,estimateRunning=false,estimateQueued=false
+function clearEstimate(){
+ estimateID++
+ clearTimeout(estimateTimer)
+ estimateQueued=false
+ document.querySelectorAll('.estimate').forEach(e=>e.remove())
+ txt('estimateInfo','Choose a file or folder to calculate storage automatically.')
+}
+function scheduleEstimate(path){
+ if(!path.trim())return
+ txt('estimateInfo','Waiting to calculate storage…')
+ estimateTimer=setTimeout(()=>{estimateQueued=true;calculate()},450)
+}
+async function calculate(){
+ if(estimateRunning||!estimateQueued)return
+ const id=estimateID,src=$('src').value.trim()
+ if(!src)return
+ estimateQueued=false
+ estimateRunning=true
+ txt('estimateInfo','Calculating storage…')
+ try{
+ let p=JSON.parse(await api('estimate',new URLSearchParams({src})))
+ if(id!==estimateID)return
+ document.querySelectorAll('.estimate').forEach(e=>e.remove())
+ for(let [mode,amount] of Object.entries({direct:p.Direct,auto:p.Zip,zstd:p.Zstd,store:p.Store})){
+ let v=document.createElement('small');v.className='estimate'
+ v.textContent=mode==='direct'?'No extra space':'~'+size(amount)+' extra'
+ document.querySelector('[data-mode="'+mode+'"]').append(v)
+ }
+ txt('estimateInfo',p.Files+' files · '+size(p.Direct)+' original · Estimates may vary.')
+ }catch(e){if(id===estimateID)txt('estimateInfo',e.message)}
+ finally{estimateRunning=false;if(estimateQueued)calculate()}
+}
+async function updates(open){
+ try{
+ let info=JSON.parse(await api(open?'release':'updates'))
+ txt('updateStatus',info.available?'Available on GitHub · '+info.latest+' · Manual installation':'Up to date · '+info.current)
+ txt('updateNotice',info.available?'Update available · '+info.latest:'Update available')
+ show('updateNotice',info.available)
+ show('getRelease',info.available)
+ }catch(e){txt('updateStatus',e.message);show('getRelease',false)}
+}
+updates(false);setInterval(()=>updates(false),21600000)
+goPage(0)
+run('state')
+
+async function saveProfileName(){
+ try{const name=await api('name-save',$('profileName').value.trim());$('profileName').value=name;txt('profileSaved','Name saved.')}
+ catch(e){txt('profileSaved',e.message)}
+}
+async function startupSequence(){
+ const overlay=$('startupOverlay'),brand=$('startupBrand'),card=$('termsCard'),declined=$('termsDeclined'),nameCard=$('nameCard'),main=document.querySelector('main')
+ main.inert=true
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+ let accepted=false
+ try{accepted=(await api('terms-status'))==='accepted'}
+ catch(e){$('termsError').textContent='Unable to read terms status. Please try accepting again.'}
+ await new Promise(resolve=>setTimeout(resolve,reduced?100:1550))
+ brand.hidden=true
+ async function finish(){
+  card.hidden=true;nameCard.hidden=true
+  overlay.classList.add('leaving')
+  if(!reduced)await new Promise(resolve=>setTimeout(resolve,320))
+  overlay.hidden=true;main.inert=false
+  api('get-folder').then(v=>{if(!$('defaultFolder').value)$('defaultFolder').value=v;if(!$('nativeDst').value&&!lastStatus.Busy)$('nativeDst').value=v}).catch(e=>txt('saved',e.message))
+  updates(false);run('state')
+ }
+ async function profileStep(){
+  if(!card.hidden){
+   if(!reduced){
+    card.classList.remove('step-enter')
+    card.classList.add('step-exit')
+    await new Promise(resolve=>setTimeout(resolve,230))
+   }
+   card.hidden=true
+  }
+  let name=''
+  try{name=await api('name-get')}catch{}
+  if(name){$('profileName').value=name;await finish();return}
+  nameCard.classList.add('step-enter');nameCard.hidden=false;$('startupName').focus()
+ }
+ async function saveStartupName(){
+  const name=$('startupName').value.trim(),button=$('saveStartupName')
+  if(!name){txt('nameError','Enter a display name.');$('startupName').focus();return}
+  button.disabled=true;txt('nameError','')
+  try{const saved=await api('name-save',name);$('profileName').value=saved;await finish()}
+  catch(e){txt('nameError',e.message||'Could not save your name. Please try again.');button.disabled=false}
+ }
+ $('saveStartupName').onclick=saveStartupName
+ $('startupName').addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&!e.isComposing){e.preventDefault();if(!$('saveStartupName').disabled)saveStartupName()}
+ })
+ if(accepted){await profileStep();return}
+ card.classList.add('step-enter');card.hidden=false
+ $('termsAgree').onchange=()=>{$('termsAccept').disabled=!$('termsAgree').checked}
+ $('termsAccept').onclick=async()=>{
+  $('termsAccept').disabled=true
+  try{await api('terms-accept');await profileStep()}
+  catch(e){$('termsError').textContent='Could not save acceptance. Check your settings folder permissions.';$('termsAccept').disabled=false}
+ }
+ $('termsDecline').onclick=()=>{card.hidden=true;declined.classList.add('step-enter');declined.hidden=false;$('termsReview').focus()}
+ $('termsReview').onclick=()=>{declined.hidden=true;card.classList.remove('step-exit');card.classList.add('step-enter');card.hidden=false;$('termsAgree').checked=false;$('termsAccept').disabled=true;$('termsAgree').focus()}
+ $('termsAgree').focus()
+}
+let networkSettings=null
+function swarmText(tag,text,cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e}
+function showNetworkSettings(c){
+ networkSettings=c
+ $('limitUp').value=c.UploadMbps;$('limitDown').value=c.DownloadMbps;$('limitPeer').value=c.PeerMbps
+ $('netGaming').checked=c.Gaming;$('netMulti').checked=c.Multipath;$('netSwarm').checked=c.Swarm;$('netSeed').checked=c.KeepSeeding;$('netSeed').disabled=!c.Swarm
+ show('addSeedBox',c.Swarm&&c.KeepSeeding)
+ $('netHelper').checked=c.Helper;$('netHelper').disabled=!c.Swarm
+ $('setParallel').value=c.Parallel||1;$('setExtras').checked=!c.SkipExtras;$('setExtract').checked=c.Extract;$('setDelete').checked=c.DeleteArchive;show('deleteRow',c.Extract)
+ $('setAwake').checked=!c.AllowSleep;$('setAuto').checked=!c.ManualUpdates
+}
+async function saveNetwork(change,where){
+ if(!networkSettings)return
+ try{showNetworkSettings(JSON.parse(await api('network-save',JSON.stringify({...networkSettings,...change}))));txt(where,'Saved.');refreshSwarm()}
+ catch(e){txt(where,e.message.trim());showNetworkSettings(networkSettings)}
+}
+$('saveLimits').onclick=()=>saveNetwork({UploadMbps:+$('limitUp').value,DownloadMbps:+$('limitDown').value,PeerMbps:+$('limitPeer').value},'limitStatus')
+$('netGaming').onchange=()=>saveNetwork({Gaming:$('netGaming').checked},'limitStatus')
+$('netMulti').onchange=()=>saveNetwork({Multipath:$('netMulti').checked},'limitStatus')
+$('netSwarm').onchange=()=>saveNetwork({Swarm:$('netSwarm').checked},'swarmStatus')
+$('netSeed').onchange=()=>saveNetwork({KeepSeeding:$('netSeed').checked},'swarmStatus')
+$('netHelper').onchange=()=>saveNetwork({Helper:$('netHelper').checked},'swarmStatus')
+$('setParallel').onchange=()=>saveNetwork({Parallel:+$('setParallel').value},'linkInfo')
+$('setExtras').onchange=()=>saveNetwork({SkipExtras:!$('setExtras').checked},'linkInfo')
+$('setExtract').onchange=()=>saveNetwork({Extract:$('setExtract').checked},'linkInfo')
+$('setDelete').onchange=()=>saveNetwork({DeleteArchive:$('setDelete').checked},'linkInfo')
+$('setAwake').onchange=()=>saveNetwork({AllowSleep:!$('setAwake').checked},'saved')
+$('setAuto').onchange=()=>saveNetwork({ManualUpdates:!$('setAuto').checked},'saved')
+// Files added to a running link, passwords and expiry.
+let addTo=''
+function setAddTo(key,name=''){
+ addTo=key;show('addToNote',!!key);show('linkOptions',!key)
+ if(key){txt('addToText','Adding to '+name+'. Choose a file or folder. People who are downloading are not interrupted.');goPage(1);if(focusKey)view('');$('src').focus()}
+}
+$('addToCancel').onclick=()=>setAddTo('')
+const closeBox=id=>{$(id).close()}
+let accessKey=''
+function openAccess(key){
+ const x=(panel.Shares||[]).find(y=>y.Key===key);if(!x)return
+ accessKey=key;txt('accessName',x.Name+(x.Password?' · Password set':' · No password'));$('accessPass').value='';$('accessClear').checked=false;$('accessHours').value='keep';show('accessClearRow',x.Password);$('accessBox').showModal()
+}
+$('accessCancel').onclick=()=>closeBox('accessBox')
+$('accessSave').onclick=async()=>{
+ const body={key:accessKey,password:$('accessPass').value,clear:$('accessClear').checked?'yes':'',hours:$('accessHours').value};closeBox('accessBox');$('accessPass').value=''
+ try{const s=JSON.parse(await api('access',new URLSearchParams(body)));localError=s.Error||''}catch(e){localError=e.message}
+ run('state')
+}
+// People.
+let shownOwner=null
+function showOwner(o){
+ shownOwner=o;show('ownerPanel',!!o);if(!o)return
+ txt('ownerName','From '+o.Owner);txt('ownerInfo',[o.Trust==='trusted'?'You trust this sender':o.Trust==='blocked'?'You blocked this sender':'Not in your trusted list',o.Fingerprint?'Code '+o.Fingerprint:''].filter(Boolean).join(' · '))
+ txt('ownerTrust',o.Trust==='trusted'?'Stop trusting':'Trust sender');txt('ownerBlock',o.Trust==='blocked'?'Unblock sender':'Block sender')
+}
+async function setTrust(key,name,trust){
+ try{showIdentity(JSON.parse(await api('trust',new URLSearchParams({key,name,trust}))));for(const o of [shownOwner,checkedOwner,lastStatus])if(o&&o.OwnerKey===key)o.Trust=trust;if(shownOwner)showOwner(shownOwner)}catch(e){txt('identityNote',e.message.trim())}
+}
+$('ownerTrust').onclick=()=>setTrust(shownOwner.OwnerKey,shownOwner.Owner,shownOwner.Trust==='trusted'?'':'trusted')
+$('ownerBlock').onclick=()=>setTrust(shownOwner.OwnerKey,shownOwner.Owner,shownOwner.Trust==='blocked'?'':'blocked')
+function showIdentity(v){
+ ownKey=v.Key
+ show('identityNow',!!v.Key);show('identityRemove',!!v.Key);txt('identityName',v.Name);txt('identityCode',v.Fingerprint);txt('identitySave',v.Key?'Change name':'Create identity')
+ if(!$('identityField').value)$('identityField').value=v.Name||$('profileName').value
+ const list=$('peopleList');list.replaceChildren();if(v.People.length)list.append(swarmText('strong','People'))
+ for(const p of v.People){const row=swarmText('div','','seed-row'),info=document.createElement('div'),b=swarmText('button',p.Trust==='blocked'?'Unblock':'Remove');info.append(swarmText('b',p.Name||'Unnamed'),swarmText('small',(p.Trust==='blocked'?'Blocked':'Trusted')+' · '+p.Fingerprint));b.onclick=()=>setTrust(p.Key,p.Name,'');row.append(info,b);list.append(row)}
+}
+async function identityCall(action,body,done){
+ try{const v=JSON.parse(await api(action,new URLSearchParams(body)));showIdentity(v);txt('identityNote',done||'');return v}catch(e){txt('identityNote',e.message.trim())}
+}
+let ownKey=''
+$('identityCopy').onclick=async()=>txt('identityNote',await copyText(ownKey)?'Copied. This key is safe to share.':'Clipboard unavailable.')
+const loadIdentity=()=>identityCall('identity-get',{},$('identityNote').textContent)
+$('identitySave').onclick=()=>identityCall('identity-save',{name:$('identityField').value},'Saved. Links use it the next time they start.')
+$('identityExport').onclick=async()=>{const v=await identityCall('identity-export',{password:$('identityPass').value},'Copy this text somewhere safe. Without it and the password, a lost identity cannot be recovered.');if(v){$('backupText').value=v.Backup;$('backupText').select();$('identityPass').value=''}}
+$('identityImport').onclick=async()=>{const v=await identityCall('identity-import',{backup:$('backupText').value,password:$('identityPass').value},'Identity restored.');if(v){$('backupText').value='';$('identityPass').value='';$('identityField').value=v.Name}}
+$('identityRemove').onclick=async()=>{if(await ask('Remove this identity from this PC? Without a backup it cannot be recovered, and public listings stay until they expire.')){await identityCall('identity-remove',{},'Identity removed.');$('identityField').value=''}}
+// Public discovery.
+let discoverOn=false,listed=new Set(),kinds=[],publicKey='',discoverWait
+async function discover(action='directory-get',body={}){
+ try{
+  const v=JSON.parse(await api(action,new URLSearchParams({q:$('discoverQuery').value,kind:$('discoverKind').value,trusted:$('discoverTrusted').checked?'yes':'',...body})))
+  discoverOn=v.On;listed=new Set(v.Listed);lastFace='';show('discoverOff',!v.On);show('discoverPane',v.On)
+  if(!kinds.length){kinds=v.Kinds;for(const id of ['discoverKind','publicKind'])for(const k of kinds){const o=document.createElement('option');o.textContent=k;$(id).append(o)}}
+  txt('discoverInfo',[v.Total?v.Total+(v.Total===1?' listing':' listings')+(v.Total>v.Items.length?', newest '+v.Items.length+' shown':''):'Nothing here yet. Listings arrive from sharing addresses this app knows.',v.Status].filter(Boolean).join(' · '))
+  const list=$('discoverList');list.replaceChildren()
+  for(const x of v.Items){
+   const row=swarmText('div','','seed-row'),info=document.createElement('div'),tools=document.createElement('div');tools.className='flex'
+   info.append(swarmText('b',x.Name),swarmText('small',[x.Kind,size(x.Size),x.Version?'Version '+x.Version:'','By '+x.OwnerName+' ('+x.Fingerprint+')'+(x.Trust==='trusted'?' · Trusted':'')].filter(Boolean).join(' · ')));if(x.About)info.append(swarmText('small',x.About))
+   const add=(l,f)=>{const b=swarmText('button',l);b.onclick=f;tools.append(b)}
+   if(x.Mine)tools.append(swarmText('small','Yours'));else{
+    add('Open',async()=>{txt('discoverInfo','Checking the link…');try{$('nativeLink').value=await api('directory-open',new URLSearchParams({id:x.ID}));$('nativeLink').dispatchEvent(new Event('input'));goPage(1);$('checkLink').click()}catch(e){txt('discoverInfo',e.message.trim())}})
+    add('Hide',()=>discover('directory-hide',{id:x.ID}))
+    add('Block person',async()=>{if(await ask('Block '+x.OwnerName+'? Their listings and downloads will be refused.')){await setTrust(x.Owner,x.OwnerName,'blocked');discover()}})
+   }
+   if(v.Official)add('Hide for everyone',async()=>{if(await ask('Hide this listing in every app?'))discover('directory-hide-all',{id:x.ID})})
+   row.append(info,tools);list.append(row)
+  }
+ }catch(e){txt('discoverInfo',e.message.trim())}
+}
+$('discoverQuery').oninput=()=>{clearTimeout(discoverWait);discoverWait=setTimeout(()=>discover(),300)}
+$('discoverKind').onchange=$('discoverTrusted').onchange=()=>discover()
+$('discoverOn').onclick=async()=>{await discover('directory-on');networkSettings=null;heartbeat();setTimeout(discover,5000)}
+$('discoverStop').onclick=async()=>{await discover('directory-off');networkSettings=null;heartbeat()}
+$('discoverAdd').onclick=async()=>{await discover('directory-host',{host:$('discoverHost').value});$('discoverHost').value='';setTimeout(discover,5000)}
+async function openPublic(key){
+ if(listed.has(key)){if(await ask('Withdraw this public listing? Other apps remove it when they next update.'))discover('directory-withdraw',{key});return}
+ publicKey=key;txt('publicName',(panel.Shares||[]).find(x=>x.Key===key)?.Name||'');txt('publicError','');$('publicConsent').checked=false;$('publicAbout').value='';$('publicBox').showModal()
+}
+$('publicCancel').onclick=()=>closeBox('publicBox')
+$('publicSave').onclick=async()=>{
+ try{await api('directory-publish',new URLSearchParams({key:publicKey,about:$('publicAbout').value,kind:$('publicKind').value,consent:$('publicConsent').checked?'yes':''}));closeBox('publicBox');discover();run('state')}catch(e){txt('publicError',e.message.trim())}
+}
+let versionSerial=0
+async function findShareVersion(path){
+ const id=++versionSerial;show('versionRow',!!path);$('shareVersion').value='';txt('versionInfo','')
+ if(!path)return
+ try{
+  const v=JSON.parse(await api('detect-version',new URLSearchParams({src:path})))
+  if(id!==versionSerial||$('shareVersion').value)return
+  if(v.Conflict)txt('versionInfo','Different versions found: '+v.Found.map(x=>x.Version+' ('+x.Source+')').join(', ')+'. Enter the right one.')
+  else if(v.Version){$('shareVersion').value=v.Version;txt('versionInfo','Found in '+v.Source)}
+ }catch{}
+}
+async function shareTool(action,key,src=''){
+ try{const s=JSON.parse(await api(action,new URLSearchParams({key,src})));if(s.Error)localError=s.Error}catch(e){localError=e.message}
+ run('state')
+}
+async function moveShare(key,folder){try{const p=await api(folder?'folder':'file');if(p)shareTool('relocate',key,p)}catch(e){txt('err',e.message)}}
+$('checkLink').onclick=async()=>{
+ $('checkLink').disabled=true;txt('linkInfo','Checking…')
+ try{
+  const v=JSON.parse(await api('inspect',new URLSearchParams({link:$('nativeLink').value.trim(),dst:$('nativeDst').value,password:$('nativePass').value})))
+  checkedOwner=v.OwnerKey?v:null;showOwner(checkedOwner)
+  txt('linkInfo',[v.Name,v.Expires?'Expires '+new Date(v.Expires*1000).toLocaleString():'',v.Version?'Version '+v.Version:'','Download '+size(v.Need),v.Peak>v.Need?'Needs up to '+size(v.Peak)+' while extracting':'','Uses '+size(v.Final)+' when finished',v.FreeKnown?size(v.Free)+' free':'',v.Swarm?'Swarm available':'',v.Note].filter(Boolean).join(' · '))
+ }catch(e){txt('linkInfo',e.message.trim())}
+ finally{$('checkLink').disabled=false}
+}
+async function queueCall(action,body={}){
+ try{renderQueue(JSON.parse(await api(action,new URLSearchParams(body))));return true}catch(e){txt('linkInfo',e.message.trim());return false}
+}
+$('addQueue').onclick=async()=>{if(await queueCall('queue-add',{link:$('nativeLink').value.trim(),dst:$('nativeDst').value,reuse:$('reuse').value,password:$('nativePass').value})){txt('linkInfo','Added to the queue.');$('nativePass').value='';if(!lastStatus.Busy)$('nativeLink').value=''}}
+$('queueClear').onclick=()=>queueCall('queue-clear')
+let queueLast=''
+function renderQueue(q){
+ queueActive=q.Items.some(x=>x.Status==='Downloading')
+ show('queuePanel',q.Items.length>0)
+ const list=$('queueList')
+ const text=JSON.stringify([q.Paused,q.Items.map(({Done,Total,Speed,Phase,...x})=>x)])
+ if(text!==queueLast&&!list.contains(document.activeElement)||!list.children.length){
+  queueLast=text
+  txt('queueToggle',q.Paused?'Resume queue':'Pause queue');$('queueToggle').onclick=()=>queueCall(q.Paused?'queue-resume':'queue-pause')
+  show('queueClear',q.Items.some(x=>x.Status==='Completed'))
+  list.replaceChildren()
+  q.Items.forEach((x,i)=>{
+   const row=swarmText('div','','seed-row'),info=document.createElement('div'),tools=document.createElement('div'),bar=document.createElement('progress')
+   info.style.flex='1';bar.hidden=true;info.append(swarmText('b',x.Name),swarmText('small',''),bar)
+   tools.className='flex queue-tools'
+   const after=()=>{document.activeElement?.blur();queueLast=''}
+   const add=(label,title,action,off,body={})=>{const b=swarmText('button',label);b.title=title;b.setAttribute('aria-label',title+' '+x.Name);b.disabled=!!off;b.onclick=()=>{after();queueCall(action,{id:x.ID,...body})};tools.append(b);return b}
+   const done=x.Status==='Completed'
+   if(!done){
+    const p=document.createElement('select');p.setAttribute('aria-label','Priority of '+x.Name)
+    for(const [v,l] of [[1,'High'],[0,'Normal'],[-1,'Low']]){const o=document.createElement('option');o.value=v;o.textContent=l;p.append(o)}
+    p.value=x.Priority;p.onchange=()=>{after();queueCall('queue-priority',{id:x.ID,priority:p.value})};tools.append(p)
+   }
+   if(x.NeedPassword){
+    const f=document.createElement('input');f.type='password';f.placeholder='Link password';f.style.width='130px';tools.append(f)
+    add('Retry','Retry','queue-retry').onclick=()=>{const v=f.value;after();queueCall('queue-retry',{id:x.ID,password:v})}
+   }else if(x.Status==='Failed')add('Retry','Retry','queue-retry')
+   if(x.Status==='Paused')add('Resume','Resume','queue-retry')
+   if(x.Status==='Downloading'||x.Status==='Waiting')add('Pause','Pause','queue-stop')
+   if(done&&x.File)add('Open folder','Open folder of','queue-open')
+   if(!done){add('↑','Move up','queue-up',i===0);add('↓','Move down','queue-down',i===q.Items.length-1)}
+   add('✕','Remove','queue-remove',x.Status==='Downloading')
+   row.append(info,tools);list.append(row)
+  })
+ }
+ q.Items.forEach((x,i)=>{
+  const row=list.children[i];if(!row)return
+  const small=row.querySelector('small'),bar=row.querySelector('progress')
+  const t=[x.Status==='Downloading'?x.Phase||'Starting':x.Status,x.Total?size(x.Done)+' of '+size(x.Total):'',x.Speed?(x.Speed*8/1e6).toFixed(1)+' Mbps':'',x.Destination,x.Note,x.Error].filter(Boolean).join(' · ')
+  if(small.textContent!==t)small.textContent=t
+  bar.hidden=!x.Total;if(x.Total){bar.max=x.Total;bar.value=x.Done}
+ })
+}
+const pollQueue=()=>{if(!$('sources').hidden)return api('queue-get').then(t=>renderQueue(JSON.parse(t))).catch(()=>{})}
+function renderFinished(s){
+ const ready=!s.Busy&&s.Phase==='Completed'&&(s.File||s.Note)
+ show('donePanel',!!ready);if(!ready)return
+ txt('doneTitle',(s.Name||'Download')+(s.Version?' · Version '+s.Version:'')+' is complete');txt('doneNote',s.Note||'Verified. Files are never opened automatically.')
+ for(const id of ['doneOpen','doneExtract','doneDelete'])$(id).hidden=!s.File
+ if(!/\.(zip|tar\.zst)$/i.test(s.File||''))$('doneExtract').hidden=true
+}
+async function doneCall(action){try{await api(action);nativeCall('native-state')}catch(e){txt('linkInfo',e.message.trim())}}
+$('doneOpen').onclick=()=>doneCall('done-open');$('doneExtract').onclick=()=>doneCall('done-extract')
+$('doneDelete').onclick=async()=>{if(await ask('Permanently delete the downloaded file from this PC?'))doneCall('done-delete')}
+async function updateState(){
+ if($('settings').hidden)return
+ try{
+  const u=JSON.parse(await api('update-state'));show('autoRow',u.Signed)
+  show('installUpdate',!!u.Ready);show('getUpdate',u.Signed&&!u.Ready&&!u.Busy&&!$('getRelease').hidden)
+  if(u.State&&!u.State.startsWith('Downloading'))txt('updateStatus',u.State);else if(u.Busy)txt('updateStatus',u.State+(u.Total?' · '+Math.floor(100*u.Done/u.Total)+'%':''))
+ }catch{}
+}
+$('getUpdate').onclick=()=>api('update-get').then(updateState).catch(e=>txt('updateStatus',e.message.trim()))
+$('installUpdate').onclick=async()=>{if(await ask('Install the verified update and restart Magis Bridge?'))api('update-install').then(()=>txt('updateStatus','Restarting…')).catch(e=>txt('updateStatus',e.message.trim()))}
+async function pickSeed(kind){try{const p=await api(kind);if(p)$('seedPath').value=p}catch(e){txt('swarmStatus',e.message.trim())}}
+$('seedFolder').onclick=()=>pickSeed('folder');$('seedFile').onclick=()=>pickSeed('file')
+$('addSeed').onclick=async()=>{
+ $('addSeed').disabled=true;txt('swarmStatus','Contacting the sender…')
+ try{renderSwarm(JSON.parse(await api('swarm-add',new URLSearchParams({link:$('seedLink').value.trim(),path:$('seedPath').value,password:$('seedPass').value}))));$('seedLink').value='';$('seedPath').value='';$('seedPass').value='';txt('swarmStatus','Added. Only matching pieces are shared.')}
+ catch(e){txt('swarmStatus',e.message.trim())}
+ finally{$('addSeed').disabled=false}
+}
+async function seedAction(action,id){
+ if(action==='swarm-remove'&&!await ask('Stop seeding and remove this entry? Your files stay on disk.'))return
+ try{renderSwarm(JSON.parse(await api(action,new URLSearchParams({id}))))}catch(e){txt('swarmStatus',e.message.trim())}
+}
+function sourceRows(node){
+ const box=document.createElement('div');box.className='source-rows'
+ const top=Math.max(0,...(node.Sources||[]).map(p=>p.Speed||0))
+ for(const p of node.Sources||[]){
+  const row=swarmText('div','','source-row')
+  row.append(swarmText('b',p.Name),swarmText('small',(p.Helper?'Through their helper · ':'')+p.Percent+'% · '+size(p.Down)+' received · '+size(p.Up)+' sent'+(p.RTT?' · '+p.RTT.toFixed(0)+' ms':'')+(p.Speed?' · sends you '+(p.Speed*8/1e6).toFixed(0)+' Mbps per piece'+(p.Speed===top&&node.Sources.length>1?' · Fastest':''):'')))
+  box.append(row)
+ }
+ return box
+}
+function you(node){return node.Serial?'YOU - Source '+String(node.Serial).padStart(5,'0')+' · ':''}
+function renderSwarm(s){
+ const live=$('swarmLive');live.replaceChildren()
+ for(const d of s.Downloads||[])live.append(swarmText('strong','Downloading '+d.Name),swarmText('small',you(d)+'Sender: '+d.Owner+' · '+d.Sources.length+' connected'),sourceRows(d))
+ for(const x of (s.Shares||[]).filter(x=>x.Peers))live.append(swarmText('small',x.Name+' · '+x.Peers+' in swarm · '+x.Complete+' complete'+(x.FastestSpeed?' · Fastest uploader: Source '+String(x.Fastest).padStart(5,'0')+' ('+(x.FastestSpeed*8/1e6).toFixed(0)+' Mbps per piece)':'')))
+ const list=$('seedList');list.replaceChildren()
+ if(s.Seeds.length)list.append(swarmText('strong','Seeding'))
+ for(const x of s.Seeds){
+  const row=swarmText('div','','seed-row'),info=document.createElement('div'),tools=document.createElement('div')
+  info.append(swarmText('b',x.Name),swarmText('small',[x.Status,x.Percent+'% available',size(x.Uploaded)+' sent',x.Sources.length+' connected',x.Status==='Seeding'?'Sender: '+x.Owner:''].filter(Boolean).join(' · ')))
+  const toggle=swarmText('button',x.Paused?'Resume':'Pause'),remove=swarmText('button','Remove')
+  toggle.onclick=()=>seedAction(x.Paused?'swarm-resume':'swarm-pause',x.ID);remove.onclick=()=>seedAction('swarm-remove',x.ID)
+  tools.className='flex'
+  if(x.BackupLink){const b=swarmText('button','Copy backup link');b.title='Works while the sender is offline';b.onclick=async()=>txt('swarmStatus',await copyText(x.BackupLink)?'Link copied. It works while the sender is offline.':'Clipboard unavailable.');tools.append(b)}
+  tools.append(toggle,remove);row.append(info,tools);list.append(row)
+ }
+ if(s.Settings.Gaming&&(s.UploadCap||s.DownloadCap)){
+  const f=v=>v?(v*8/1e6).toFixed(1)+' Mbps':'unlimited'
+  txt('limitStatus','Gaming mode now: up '+f(s.UploadCap)+', down '+f(s.DownloadCap)+(s.Queue?' · added delay '+s.Queue.toFixed(0)+' ms':''))
+ }
+}
+let swarmLast=''
+async function refreshSwarm(){
+ if($('downloads').hidden)return
+ try{const text=await api('swarm-state');if(text!==swarmLast&&!$('seedList').contains(document.activeElement)){swarmLast=text;renderSwarm(JSON.parse(text))}}catch{}
+}
+api('network-get').then(t=>{showNetworkSettings(JSON.parse(t));refreshSwarm()}).catch(()=>txt('limitStatus','Accept the terms, then reopen this page.'))
+// One timer drives every check. It is quick while something is happening, slower
+// when idle, and almost stops while the window is hidden. Transfers run in the
+// app itself and do not depend on this window.
+let asleep=false,beat=0,queueActive=false
+const active=()=>!!(lastStatus.Busy||panel.Busy||panel.Path||starting||queue.length||queueActive||panel.Users||panel.Network?.Active&&!panel.Online||rates.at(-1)>.05)
+async function heartbeat(){
+ clearTimeout(beat)
+ const hidden=asleep||document.hidden
+ if(!hidden||active()||starting||queue.length){
+  nativeCall('native-state');run('state')
+  if(!hidden){pollQueue();updateState();refreshSwarm()
+   if(!networkSettings)api('network-get').then(t=>{showNetworkSettings(JSON.parse(t));txt('limitStatus','')}).catch(()=>{})}
+ }
+ beat=setTimeout(heartbeat,hidden?(starting||queue.length?1500:active()?10000:60000):active()?1000:2500)
+}
+function setAsleep(yes){
+ if(asleep===yes)return
+ asleep=yes;document.documentElement.classList.toggle('asleep',yes)
+ document.querySelector('main').style.display=yes?'none':''
+ if(!yes){lastFace='';flatDrawn={};heartbeat()}
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)heartbeat()})
+document.addEventListener('click',()=>{if(!active())setTimeout(heartbeat,250)})
+heartbeat()
+startupSequence()
+
+</script></html>
