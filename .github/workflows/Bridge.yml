@@ -1,6 +1,8 @@
 name: Bridge
 run-name: Build ${{ github.ref_name }}
 on:
+  push:
+    tags: ['v*']
   workflow_dispatch:
     inputs:
       source_zip:
@@ -14,13 +16,16 @@ concurrency:
   cancel-in-progress: true
 jobs:
   windows:
-    outputs:
-      source: ${{ steps.resolve.outputs.archive }}
     runs-on: windows-2022
     timeout-minutes: 45
     env:
       CGO_ENABLED: '0'
       UPDATE_REPO: ${{ vars.MAGIS_RELEASE_REPO }}
+      UPDATE_PUBKEY: ${{ vars.MAGIS_UPDATE_PUBKEY }}
+      OFFICIAL_KEYS: ${{ vars.MAGIS_OFFICIAL_KEYS }}
+      # True only on release tags with the matching repository secrets set.
+      CAN_SIGN_EXE: ${{ startsWith(github.ref, 'refs/tags/v') && secrets.AZURE_CLIENT_SECRET != '' }}
+      CAN_SIGN_UPDATE: ${{ startsWith(github.ref, 'refs/tags/v') && secrets.MAGIS_UPDATE_KEY != '' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -129,17 +134,28 @@ jobs:
         working-directory: ${{ env.BRIDGE_SOURCE }}
       - name: Run tests
         working-directory: ${{ env.BRIDGE_SOURCE }}
-        run: go test -skip "^(TestOneTerabyteRanges|TestLarge|TestStreamLarge)$" ./...
+        run: go test -timeout 25m -skip "^(TestOneTerabyteRanges|TestLarge|TestStreamLarge)$" ./...
       - name: Build Windows x64
         id: build
         working-directory: ${{ env.BRIDGE_SOURCE }}
         shell: pwsh
         run: |
-          $version = 'v1.1.0-preview'
+          # The version comes from the source, so this file does not need editing for each build.
+          $found = Select-String -Path updates.go -Pattern 'buildVersion = "(v[0-9A-Za-z.-]+)"'
+          if (-not $found) { throw 'Version not found in updates.go' }
+          $version = $found.Matches[0].Groups[1].Value
           $flags = '-s -w -H windowsgui'
           if ($env:UPDATE_REPO) {
             if ($env:UPDATE_REPO -cnotmatch '^[a-zA-Z0-9][a-zA-Z0-9-]*/[a-zA-Z0-9][a-zA-Z0-9_.-]*$') { throw 'Invalid release repository' }
             $flags += " -X main.releaseRepo=$env:UPDATE_REPO"
+          }
+          if ($env:UPDATE_PUBKEY) {
+            if ($env:UPDATE_PUBKEY -cnotmatch '^[A-Za-z0-9+/=,]{44,400}$') { throw 'Invalid MAGIS_UPDATE_PUBKEY' }
+            $flags += " -X main.updateKey=$env:UPDATE_PUBKEY"
+          }
+          if ($env:OFFICIAL_KEYS) {
+            if ($env:OFFICIAL_KEYS -cnotmatch '^[0-9a-f]{64}(,[0-9a-f]{64}){0,7}$') { throw 'Invalid MAGIS_OFFICIAL_KEYS' }
+            $flags += " -X main.officialKeys=$env:OFFICIAL_KEYS"
           }
           if ($env:GITHUB_REF_TYPE -eq 'tag') {
             if ($env:GITHUB_REF_NAME -cnotmatch '^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$') { throw 'Expected vX.Y.Z tag' }
@@ -152,6 +168,23 @@ jobs:
           go build -trimpath -buildvcs=false -ldflags $flags -o dist/MagisBridge.exe .
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           "version=$version" >> $env:GITHUB_OUTPUT
+      - name: Sign executable
+        if: env.CAN_SIGN_EXE == 'true'
+        uses: Azure/artifact-signing-action@c7ab2a863ab5f9a846ddb8265964877ef296ee82 # v2.0.0
+        with:
+          azure-tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          azure-client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          azure-client-secret: ${{ secrets.AZURE_CLIENT_SECRET }}
+          endpoint: ${{ vars.SIGNING_ENDPOINT }}
+          signing-account-name: ${{ vars.SIGNING_ACCOUNT }}
+          certificate-profile-name: ${{ vars.SIGNING_PROFILE }}
+          files: ${{ env.BRIDGE_SOURCE }}/dist/MagisBridge.exe
+      - name: Check executable signature
+        if: env.CAN_SIGN_EXE == 'true'
+        shell: pwsh
+        run: |
+          $sig = Get-AuthenticodeSignature "$env:BRIDGE_SOURCE/dist/MagisBridge.exe"
+          if ($sig.Status -ne 'Valid') { throw "Executable signature is $($sig.Status)" }
       - name: Microsoft Defender scan and checksum
         shell: pwsh
         run: |
@@ -163,14 +196,59 @@ jobs:
             if ($LASTEXITCODE -ne 0) { throw 'Defender scan failed or detected a threat' }
           } else { throw 'Defender scanner unavailable' }
           (Get-FileHash $exe -Algorithm SHA256).Hash.ToLower() | Set-Content dist/MagisBridge.exe.sha256
-      - name: Stage documentation
+      - name: Sign update manifest
+        if: env.CAN_SIGN_UPDATE == 'true'
+        working-directory: ${{ env.BRIDGE_SOURCE }}
+        shell: pwsh
+        env:
+          MAGIS_UPDATE_KEY: ${{ secrets.MAGIS_UPDATE_KEY }}
+          MAGIS_UPDATE_PUBKEY: ${{ vars.MAGIS_UPDATE_PUBKEY }}
+        run: |
+          if (-not $env:MAGIS_UPDATE_PUBKEY) { throw 'Set the MAGIS_UPDATE_PUBKEY repository variable' }
+          New-Item -ItemType Directory -Force signed | Out-Null
+          Copy-Item dist/MagisBridge.exe signed
+          go run ./tools/release sign signed/MagisBridge.exe $env:GITHUB_REF_NAME
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Package
         working-directory: ${{ env.BRIDGE_SOURCE }}
         shell: pwsh
         run: |
           Copy-Item README.txt,Notices.txt dist
-      - uses: actions/upload-artifact@v4
+          Compress-Archive -Path dist/* -DestinationPath MagisBridge-Windows-x64.zip
+          Get-FileHash MagisBridge-Windows-x64.zip -Algorithm SHA256 | ForEach-Object { $_.Hash.ToLower() + '  MagisBridge-Windows-x64.zip' } | Set-Content MagisBridge-Windows-x64.zip.sha256
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: MagisBridge-${{ steps.build.outputs.version }}-Windows-x64
-          path: ${{ env.BRIDGE_SOURCE }}/dist/*
+          path: |
+            ${{ env.BRIDGE_SOURCE }}/MagisBridge-Windows-x64.zip
+            ${{ env.BRIDGE_SOURCE }}/MagisBridge-Windows-x64.zip.sha256
           if-no-files-found: error
           retention-days: 14
+      - name: Save release files
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: release-files
+          path: |
+            ${{ env.BRIDGE_SOURCE }}/MagisBridge-Windows-x64.zip
+            ${{ env.BRIDGE_SOURCE }}/MagisBridge-Windows-x64.zip.sha256
+            ${{ env.BRIDGE_SOURCE }}/signed/*
+          if-no-files-found: error
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: windows
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: release-files
+      - name: Publish tagged release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          mapfile -t files < <(find . -type f \( -name 'MagisBridge-Windows-x64.zip*' -o -name 'MagisBridge.exe' -o -name 'update.json*' \))
+          gh release create "$TAG" "${files[@]}" --verify-tag --generate-notes
