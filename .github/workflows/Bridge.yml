@@ -492,3 +492,9 @@ jobs:
           gh release delete "$TAG" --cleanup-tag --yes 2>/dev/null || true
           # Not marked as a pre-release so the app's update check (latest release) can find it.
           gh release create "$TAG" "${files[@]}" --target "$SHA" --title "Magis Bridge $LABEL (build #$RUN)" --notes-file release-notes.md --latest
+          # Keep only the newest 3 releases; older ones and their tags are deleted.
+          gh release list --limit 100 --json tagName,createdAt --jq 'sort_by(.createdAt) | reverse | .[3:] | .[].tagName' | while read -r old; do
+            [[ "$old" =~ ^v[0-9A-Za-z.-]{1,40}$ ]] || continue
+            echo "Deleting old release $old"
+            gh release delete "$old" --cleanup-tag --yes || true
+          done
