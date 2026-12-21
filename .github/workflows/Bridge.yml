@@ -1,5 +1,5 @@
 name: Bridge
-run-name: Build ${{ github.ref_name }}
+run-name: ${{ inputs.stage == 'build' && format('Build - MagisBridge {0}', inputs.version) || inputs.stage == 'unpacked' && format('Unpacked Source {0}', inputs.version) || 'Unpack - MagisBridge source' }}
 # Upload a new source ZIP and this does everything: unpacks it into the main folder
 # (replacing the previous source), builds, tests, and publishes a new release.
 on:
@@ -11,19 +11,35 @@ on:
         description: Repository-relative ZIP path (optional when only one ZIP exists)
         required: false
         type: string
+      stage:
+        description: Set automatically. Leave empty.
+        required: false
+        type: string
+      sha:
+        description: Set automatically by the unpack step. Leave empty.
+        required: false
+        type: string
+      version:
+        description: Set automatically by the unpack step. Leave empty.
+        required: false
+        type: string
 permissions:
   contents: read
 concurrency:
-  group: bridge-build-${{ github.ref }}
+  group: bridge-${{ github.ref }}-${{ inputs.stage || 'unpack' }}-${{ inputs.sha }}
   cancel-in-progress: false
 jobs:
   unpack:
+    name: Unpack source
+    if: inputs.stage == ''
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
       contents: write
+      actions: write
     outputs:
       sha: ${{ steps.unpack.outputs.sha }}
+      version: ${{ steps.unpack.outputs.version }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -92,6 +108,8 @@ jobs:
                   git('push', 'origin', 'HEAD')
               with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as f:
                   f.write('sha=' + git('rev-parse', 'HEAD') + chr(10))
+                  mv = re.search(r'buildVersion = "(v[0-9A-Za-z.-]+)"', (root / 'updates.go').read_text(encoding='utf-8'))
+                  f.write('version=' + (mv.group(1) if mv else 'unknown') + chr(10))
           if requested:
               chosen = (root / requested).resolve()
               if not chosen.is_relative_to(root) or not chosen.is_file(): sys.exit('Invalid source_zip path')
@@ -136,8 +154,51 @@ jobs:
           print('Unpacked', rel, 'into the main folder; older source files were removed.')
           finish()
           PY
+      - name: Record the unpacked source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SHA: ${{ steps.unpack.outputs.sha }}
+          VERSION: ${{ steps.unpack.outputs.version }}
+          BRANCH: ${{ github.ref_name }}
+        run: gh workflow run Bridge.yml --ref "$BRANCH" -f stage=unpacked -f sha="$SHA" -f version="$VERSION"
+  unpacked:
+    name: Source ${{ inputs.version }} is in the main folder
+    if: inputs.stage == 'unpacked'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.sha }}
+          persist-credentials: false
+      - name: Check the unpacked source
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          grep -q "buildVersion = \"$VERSION\"" updates.go || { echo "updates.go does not say $VERSION"; exit 1; }
+          test -f README.txt || { echo 'README.txt is missing'; exit 1; }
+          {
+            echo "## Unpacked Source $VERSION"
+            echo
+            echo "Files in the main folder: $(git ls-files | wc -l)"
+            echo
+            echo "README.txt, the source and its folders are in the main folder; older source files were removed."
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Start the build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SHA: ${{ inputs.sha }}
+          VERSION: ${{ inputs.version }}
+          BRANCH: ${{ github.ref_name }}
+        run: gh workflow run Bridge.yml --ref "$BRANCH" -f stage=build -f sha="$SHA" -f version="$VERSION"
   windows:
-    needs: unpack
+    name: Build - MagisBridge ${{ inputs.version }}
+    if: inputs.stage == 'build'
     runs-on: windows-2022
     timeout-minutes: 45
     outputs:
@@ -154,7 +215,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ needs.unpack.outputs.sha }}
+          ref: ${{ inputs.sha }}
           persist-credentials: false
       - uses: actions/setup-go@v5
         with:
@@ -287,7 +348,8 @@ jobs:
             ${{ env.BRIDGE_SOURCE }}/signed/*
           if-no-files-found: error
   release:
-    needs: [unpack, windows]
+    name: Release ${{ needs.windows.outputs.version }}
+    needs: windows
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -300,11 +362,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           TAG: ${{ needs.windows.outputs.version }}
-          SHA: ${{ needs.unpack.outputs.sha }}
+          SHA: ${{ inputs.sha }}
+          RUN: ${{ github.run_number }}
         run: |
           [[ "$TAG" =~ ^v[0-9A-Za-z.-]{1,40}$ ]] || { echo 'Unexpected version'; exit 1; }
           mapfile -t files < <(find . -type f \( -name 'MagisBridge-Windows-x64.zip*' -o -name 'MagisBridge.exe' -o -name 'update.json*' \))
           # Building the same version again replaces its release.
           gh release delete "$TAG" --cleanup-tag --yes 2>/dev/null || true
           # Not marked as a pre-release so the app's update check (latest release) can find it.
-          gh release create "$TAG" "${files[@]}" --target "$SHA" --title "Magis Bridge $TAG" --notes-file release-notes.md --latest
+          gh release create "$TAG" "${files[@]}" --target "$SHA" --title "Magis Bridge $TAG (build #$RUN)" --notes-file release-notes.md --latest
