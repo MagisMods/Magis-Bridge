@@ -1,4 +1,4 @@
-# Magis Bridge v1.5.2-beta — remaining checklist
+# Magis Bridge v1.6.0-beta — remaining checklist
 
 ## Implemented in v1.1.1
 - [x] Networking menu session totals, download progress and last sample time
@@ -119,7 +119,34 @@ Tested means automated tests on Linux over loopback or an emulated link. Nothing
 ## Torrents, separate from the app
 Stage 1 of 4 is done.
 
+## Changed in v1.6.0-beta
+### Highlights
+- Chat (off by default): Global, link and private rooms, signed messages kept in memory only, one message per 5 seconds per room
+- Moderator role: delete messages, mute or ban for 30 days, hide photos; only someone of higher rank can act on you
+- Customize profile: photo checked on this PC for explicit content, and a short description
+- New startup: animated bridge splash with a 15-second loading line, reworded Terms (version 1.3) with Skip for now
+- Help ? cards on settings that need explaining
+
+### Everything else
+- Names are up to 16 characters; only names containing "Magis" are refused ("Invalid name, please choose another.")
+- Reports by reason go to moderators; hate speech is blocked in chat, swearing is starred by Hide profanity
+- Role list numbers: 3 is now Moderator, custom roles start at 4 (re-sign the list from the new vault)
+- Third-party notices for NSFWJS (MIT) and TensorFlow.js (Apache 2.0)
+
+### Still to do
+- Account recovery by email (designed, switched off)
+- Perceptual-hash photo blocklist, report counts per reason in a moderator panel, chat limit settings dialog
+- Port of the remaining mockup screens (Home layout, Networking graph, side-by-side discovery)
+
 ## Changed in v1.5.2-beta
+### Highlights
+- New gold and graphite look with the gold M logo
+- Update button: shows what is new, installs on click and restarts
+- Tailscale reconnects by itself, and file sharing is greyed out until it is connected
+- Be a helper is always on, so downloading and seeding work without Tailscale
+- GitHub build: upload a source ZIP and it unpacks, builds and publishes a release
+
+### Everything else
 - New gold and graphite look on every tab (same layout and tab order).
 - New gold M logo in a rounded border in the window, the EXE and the tray, drawn at high resolution (icon sizes 16 to 256, window logo 512 px) so it stays sharp on any screen.
 - The bridge picture background was removed: smaller app, less to draw.
