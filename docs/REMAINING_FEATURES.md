@@ -119,6 +119,36 @@ Tested means automated tests on Linux over loopback or an emulated link. Nothing
 ## Torrents, separate from the app
 Stage 1 of 4 is done.
 
+## Changed in v1.6.3-beta
+### Highlights
+- The whole app is rebuilt to match the new design: Home, Upload / Download, Networking and Settings
+- Photo block list: when a Moderator removes a profile photo, the same picture is refused everywhere, with a new Moderator panel (reports, reported people, hide photo, mute)
+- Role codes now have a Redeem button on the name screen and in About, with green "Code redeemed." and red errors showing tries left
+- Start with Windows switch in Settings, and a gold person picture as the default profile photo
+- Terms of Service version 1.6
+
+### Everything else
+- Networking contributions list shows 5 links at a time with scrolling
+- "More settings" popup holds the extra options; "?" help buttons explain the switches
+- The M logo on the startup screen sits in the middle of the bridge
+- The Set your name step still follows the Terms
+
+### Bug fixes and patches
+- Patch: role codes allow 5 wrong tries per round, then lock for 10 minutes, 30 minutes, 1 hour, 6 hours, 1 day, 3 days and up to 10 days; the lock survives restarts
+
+### Still to do
+- Torrent support is still pending development
+- Account recovery by email
+- Chat limits dialog
+
+### How to install
+1. Upload `MagisBridge v1.6.3-beta (Source).zip` to the Magis-Bridge-Main repo; the build unpacks it, builds the EXE and publishes the release
+2. Open the release, download the Bridge ZIP and run the EXE; people on an older build see the gold "Update available" button
+
+### First start
+1. Accept the Terms (version 1.6 asks everyone again), then pick a name; add a role code in the same step if you have one
+2. Turn Chat on in Settings; the first message runs the one-time computing check
+
 ## Changed in v1.6.2-beta
 ### Highlights
 - Chat (off by default): Global, link and private rooms with Moderator tools; the first message needs a one-time computing check on your PC
