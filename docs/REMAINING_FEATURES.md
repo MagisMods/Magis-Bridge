@@ -1,4 +1,4 @@
-# Magis Bridge v1.6.0-beta — remaining checklist
+# Magis Bridge v1.6.1-beta — remaining checklist
 
 ## Implemented in v1.1.1
 - [x] Networking menu session totals, download progress and last sample time
@@ -119,8 +119,10 @@ Tested means automated tests on Linux over loopback or an emulated link. Nothing
 ## Torrents, separate from the app
 Stage 1 of 4 is done.
 
-## Changed in v1.6.0-beta
+## Changed in v1.6.1-beta
 ### Highlights
+- Role codes: a Role code row in Settings and an optional code next to every name field (an owner code unlocks the Magis name); redeeming reports the name and user ID to the hub so the Vault fills them in by itself
+- The owner identity key is built in as Owner
 - Chat (off by default): Global, link and private rooms, signed messages kept in memory only, one message per 5 seconds per room
 - Moderator role: delete messages, mute or ban for 30 days, hide photos; only someone of higher rank can act on you
 - Customize profile: photo checked on this PC for explicit content, and a short description
