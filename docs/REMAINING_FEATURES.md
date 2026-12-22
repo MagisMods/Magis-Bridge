@@ -134,6 +134,7 @@ Stage 1 of 4 is done.
 - The Set your name step still follows the Terms
 
 ### Bug fixes and patches
+- Fixed: the speed check reported 0 download on PCs with a coarse clock, which also failed the GitHub test run
 - Patch: role codes allow 5 wrong tries per round, then lock for 10 minutes, 30 minutes, 1 hour, 6 hours, 1 day, 3 days and up to 10 days; the lock survives restarts
 
 ### Still to do
