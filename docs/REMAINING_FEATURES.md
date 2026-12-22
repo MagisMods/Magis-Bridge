@@ -1,4 +1,4 @@
-# Magis Bridge v1.6.1-beta — remaining checklist
+# Magis Bridge v1.6.2-beta — remaining checklist
 
 ## Implemented in v1.1.1
 - [x] Networking menu session totals, download progress and last sample time
@@ -119,7 +119,36 @@ Tested means automated tests on Linux over loopback or an emulated link. Nothing
 ## Torrents, separate from the app
 Stage 1 of 4 is done.
 
-## Changed in v1.6.1-beta
+## Changed in v1.6.2-beta
+### Highlights
+- Chat (off by default): Global, link and private rooms with Moderator tools; the first message needs a one-time computing check on your PC
+- Role codes in an "I have a code" dropdown on the name screen; three wrong codes lock entry and offer help on GitHub
+- Global chat follows the delay the owner sets, up to 60 minutes, and a change is pinned in red at the top of chat for 15 seconds
+- Terms of Service version 1.5 and an animated bridge splash startup
+
+### Everything else
+- System notices from the owner are pinned at the top of chat in a full red border
+- Chat is checked less often when it is quiet or the window is hidden, which saves network
+- Names are up to 16 characters; only names containing "Magis" are refused
+
+### Bug fixes and patches
+- Fixed: the one-time computing check could hang on some PCs
+- Patch: three wrong codes lock code entry for 5 minutes, then longer
+
+### Still to do
+- Torrent support is still pending development
+- Perceptual-hash photo blocklist
+- Account recovery by email
+
+### How to install
+1. Upload `MagisBridge v1.6.2-beta (Source).zip` to the Magis-Bridge-Main repo; the build unpacks it, builds the EXE and publishes the release
+2. Open the release, download the Bridge ZIP and run the EXE; people on an older build see the gold "Update available" button
+
+### First start
+1. Accept the Terms (version 1.5 asks everyone again), then pick a name; open "I have a code" if you have a role code
+2. Turn Chat on in Settings; the first message runs the one-time computing check
+
+## Changed in v1.6.0-beta
 ### Highlights
 - Role codes: a Role code row in Settings and an optional code next to every name field (an owner code unlocks the Magis name); redeeming reports the name and user ID to the hub so the Vault fills them in by itself
 - The owner identity key is built in as Owner
