@@ -119,7 +119,7 @@ Tested means automated tests on Linux over loopback or an emulated link. Nothing
 ## Torrents, separate from the app
 Stage 1 of 4 is done.
 
-## Changed in v1.6.3-beta
+## Changed in v1.6.4-beta
 ### Highlights
 - The whole app is rebuilt to match the new design: Home, Upload / Download, Networking and Settings
 - Photo block list: when a Moderator removes a profile photo, the same picture is refused everywhere, with a new Moderator panel (reports, reported people, hide photo, mute)
@@ -134,6 +134,8 @@ Stage 1 of 4 is done.
 - The Set your name step still follows the Terms
 
 ### Bug fixes and patches
+- Fixed: the "Update available" notes popup now fits inside the window
+- Fixed: an automatic update was rolled back with "did not start correctly" because the new build reported its version with "-beta" while the updater expected the plain release tag; it now reports the tag, so updates stay installed
 - Fixed: the speed check reported 0 download on PCs with a coarse clock, which also failed the GitHub test run
 - Patch: role codes allow 5 wrong tries per round, then lock for 10 minutes, 30 minutes, 1 hour, 6 hours, 1 day, 3 days and up to 10 days; the lock survives restarts
 
@@ -143,7 +145,7 @@ Stage 1 of 4 is done.
 - Chat limits dialog
 
 ### How to install
-1. Upload `MagisBridge v1.6.3-beta (Source).zip` to the Magis-Bridge-Main repo; the build unpacks it, builds the EXE and publishes the release
+1. Upload `MagisBridge v1.6.4-beta (Source).zip` to the Magis-Bridge-Main repo; the build unpacks it, builds the EXE and publishes the release
 2. Open the release, download the Bridge ZIP and run the EXE; people on an older build see the gold "Update available" button
 
 ### First start
