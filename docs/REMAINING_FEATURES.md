@@ -119,6 +119,25 @@ Tested means automated tests on Linux over loopback or an emulated link. Nothing
 ## Torrents, separate from the app
 Stage 1 of 4 is done.
 
+## Changed in v1.6.8-beta
+### Highlights
+- System messages in chat show their small red lightning icon again instead of a huge circle
+
+### Everything else
+- Nothing else changed in this build
+
+### Bug fixes and patches
+- Fix: the System icon in the pinned notice and in chat messages is locked to its normal size
+
+### Still to do
+- Torrent support is still pending development
+- Account recovery by email
+- Chat limits dialog
+
+### How to install
+1. Upload `MagisBridge v1.6.8-beta (Source).zip` to the Magis-Bridge-Main repo; the build unpacks it, builds the EXE and publishes the release
+2. Open the release, download the Bridge ZIP and run the EXE; v1.6.6 and newer install it by themselves, older builds see the gold "Update available" button
+
 ## Changed in v1.6.7-beta
 ### Highlights
 - Chat updates arrive faster while the window is open (every 4 seconds, 10 when quiet), so a chat clear shows up almost at once, with a fading "Chat was cleared for everyone" line
