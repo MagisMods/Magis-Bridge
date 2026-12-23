@@ -119,6 +119,28 @@ Tested means automated tests on Linux over loopback or an emulated link. Nothing
 ## Torrents, separate from the app
 Stage 1 of 4 is done.
 
+## Changed in v1.6.9-beta
+### Highlights
+- Every folder chooser (upload, download destination, default download folder, seeding folder, override folder) now opens the same Magis folder menu instead of the Windows dialog; Desktop, Downloads, Documents, Music, Pictures, Videos and AppData are listed first in your home folder and folders starting with a dot are hidden; pasted paths (with quotes, %APPDATA%, ~, forward slashes or a file path) now open correctly; joining asks you to confirm with a warning not to move the folder during a transfer
+- The automatic unpack commit in GitHub now uses just the version as its title, for example v1.6.9-beta, with [skip ci] kept on a second line
+
+### Everything else
+- Videos and audio can be played inside the folder menu before you choose them (mp4, webm, mov, mkv, mp3, wav and more); the menu keeps one fixed size so the buttons never move
+- The folder menu can now show files too: choosing what to share lists every file type (including .exe), previews pictures and the start of text files, and shows the type and size for everything else; the Upload Browse button and the file choosers use it
+- About: the copyright line now sits alone at the bottom of the box, and the buttons run Check for updates, View terms, Transfer history, More settings
+
+### Bug fixes and patches
+- Nothing in this build
+
+### Still to do
+- Torrent support is still pending development
+- Account recovery by email
+- Chat limits dialog
+
+### How to install
+1. Upload `MagisBridge v1.6.9-beta (Source).zip` to the Magis-Bridge-Main repo; the build unpacks it, builds the EXE and publishes the release
+2. Open the release, download the Bridge ZIP and run the EXE; v1.6.6 and newer install it by themselves, older builds see the gold "Update available" button
+
 ## Changed in v1.6.8-beta
 ### Highlights
 - System messages in chat show their small red lightning icon again instead of a huge circle
