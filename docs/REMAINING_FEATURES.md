@@ -119,6 +119,52 @@ Tested means automated tests on Linux over loopback or an emulated link. Nothing
 ## Torrents, separate from the app
 Stage 1 of 4 is done.
 
+## Changed in v1.6.7-beta
+### Highlights
+- Chat updates arrive faster while the window is open (every 4 seconds, 10 when quiet), so a chat clear shows up almost at once, with a fading "Chat was cleared for everyone" line
+- Joining a bridge now opens a folder picker with a warning not to move the folder during a transfer; if a paused download's folder was moved, Bridge notices and asks for the new location
+- A paused share whose files changed keeps the same link and moves to the current files automatically
+- Updates feel like a page refresh: the new version opens straight away in the same window position and shows "Updated to vX"
+- Terms are not asked for again after an update; they only return if the Terms version changes
+
+### Everything else
+- Terms of Service: the "(the Terms). If you do not agree, do not use the App." sentence is removed (Terms version stays 1.6)
+
+### Bug fixes and patches
+- Fix: resuming a paused share after an update no longer rechecks the whole folder just because a program touched a folder date; only file sizes and dates matter
+- Fix: pressing play now ends with a clear message, either live and shareable, or what to do next, instead of leaving "Checking..." on screen
+- Patch: the window position is saved just before an update restarts the app
+
+### Still to do
+- Torrent support is still pending development
+- Account recovery by email
+- Chat limits dialog
+
+### How to install
+1. Upload `MagisBridge v1.6.7-beta (Source).zip` to the Magis-Bridge-Main repo; the build unpacks it, builds the EXE and publishes the release
+2. Open the release, download the Bridge ZIP and run the EXE; people on an older build see the gold "Update available" button, and v1.6.6 installs it by itself
+
+## Changed in v1.6.6-beta
+### Highlights
+- Updates are checked every minute and installed automatically in the background, with no manual restart, as soon as no transfer is running (unless Manual updates is on)
+- Moderator panel rebuilt: summary tiles, one card per report, Dismiss and Dismiss all
+- Reported links and torrents now have their own section in the Moderator panel
+
+### Everything else
+- Release checks use an ETag, so checking every minute stays within GitHub's limits
+
+### Bug fixes and patches
+- Patch: a failed or held release is never re-installed by the automatic updater
+
+### Still to do
+- Torrent support is still pending development
+- Account recovery by email
+- Chat limits dialog
+
+### How to install
+1. Upload `MagisBridge v1.6.6-beta (Source).zip` to the Magis-Bridge-Main repo; the build unpacks it, builds the EXE and publishes the release
+2. Open the release, download the Bridge ZIP and run the EXE; people on v1.6.5 or older see the gold "Update available" button
+
 ## Changed in v1.6.5-beta
 ### Highlights
 - The whole app is rebuilt to match the new design: Home, Upload / Download, Networking and Settings
