@@ -119,6 +119,27 @@ Tested means automated tests on Linux over loopback or an emulated link. Nothing
 ## Torrents, separate from the app
 Stage 1 of 4 is done.
 
+## Changed in v1.6.11-beta
+### Highlights
+- "Use recommended speeds" now measures your real internet speed and fills all three limits: total upload and total download at about 80% of what was measured, and per downloader at half of the upload
+
+### Everything else
+- Nothing else changed in this build
+
+### Bug fixes and patches
+- Fix: the Networking "Links" tile counts the bridges you host right now and updates the moment one is added or deleted, instead of counting every link seen this session
+- Fix: the boxes in the connection check (Internet download, Internet upload, Delay, Link to peers) have padding again, so numbers and letters no longer touch the edges
+- Fix: the recommended speeds no longer come from the fastest speed seen this session, which showed 676 Mbps on a connection that is much slower
+
+### Still to do
+- Torrent support is still pending development
+- Account recovery by email
+- Chat limits dialog
+
+### How to install
+1. Upload `MagisBridge v1.6.11-beta (Source).zip` to the Magis-Bridge-Main repo; the build unpacks it, builds the EXE and publishes the release
+2. Open the release, download the Bridge ZIP and run the EXE; v1.6.6 and newer install it by themselves, older builds see the gold "Update available" button
+
 ## Changed in v1.6.10-beta
 ### Highlights
 - Every folder chooser (upload, download destination, default download folder, seeding folder, override folder) now opens the same Magis folder menu instead of the Windows dialog; Desktop, Downloads, Documents, Music, Pictures, Videos and AppData are listed first in your home folder and folders starting with a dot are hidden; pasted paths (with quotes, %APPDATA%, ~, forward slashes or a file path) now open correctly; joining asks you to confirm with a warning not to move the folder during a transfer
