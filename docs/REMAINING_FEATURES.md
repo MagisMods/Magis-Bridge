@@ -119,12 +119,16 @@ Tested means automated tests on Linux over loopback or an emulated link. Nothing
 ## Torrents, separate from the app
 Stage 1 of 4 is done.
 
-## Changed in v1.6.9-beta
+## Changed in v1.6.10-beta
 ### Highlights
 - Every folder chooser (upload, download destination, default download folder, seeding folder, override folder) now opens the same Magis folder menu instead of the Windows dialog; Desktop, Downloads, Documents, Music, Pictures, Videos and AppData are listed first in your home folder and folders starting with a dot are hidden; pasted paths (with quotes, %APPDATA%, ~, forward slashes or a file path) now open correctly; joining asks you to confirm with a warning not to move the folder during a transfer
-- The automatic unpack commit in GitHub now uses just the version as its title, for example v1.6.9-beta, with [skip ci] kept on a second line
+- The automatic unpack commit in GitHub now uses just the version as its title, for example v1.6.10-beta, with [skip ci] kept on a second line
 
 ### Everything else
+- The web download page now offers only the original files in their live structure: the ZIP archive, TAR.ZST archive and One combined file buttons are removed and a browser cannot fetch the ZIP; the Save location box is gone; the rest of the page layout is unchanged and the app itself is not affected
+- Share & Formatting: the Original files, ZIP, TAR.ZST and ZIP no compression buttons are removed; links always share the original files
+- Clicking Download on the web page hands the files straight to your browser, which saves them to your Downloads folder (or wherever the browser is set to ask), so the folder picker and its Downloads error are gone
+- New Settings switch "Install updates automatically", off by default; with it off the app still checks every minute and shows the Update available button, and you install it yourself
 - Videos and audio can be played inside the folder menu before you choose them (mp4, webm, mov, mkv, mp3, wav and more); the menu keeps one fixed size so the buttons never move
 - The folder menu can now show files too: choosing what to share lists every file type (including .exe), previews pictures and the start of text files, and shows the type and size for everything else; the Upload Browse button and the file choosers use it
 - About: the copyright line now sits alone at the bottom of the box, and the buttons run Check for updates, View terms, Transfer history, More settings
@@ -138,7 +142,7 @@ Stage 1 of 4 is done.
 - Chat limits dialog
 
 ### How to install
-1. Upload `MagisBridge v1.6.9-beta (Source).zip` to the Magis-Bridge-Main repo; the build unpacks it, builds the EXE and publishes the release
+1. Upload `MagisBridge v1.6.10-beta (Source).zip` to the Magis-Bridge-Main repo; the build unpacks it, builds the EXE and publishes the release
 2. Open the release, download the Bridge ZIP and run the EXE; v1.6.6 and newer install it by themselves, older builds see the gold "Update available" button
 
 ## Changed in v1.6.8-beta
