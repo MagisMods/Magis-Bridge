@@ -119,21 +119,65 @@ Tested means automated tests on Linux over loopback or an emulated link. Nothing
 ## Torrents, separate from the app
 Stage 1 of 4 is done.
 
-## Changed in v1.6.4-beta
+## Changed in v1.6.5-beta
 ### Highlights
 - The whole app is rebuilt to match the new design: Home, Upload / Download, Networking and Settings
-- Photo block list: when a Moderator removes a profile photo, the same picture is refused everywhere, with a new Moderator panel (reports, reported people, hide photo, mute)
-- Role codes now have a Redeem button on the name screen and in About, with green "Code redeemed." and red errors showing tries left
-- Start with Windows switch in Settings, and a gold person picture as the default profile photo
-- Terms of Service version 1.6
+- Join as seeder: on a listing, pick the folder that holds your copy. Bridge finds the real location even if you picked a parent folder, matches files by name and size, checks every block against the original owner's fingerprint and answers "Verified: Your copy matches the original from <owner>"
+- Profiles rebuilt: roles named on a chip with a hover card (Creator of Bridge, Moderator and so on), a big Message button, Trust beside Their bridges, a Report window opened from a flag beside the name, and the same report flag on listing profiles
+- Joined Bridges tiles: each joined bridge shows Your contribution and Downloaded with a progress bar, the file being worked on and how much is done
+- Photo block list: when a Moderator removes a profile photo, the same picture is refused everywhere, with a new Moderator panel
 
 ### Everything else
+- Your shares has cleaner buttons: View files, Open link page and Password and expiry up front, the rest under More, and Delete on its own; More and the delete confirmation open as floating menus over the list, right under their buttons
+- Starting a link shows "Verifying files" with a progress bar on its row, then it turns Live; Copy shows a short "Copied" badge
+- Profile settings: Save profile and Preview sit under a taller description box, with the photo-visibility "?" and dropdown beside them. Save profile only appears when you change something
+- Saved links from older builds are now upgraded automatically on start, and every future update can add its own step
+- Start sharing and Recheck now show a "Verifying files" popup with the file being checked above a live load bar, its percentage and size, and a Cancel button
+- Public discovery refreshes by itself every few seconds, so new listings that match what you typed appear without clearing the box, and its rows are cleaner
+- Public discovery rows show only a Profile button. It opens the listing's own profile (name, details, description, Join bridge, Join as seeder, Hide); the owner's profile opens only by clicking their name
+- Rooms column: Private and Links are plain labels, each private or link chat has a × to close it (it comes back when a new message arrives), and the collapsed column is a small centered button
+- Browse Folders opens the in-app folder browser (drives, up, type a path, New folder, free space)
+- Beta tag removed from Private swarm; the Help ? marks are centered in their circles and on their text lines across the menu; clicking outside a profile window closes it
+- "Your shares" is now "Your Bridges". A new "Joined Bridges" box lists the bridges you join (this session) with a Chat button; joining a bridge switches to Upload / Download and scrolls to it
+- The chat window can be dragged by its title bar (double-click the bar to put it back); "Only people I trust" now also shows people with a role (Trusted sender, Moderator, Developer, Owner), and profiles have Trust and Unblock buttons; profile windows redesigned (listing, person and moderator tools); Joined Bridges can be sorted
+- Each discovery row has a copy icon next to Profile that copies the bridge link (works pasted into the app or opened as the https link)
+- Cleaner listing and person profile windows. The listing window has one Join bridge button; its chat is listed automatically (also while chat is off) once you join or host a link
+- Formatting (bold, italic, strikethrough, code, spoiler) with buttons above the profile description; chat messages stay plain text
+- /w @name opens a private chat with that person; Private and Links labels show only when you have a chat there; each chat has a small close X
+- Chat bar is compact when collapsed; menus open under their button and stay in front of dialogs
+- Chat names use role colors, icon hover cards no longer run off the screen, the join box is gone, joined link and private chats are listed on the left under collapsible headings, and the whole room list can be collapsed
+- Owner, developers and moderators skip the chat timer, message length limits, room shutdowns and the strict profanity setting, and lesser moderators cannot hide their messages
+- First-start name card: ideas and Surprise me, a Skip button that picks a random name, Code (Optional) on its own line with Redeem centered beside the box, and Save and continue moved down
+- Chat room list redesigned: Rooms header with a collapse button, Global, then Private and Links groups with short names and unread badges
+- Start-up screens (Terms and name) fade and slide in with staggered steps and a soft glow on Save and continue; the loading screen is unchanged. The name card's Code (Optional) is now a drop-down
+- Share or download box touched up: softer panel, taller aligned fields and buttons, gold focus glow, tidier labels
+- Public discovery rows show a Profile button (Block person now lives in the profile window)
+- Every button and menu row lights up slightly when you hover it, and each item in More has a ? help button
+- Play all and Pause all now say what they are doing, or why nothing happened, in a message above the list
 - Networking contributions list shows 5 links at a time with scrolling
 - "More settings" popup holds the extra options; "?" help buttons explain the switches
 - The M logo on the startup screen sits in the middle of the bridge
 - The Set your name step still follows the Terms
 
+- Every drop-down opens directly under its button and shows 5.5 rows before it scrolls; "?" cards show only on hover, above the icon, sized to their text and centered; positions are correct even when the window is zoomed out
+- Public discovery filters tidied: search on its own row, category and sort below, and the "Only people I trust" chip moved beside the heading (it will drive torrent listings too)
+- The chat window follows your cursor exactly when dragged, remembers where you put it and returns to that spot after collapsing; new chat messages stack from the bottom; copying a link shows "Copied to clipboard"
+- Profile descriptions are capped at 150 characters including formatting symbols and can no longer overflow their box; report reasons are Malware, Hate or harassment, Spam or scam, Explicit photo and Other
+- Role codes: the Redeem button on the name screen and in About, and a Start with Windows switch in Settings
+- Terms of Service version 1.6
+
 ### Bug fixes and patches
+- Preview and your own profile no longer need the network, and a profile seen once still opens when that person is offline
+- Clicking your own name in chat opens your profile too
+- Your Identifying Short Code now updates after you set or change your name
+- Drop-down lists and "?" help cards now appear in front of pop-up windows such as List publicly
+- Profile photo panel matches the height of the description box; Save profile, Preview and the dropdown are the same size and line up
+- Upload photo text is centered like Remove photo
+- Code redeem now sits below the About buttons
+- Deleting a link that is being checked now says so instead of doing nothing
+- Fixed a rare crash on closing a link while lost-packet repair was still waiting
+- Fixed: the Delete confirmation in Your shares closed by itself within a second because the list redrew; it now stays until you choose
+- Fixed: after a rolled-back update, Check for updates no longer keeps offering the same broken release; it says the release was rolled back and waits for the next one
 - Fixed: the "Update available" notes popup now fits inside the window
 - Fixed: an automatic update was rolled back with "did not start correctly" because the new build reported its version with "-beta" while the updater expected the plain release tag; it now reports the tag, so updates stay installed
 - Fixed: the speed check reported 0 download on PCs with a coarse clock, which also failed the GitHub test run
@@ -145,7 +189,7 @@ Stage 1 of 4 is done.
 - Chat limits dialog
 
 ### How to install
-1. Upload `MagisBridge v1.6.4-beta (Source).zip` to the Magis-Bridge-Main repo; the build unpacks it, builds the EXE and publishes the release
+1. Upload `MagisBridge v1.6.5-beta (Source).zip` to the Magis-Bridge-Main repo; the build unpacks it, builds the EXE and publishes the release
 2. Open the release, download the Bridge ZIP and run the EXE; people on an older build see the gold "Update available" button
 
 ### First start
