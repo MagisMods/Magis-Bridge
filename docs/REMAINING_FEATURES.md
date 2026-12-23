@@ -119,6 +119,25 @@ Tested means automated tests on Linux over loopback or an emulated link. Nothing
 ## Torrents, separate from the app
 Stage 1 of 4 is done.
 
+## Changed in v1.6.14-beta
+### Highlights
+- Fix: typing [ in chat froze the app when no public listings were loaded; the bridge menu now loads the list once and never loops
+
+### Everything else
+- Nothing else changed in this build
+
+### Bug fixes and patches
+- Fix: the [ bridge menu kept asking for the public list again and again whenever it was empty (discovery off, nothing listed or no connection), which froze the window; it now asks once and stays quiet
+
+### Still to do
+- Torrent support is still pending development
+- Account recovery by email
+- Chat limits dialog
+
+### How to install
+1. Upload `MagisBridge v1.6.14-beta (Source).zip` to the Magis-Bridge-Main repo; the build unpacks it, builds the EXE and publishes the release
+2. Open the release, download the Bridge ZIP and run the EXE; v1.6.6 and newer install it by themselves, older builds see the gold "Update available" button
+
 ## Changed in v1.6.13-beta
 ### Highlights
 - A public listing now ends within about 30 minutes of its owner going offline, unless someone is seeding a complete, checked copy: those seeders send a signed "still seeding" card that keeps the listing visible
