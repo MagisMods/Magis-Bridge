@@ -119,6 +119,59 @@ Tested means automated tests on Linux over loopback or an emulated link. Nothing
 ## Torrents, separate from the app
 Stage 1 of 4 is done.
 
+## Changed in v1.6.13-beta
+### Highlights
+- A public listing now ends within about 30 minutes of its owner going offline, unless someone is seeding a complete, checked copy: those seeders send a signed "still seeding" card that keeps the listing visible
+- New public listings now reach everyone with discovery on within about 15 seconds: apps ask the hub whether anything is new, and the hub answers "nothing new" with an empty reply, so it uses almost no PC or network resources
+- Each person can list up to 10 links in public discovery (was 40); the hub relay keeps the same limit per person
+- Chat: type [ and a menu of public bridges appears above it; arrow keys move, Enter or Tab fills in [Name]. Regular users see only their own listings; moderators and above see every public listing. Every listing also has its own code (B- plus 8 characters, shown on the bridge profile page) that works inside the brackets, and [Name] or [Code] shows in gold and opens that bridge profile page
+- Listing owners can now open their own public listing at any time (Edit in the list, or Edit public listing in the Your Bridges menu) to change its name, category and description, or unlist it; the name must contain the file or folder name and names and descriptions go through a strict profanity filter
+
+### Everything else
+- Your Bridges: every live row has a live upload graph behind it with the speed and number of downloaders; opening a row shows a Hosting panel (your PC versus traffic passed between downloaders, sent total, people in swarm, seeding, peak)
+- Your Bridges: the graph now spans the whole row and keeps its scale when you open a link instead of disappearing and returning; the Hosting panel has a ? explaining what the swarm share means
+- Your Bridges: new User Download % button opens a window in the center of the screen listing each source number with progress and speed, live; the fastest uploader is shown in pink with a ? explaining how data is passed on from them; its ? tooltip now floats above everything in the menu theme and is never cut off; it is re-checked every 5 seconds and moves to someone else once they are clearly faster (25% or more, twice in a row) so it does not flicker
+- Your Bridges: an open row now shows just three buttons (User Download %, Open link page, More); View files, Password and expiry and Delete link moved into the More menu
+- The owner's app re-signs its listings every 10 minutes while online (a listing lasts 30 minutes, was 3 days)
+- The hub relay stores the "still seeding" cards and drops them after 30 minutes
+
+### Bug fixes and patches
+- Fix: listings of owners who went offline stayed visible for up to 3 days
+
+### Still to do
+- Torrent support is still pending development
+- Account recovery by email
+- Chat limits dialog
+
+### How to install
+1. Upload `MagisBridge v1.6.13-beta (Source).zip` to the Magis-Bridge-Main repo; the build unpacks it, builds the EXE and publishes the release
+2. Open the release, download the Bridge ZIP and run the EXE; v1.6.6 and newer install it by themselves, older builds see the gold "Update available" button
+
+## Changed in v1.6.12-beta
+### Highlights
+- Role codes typed on the start-up name screen (or in Settings) are now recognised even when they were made after this build was released: the app asks the hub for the newest signed role list at that moment instead of waiting for the 10-minute check
+
+### Everything else
+- Nothing else changed in this build
+
+### Bug fixes and patches
+- Fix: the home "Paste link from clipboard" button now fills the link box, opens the link's preview and takes you to the next screen
+- Fix: the average download speed read far lower than the graph (2.5 vs 50-60 Mbps) because it counted time spent waiting for a sender and showed only fully checked pieces; it now averages only the time bytes were arriving, is shown in Mbps like the graph, and the Home/Networking download tiles show the network speed
+- Fix: the small graphs behind the speed numbers spun when a download started; they no longer rotate
+- Fix: pasting a link anywhere on the home page (even when the box is not selected) now puts the link straight into the box and opens its preview; a link pasted with extra words around it is cleaned to just the link
+- Fix: public discovery showed nothing for other users, because a new app knew nobody to ask. It now always asks the hub too, and the hub keeps a relay of public listings (every app still checks the signatures itself)
+- Fix: the vault now always shows the current name next to a redeemed code: a rename re-reports it, and the app re-reports every hour in case an earlier try could not reach the hub
+- Fix: a valid code was rejected as "not valid" on a fresh start because the app had not received the latest role list yet; if the hub cannot be reached the app now says "Could not check this code right now. Connect to Tailscale and try again." and does not count it as a wrong try
+
+### Still to do
+- Torrent support is still pending development
+- Account recovery by email
+- Chat limits dialog
+
+### How to install
+1. Upload `MagisBridge v1.6.12-beta (Source).zip` to the Magis-Bridge-Main repo; the build unpacks it, builds the EXE and publishes the release
+2. Open the release, download the Bridge ZIP and run the EXE; v1.6.6 and newer install it by themselves, older builds see the gold "Update available" button
+
 ## Changed in v1.6.11-beta
 ### Highlights
 - "Use recommended speeds" now measures your real internet speed and fills all three limits: total upload and total download at about 80% of what was measured, and per downloader at half of the upload
